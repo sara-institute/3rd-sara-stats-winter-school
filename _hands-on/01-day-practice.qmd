@@ -1,0 +1,14 @@
+---
+title: "Write here the title of your document"
+author: "write here name of the author"
+date: today
+format: html
+---
+
+## Heading of your doc
+
+Here will go your text for your document. Markdown is easy. Just we need a little practice.
+
+```{r}
+2+3
+```

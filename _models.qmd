@@ -1,0 +1,757 @@
+---
+title: "Relationships & Models"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+  html: 
+    code-copy: true  
+    embed-resources: true
+execute:
+  echo: true
+  eval: false
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+# Session 1: Correlation
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** how to describe the link between two numerical variables, and why **correlation is not causation**.
+
+::: {.callout-box}
+Earlier we compared groups. Now we ask: when one number goes up, what does the other do?
+:::
+
+## Two numerical variables
+
+| Pair | Question |
+|---|---|
+| flipper length and body mass | do longer flippers go with heavier penguins? |
+| phone hours and study hours | do more phone hours go with less study? |
+
+The first tool is always a **scatterplot**.
+
+## The scatterplot
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(alpha = 0.6) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)")
+```
+
+Each dot is one penguin.
+
+## Describe a scatterplot
+
+| Feature | Question |
+|---|---|
+| **Direction** | up (positive), down (negative), or none? |
+| **Form** | a straight line, a curve, or a cloud? |
+| **Strength** | tight around a line, or scattered? |
+| **Unusual points** | any dots far from the rest? |
+
+## Hands-on: draw and describe {.handson}
+
+```{r}
+ggplot(students, aes(x = phone_hours, y = study_hours)) +
+  geom_point(colour = "steelblue")
+
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point(colour = "darkorange")
+```
+
+Describe each plot in one sentence: direction, form, strength.
+
+# Part 1: The correlation coefficient {.dark background-color="#1f4e9c"}
+
+## One number for the strength
+
+The **correlation coefficient `r`** goes from -1 to +1.
+
+| r | Meaning |
+|---|---|
+| +1 | perfect upward straight line |
+| 0 | no straight-line link |
+| -1 | perfect downward straight line |
+
+Rough guide for `|r|`: below 0.3 weak, 0.3 to 0.7 moderate, above 0.7 strong.
+
+## Compute it
+
+```{r}
+cor(penguins$flipper_length_mm, penguins$body_mass_g, use = "complete.obs")
+cor(students$phone_hours, students$study_hours)
+```
+
+`use = "complete.obs"` skips rows with `NA`.
+
+## Pearson and Spearman
+
+| Type | Measures | Use when |
+|---|---|---|
+| **Pearson** (default) | straight-line link | data roughly linear, no big outliers |
+| **Spearman** | whether one rises with the other (ranks) | curved but steady links, outliers |
+
+```{r}
+cor(penguins$flipper_length_mm, penguins$body_mass_g,
+    use = "complete.obs", method = "spearman")
+```
+
+## Is the correlation real? `cor.test()`
+
+```{r}
+cor.test(penguins$flipper_length_mm, penguins$body_mass_g)
+```
+
+- H0: the true correlation is 0
+- Read the **estimate** (`cor`), the **interval** and the **p-value**
+
+## Correlations of many variables
+
+```{r}
+penguins |>
+  select(where(is.numeric), -year) |>
+  cor(use = "complete.obs") |>
+  round(2)
+```
+
+Each cell is the correlation of one pair. The diagonal is always 1.
+
+## Outliers can mislead
+
+```{r}
+x <- c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+y <- c(2, 1, 4, 3, 6, 5, 8, 7, 10, 9)
+cor(x, y)
+
+y2 <- c(y[1:9], 40)                  # one extreme value
+cor(x, y2)
+```
+
+::: {.callout-box}
+Always **plot** before you trust `r`. One point can change it a lot.
+:::
+
+## Your turn: correlation {.your-turn}
+
+::: {.task}
+1. Find the correlation of `bill_length_mm` and `flipper_length_mm`.
+2. Test it with `cor.test()`. Write the result in a sentence.
+3. In `students`, find the correlation of `age` and `income` (use `use = "complete.obs"`).
+:::
+
+::: {.timer}
+10 minutes
+:::
+
+# Part 2: Correlation is not causation {.dark background-color="#1f4e9c"}
+
+## Why not?
+
+If A and B are correlated, there are several explanations:
+
+| Reason | Example |
+|---|---|
+| A causes B | more study, higher marks |
+| B causes A | reverse direction |
+| A **third factor** causes both | hot weather: more ice cream and more swimming accidents |
+| Pure chance | rare, but possible in small data |
+
+## A hidden third variable
+
+Ice cream sales and drowning are **both** high in summer. Summer is the **confounder**.
+
+::: {.callout-box}
+To show **cause**, you need a well-designed experiment or careful methods. A correlation alone cannot.
+:::
+
+## A surprise in the penguins
+
+Bill length and bill depth for **all** penguins:
+
+```{r}
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, colour = "firebrick")
+
+cor(penguins$bill_length_mm, penguins$bill_depth_mm, use = "complete.obs")
+```
+
+The line goes **down**. Longer bills go with shallower bills?
+
+## Look inside the groups
+
+```{r}
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+Within **each species** the link goes **up**. The species was hiding the real pattern.
+
+## Simpson's paradox
+
+```{r}
+penguins |>
+  group_by(species) |>
+  summarise(r = cor(bill_length_mm, bill_depth_mm, use = "complete.obs"))
+```
+
+::: {.callout-box}
+The overall trend can be the **opposite** of the trend inside each group. Always check for groups.
+:::
+
+## Hands-on: groups and correlation {.handson}
+
+```{r}
+penguins |>
+  group_by(species) |>
+  summarise(r = cor(flipper_length_mm, body_mass_g, use = "complete.obs"))
+```
+
+Is the flipper-mass link similar in every species?
+
+## Questions to ask about any correlation
+
+1. Did I **plot** it?
+2. Could a **third variable** explain it?
+3. Is there a **group** structure that changes the story?
+4. Is the **sample** large enough?
+5. Does it tell me anything about **cause**? Usually: no.
+
+## Your turn: think it through {.your-turn}
+
+::: {.task}
+1. In `students`, phone hours and study hours are negatively correlated. List two other explanations besides "phones reduce study".
+2. Draw `phone_hours` against `study_hours` coloured by `eye_color`. Does any group look different?
+3. Discuss with your neighbour: when can we say something **causes** something else?
+:::
+
+::: {.timer}
+10 minutes
+:::
+
+## Recap
+
+| Idea | Remember |
+|---|---|
+| Scatterplot | always first |
+| `r` | strength and direction of a **straight-line** link, from -1 to +1 |
+| Pearson versus Spearman | straight line versus rank order |
+| `cor.test()` | gives an interval and p-value for `r` |
+| Confounders | a third variable can create or hide a link |
+
+**Next session:** simple linear regression.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `cor` returns `NA` | add `use = "complete.obs"` |
+| `'x' must be numeric` | one column is text; check `class()` |
+| `geom_smooth()` message about formula | harmless; it names the default formula |
+| `incompatible dimensions` | the two variables have different lengths |
+
+# Session 2: Simple Linear Regression
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** draw the best straight line through the data and use it to **explain** and **predict**.
+
+::: {.callout-box}
+Correlation gives one number. Regression gives a **line** with a meaning.
+:::
+
+## The idea
+
+Find the straight line that lies **closest** to all the points.
+
+> **y = a + b × x**
+
+| Part | Name | Meaning |
+|---|---|---|
+| `y` | response | what we want to explain (body mass) |
+| `x` | predictor | what we use (flipper length) |
+| `a` | intercept | value of y when x is 0 |
+| `b` | slope | change in y for **one more unit** of x |
+
+## Draw the line
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, colour = "firebrick") +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)")
+```
+
+`method = "lm"` means a linear model.
+
+# Part 1: Fit a model {.dark background-color="#1f4e9c"}
+
+## `lm()`: linear model
+
+```{r}
+model <- lm(body_mass_g ~ flipper_length_mm, data = penguins)
+model
+```
+
+- The formula reads "body mass **explained by** flipper length"
+- Two numbers: the **intercept** and the **slope**
+
+## Read the slope
+
+```{r}
+coef(model)
+```
+
+The **slope** is the average change in body mass for **each extra millimetre** of flipper.
+
+::: {.callout-box}
+Say it in words, with units: "On average, penguins with 1 mm longer flippers weigh about [slope] g more."
+:::
+
+## The intercept
+
+The intercept is the predicted value when `x = 0`.
+
+Here flipper length 0 mm is impossible, so the intercept alone has **no real meaning**. It just positions the line.
+
+## Hands-on: fit and read {.handson}
+
+```{r}
+m2 <- lm(study_hours ~ phone_hours, data = students)
+coef(m2)
+```
+
+Write the meaning of the slope in one sentence, with units.
+
+## The full summary
+
+```{r}
+summary(model)
+```
+
+| Part | Meaning |
+|---|---|
+| `Estimate` | the intercept and slope |
+| `Std. Error` | uncertainty in each estimate |
+| `t value` and the `Pr` column | test of H0: "the true value is 0" (p-value) |
+| `R-squared` | share of the variation in y explained by x |
+
+## R-squared
+
+```{r}
+summary(model)$r.squared
+```
+
+A value from 0 to 1. For example 0.75 means **75%** of the variation in body mass is explained by flipper length. The rest is due to other things.
+
+::: {.callout-box}
+A high R² does not prove cause, and a low R² can still be a useful pattern.
+:::
+
+## Confidence interval for the slope
+
+```{r}
+confint(model)
+```
+
+If the interval for the slope **excludes 0**, the data support a real link.
+
+# Part 2: Predict and check {.dark background-color="#1f4e9c"}
+
+## Prediction
+
+What body mass do we predict for a penguin with a 200 mm flipper?
+
+```{r}
+new_penguin <- tibble(flipper_length_mm = 200)
+predict(model, newdata = new_penguin)
+```
+
+Predict for several at once:
+
+```{r}
+predict(model, newdata = tibble(flipper_length_mm = c(180, 200, 220)))
+```
+
+## Do not extrapolate
+
+```{r}
+range(penguins$flipper_length_mm, na.rm = TRUE)
+```
+
+Predict only **inside** the range of the data. A flipper of 400 mm is far outside what we observed, so the line cannot be trusted there.
+
+## Prediction interval
+
+```{r}
+predict(model, newdata = new_penguin, interval = "confidence")
+predict(model, newdata = new_penguin, interval = "prediction")
+```
+
+| Interval | Covers |
+|---|---|
+| confidence | the **average** penguin with that flipper |
+| prediction | a **single new** penguin (wider) |
+
+## Residuals
+
+A **residual** is the actual value minus the line's value for each point.
+
+```{r}
+penguin_fit <- penguins |>
+  drop_na(flipper_length_mm, body_mass_g) |>
+  mutate(fitted = fitted(model),
+         resid = resid(model))
+
+head(select(penguin_fit, flipper_length_mm, body_mass_g, fitted, resid))
+```
+
+Positive residual: the penguin is heavier than the line predicts.
+
+## Check the model with residual plots
+
+```{r}
+ggplot(penguin_fit, aes(x = fitted, y = resid)) +
+  geom_point(alpha = 0.6) +
+  geom_hline(yintercept = 0, colour = "firebrick")
+```
+
+We want a **random cloud** around 0 with no curve and no funnel shape.
+
+## Residuals should be roughly normal
+
+```{r}
+ggplot(penguin_fit, aes(sample = resid)) +
+  stat_qq() +
+  stat_qq_line(colour = "firebrick")
+```
+
+Points near the line mean the normal assumption is reasonable.
+
+## The four assumptions (LINE)
+
+| Letter | Assumption | Check |
+|---|---|---|
+| **L** | Linear link | scatterplot, residuals versus fitted |
+| **I** | Independent observations | how data were collected |
+| **N** | Normal residuals | Q-Q plot of residuals |
+| **E** | Equal spread of residuals | residual plot has no funnel |
+
+## Hands-on: check a model {.handson}
+
+```{r}
+m3 <- lm(body_mass_g ~ bill_length_mm, data = penguins)
+
+summary(m3)$r.squared
+plot(m3, which = 1)
+plot(m3, which = 2)
+```
+
+Is bill length as good a predictor of body mass as flipper length? Compare the R².
+
+## Your turn: regression {.your-turn}
+
+::: {.task}
+1. Fit `lm(bill_depth_mm ~ bill_length_mm, data = penguins)`. Interpret the slope. Is the sign what you expected after Session 1?
+2. Predict `body_mass_g` for a flipper length of 195 mm.
+3. In `students`, regress `income` on `age`. How much more income per additional year of age?
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+| Idea | Remember |
+|---|---|
+| Model | `lm(y ~ x, data)` |
+| Slope | change in y per one unit of x |
+| R² | share of variation explained |
+| `confint()` | interval for the slope |
+| `predict()` | predictions inside the data range |
+| Residuals | plot them to check the assumptions |
+
+**Next session:** more than one predictor, and writing up results.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `variable lengths differ` | missing values differ; use `drop_na()` first |
+| `object 'model' not found` | run the `lm()` line first |
+| `Error in plot.new()` | run `plot(model, which = 1)` in the console, not inside a pipe |
+| slope looks huge | check the units of x |
+
+# Session 3: Multiple Regression and Reporting
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+library(broom)          # install.packages("broom") once
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** use several predictors at once, then write up results clearly.
+
+::: {.callout-box}
+Real outcomes depend on many things at once. Multiple regression looks at each while **holding the others fixed**.
+:::
+
+## Why more than one predictor?
+
+Body mass depends on flipper length, but also on **species**.
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, colour = species)) +
+  geom_point(alpha = 0.7) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)")
+```
+
+## Two predictors
+
+```{r}
+m1 <- lm(body_mass_g ~ flipper_length_mm, data = penguins)
+m2 <- lm(body_mass_g ~ flipper_length_mm + species, data = penguins)
+
+summary(m2)
+```
+
+The `+` adds a predictor.
+
+## Read the coefficients
+
+```{r}
+coef(m2)
+```
+
+| Coefficient | Meaning |
+|---|---|
+| `flipper_length_mm` | change in mass per extra mm of flipper, **same species** |
+| `speciesChinstrap` | difference from the reference species, **same flipper length** |
+| `speciesGentoo` | same, for Gentoo |
+
+The **reference** group (Adelie) is the first level, listed alphabetically.
+
+## A categorical predictor
+
+R turns a category with 3 levels into 2 yes/no columns.
+
+| Penguin | Chinstrap? | Gentoo? |
+|---|---|---|
+| Adelie | 0 | 0 |
+| Chinstrap | 1 | 0 |
+| Gentoo | 0 | 1 |
+
+Each coefficient is the **gap** from Adelie.
+
+## Hands-on: your first multiple model {.handson}
+
+```{r}
+m_a <- lm(body_mass_g ~ flipper_length_mm + sex, data = penguins)
+summary(m_a)
+```
+
+How much heavier are males than females, at the same flipper length?
+
+# Part 1: Choosing and comparing models {.dark background-color="#1f4e9c"}
+
+## Did the slope change?
+
+```{r}
+coef(m1)["flipper_length_mm"]        # without species
+coef(m2)["flipper_length_mm"]        # with species
+```
+
+Adding species changed the slope. The flipper effect looked bigger when species was ignored, because Gentoo have both longer flippers **and** heavier bodies.
+
+## R-squared and adjusted R-squared
+
+```{r}
+summary(m1)$r.squared
+summary(m2)$r.squared
+summary(m2)$adj.r.squared
+```
+
+Adding predictors always raises R². **Adjusted R²** penalises useless ones, so compare models with it.
+
+## Compare two models
+
+```{r}
+anova(m1, m2)
+AIC(m1, m2)
+```
+
+- `anova()`: a small p-value says the bigger model is **really** better
+- `AIC()`: **lower** is better
+
+## Do not overfit
+
+More predictors is not always better.
+
+| Habit | Why |
+|---|---|
+| Choose predictors from **subject knowledge** | avoids chance patterns |
+| Keep models **simple** | easier to explain |
+| About 10 observations per predictor, at least | stable estimates |
+
+## Check the assumptions again
+
+```{r}
+plot(m2, which = 1)      # residuals versus fitted
+plot(m2, which = 2)      # Q-Q plot
+```
+
+The same LINE checks as for simple regression.
+
+## Your turn: build a model {.your-turn}
+
+::: {.task}
+1. Fit `body_mass_g ~ flipper_length_mm + bill_length_mm + species`. Which predictors have small p-values?
+2. Compare it with `m2` using `anova()` and `AIC()`.
+3. In `students`, fit `study_hours ~ phone_hours + age`. Does age add anything?
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+# Part 2: Report your results {.dark background-color="#1f4e9c"}
+
+## Tidy output with `broom`
+
+```{r}
+tidy(m2, conf.int = TRUE)        # one row per coefficient
+glance(m2)                       # one row of model summaries
+```
+
+These are data frames. You can print, plot or save them.
+
+## Plot the coefficients
+
+```{r}
+tidy(m2, conf.int = TRUE) |>
+  filter(term != "(Intercept)") |>
+  ggplot(aes(x = estimate, y = term, xmin = conf.low, xmax = conf.high)) +
+  geom_pointrange() +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(x = "Estimate with 95% CI", y = NULL)
+```
+
+Intervals that cross the dashed line at 0 are not clearly different from zero.
+
+## Write results in plain words
+
+Template:
+
+> After accounting for species, each extra millimetre of flipper length was linked to about **[b] g** more body mass (95% CI: **[low] to [high]**, p **[p-value]**). The model explained **[adjusted R²]%** of the variation in body mass.
+
+Fill the brackets from your own output.
+
+## A reporting checklist
+
+- State the **question** and the **data** (who, how many)
+- Show a **plot**
+- Give **estimates with intervals**, not only p-values
+- Mention the **assumptions** you checked
+- Say what you **cannot** conclude (for example, cause)
+
+## Results that update themselves
+
+In a Quarto document, put numbers in text with inline code:
+
+The slope was `r knitr::inline_expr('round(coef(m2)["flipper_length_mm"], 1)')` g per mm.
+
+Inside a sentence, a backtick, the letter `r`, a space, your code and a closing backtick gives the value.
+
+If the data change, the text changes. No copy-paste errors.
+
+## Hands-on: write one result {.handson}
+
+```{r}
+tidy(m_a, conf.int = TRUE)
+glance(m_a)$adj.r.squared
+```
+
+Write two sentences for the sex effect, using the template.
+
+# Wrap up: the whole week {.dark background-color="#1f4e9c"}
+
+## What we covered
+
+| Day | Idea |
+|---|---|
+| 2 | Describe data: import, summaries, tables, plots |
+| 3 | Probability, sampling, standard error, confidence intervals |
+| 4 | Hypothesis tests: t-test, ANOVA, chi-square |
+| 5 | Correlation, regression, reporting |
+
+::: {.callout-box}
+The thread: **describe, quantify uncertainty, test, model, report honestly**.
+:::
+
+## Habits to keep
+
+1. **Plot first**, then summarise, then test
+2. Report **estimates with intervals**, not only p-values
+3. Check **assumptions** and **missing values**
+4. **Correlation is not causation**
+5. Write reproducible Quarto documents
+
+## Where to go next
+
+| Topic | Why |
+|---|---|
+| Logistic regression | outcomes that are yes or no |
+| Non-parametric tests | when assumptions fail |
+| Experimental design | how to learn about **cause** |
+| Mixed models, time series | grouped and repeated data |
+| Reproducible research | Quarto, Git and GitHub |
+
+Keep practising with your own data. Join the SARA community and share what you build!
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `there is no package called 'broom'` | run `install.packages("broom")` |
+| `could not find function "tidy"` | run `library(broom)` |
+| `variable lengths differ` | use `drop_na()` on the columns in the model |
+| a coefficient shows `NA` | two predictors are perfectly related; drop one |
+| `non-numeric argument to binary operator` | a numeric column was read as text; check `class()` |

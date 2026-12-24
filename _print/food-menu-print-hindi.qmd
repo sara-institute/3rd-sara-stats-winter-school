@@ -1,0 +1,183 @@
+---
+# PRINT VERSION: menu only, landscape, large font (for the kitchen board).
+# Edit headcounts, the buffer, the menu and the per-person quantities in the Typst block below.
+# Colours and fonts come from _config.typ and _lib.typ.
+format:
+  typst:
+    papersize: a4
+    keep-typ: false
+    font-paths: [fonts]
+    include-in-header:
+      - _config.typ
+      - _lib.typ
+---
+
+```{=typst}
+#show: setup.with(flipped: true)
+#set document(title: "Food menu and kitchen estimate (Hindi): " + event.title, author: event.org)
+
+// =====================================================================
+//  1. PEOPLE AND BUFFER (edit here)
+// =====================================================================
+#let participants = 18
+#let staff = 5
+#let cooks = 2
+#let regular = participants + staff + cooks        // 25 people at every normal meal
+#let last-dinner = 50                              // guests at the closing dinner on 29 Dec
+#let buffer = 1.10                                 // 10% extra for second helpings and waste
+
+// =====================================================================
+//  2. INGREDIENT LIST: name, unit, group (the order here is the order in the final table)
+// =====================================================================
+#let catalog = (
+  ("चावल", "g", "अनाज और आटा"),
+  ("गेहूँ का आटा", "g", "अनाज और आटा"),
+  ("पोहा", "g", "अनाज और आटा"),
+  ("बेसन", "g", "अनाज और आटा"),
+  ("ब्रेड स्लाइस", "pcs", "अनाज और आटा"),
+  ("मूँग / मसूर दाल", "g", "दालें"),
+  ("उड़द दाल (धुली)", "g", "दालें"),
+  ("साबुत काली उड़द", "g", "दालें"),
+  ("सफ़ेद चना (काबुली)", "g", "दालें"),
+  ("राजमा", "g", "दालें"),
+  ("आलू", "g", "सब्ज़ियाँ"),
+  ("प्याज़", "g", "सब्ज़ियाँ"),
+  ("टमाटर", "g", "सब्ज़ियाँ"),
+  ("हरी मटर (छिली)", "g", "सब्ज़ियाँ"),
+  ("गोभी", "g", "सब्ज़ियाँ"),
+  ("मिक्स सब्ज़ी (गाजर, फलियाँ आदि)", "g", "सब्ज़ियाँ"),
+  ("साग (सरसों / पालक)", "g", "सब्ज़ियाँ"),
+  ("बथुआ", "g", "सब्ज़ियाँ"),
+  ("पेठा", "g", "सब्ज़ियाँ"),
+  ("हरी मिर्च", "g", "सब्ज़ियाँ"),
+  ("अदरक और लहसुन", "g", "सब्ज़ियाँ"),
+  ("हरा धनिया", "g", "सब्ज़ियाँ"),
+  ("खाना पकाने का तेल", "g", "तेल, डेयरी और अन्य"),
+  ("मक्खन", "g", "तेल, डेयरी और अन्य"),
+  ("फ्रेश क्रीम", "ml", "तेल, डेयरी और अन्य"),
+  ("दही", "g", "तेल, डेयरी और अन्य"),
+  ("दूध (चाय के लिए)", "ml", "तेल, डेयरी और अन्य"),
+  ("चीनी", "g", "तेल, डेयरी और अन्य"),
+  ("चायपत्ती", "g", "तेल, डेयरी और अन्य"),
+  ("कॉफ़ी पाउडर", "g", "तेल, डेयरी और अन्य"),
+  ("मूँगफली", "g", "तेल, डेयरी और अन्य"),
+  ("नमक", "g", "तेल, डेयरी और अन्य"),
+  ("मसाले (हल्दी, मिर्च, धनिया, गरम मसाला)", "g", "तेल, डेयरी और अन्य"),
+)
+#let groups = ("अनाज और आटा", "दालें", "सब्ज़ियाँ", "तेल, डेयरी और अन्य")
+
+// =====================================================================
+//  3. THE MENU: dish text, and rough raw quantity PER PERSON (g, ml or pieces)
+// =====================================================================
+// Added to every cooked meal: salt, spices, chilli, ginger-garlic, coriander leaves.
+#let common = (("नमक", 4), ("मसाले (हल्दी, मिर्च, धनिया, गरम मसाला)", 4),
+  ("हरी मिर्च", 5), ("अदरक और लहसुन", 8), ("हरा धनिया", 5))
+
+#let meal(dish, items, n: none) = (dish: dish, items: items + common, n: n)
+
+// the daily tea and black coffee (no common items)
+#let tea = (dish: "सुबह चाय / शाम को ब्लैक कॉफ़ी",
+  items: (("दूध (चाय के लिए)", 80), ("चीनी", 13), ("चायपत्ती", 2), ("कॉफ़ी पाउडर", 2)), n: none)
+
+#let rice = ("चावल", 60)
+#let roti = ("गेहूँ का आटा", 90)
+
+#let poha = meal("पोहा", (("पोहा", 80), ("आलू", 25), ("प्याज़", 25), ("मूँगफली", 10), ("खाना पकाने का तेल", 10)))
+#let saag = ("साग (सरसों / पालक)", 200)
+
+#let menu = (
+  (day: "दिन 1", date: "25 दिसंबर",
+   b: poha,
+   l: meal("आलू मटर, रोटी, चावल", (("आलू", 120), ("हरी मटर (छिली)", 50), ("प्याज़", 30), ("टमाटर", 40), ("खाना पकाने का तेल", 12), roti, rice)),
+   d: meal("हरा साग, चावल, रोटी", (saag, ("प्याज़", 25), ("खाना पकाने का तेल", 12), roti, rice)),
+   t: tea),
+  (day: "दिन 2", date: "26 दिसंबर",
+   b: meal("आलू पराठा", (("गेहूँ का आटा", 90), ("आलू", 120), ("प्याज़", 15), ("खाना पकाने का तेल", 15))),
+   l: meal("बथुआ दाल, चावल, रोटी", (("मूँग / मसूर दाल", 45), ("बथुआ", 100), ("प्याज़", 20), ("टमाटर", 20), ("खाना पकाने का तेल", 8), roti, rice)),
+   d: meal("सफ़ेद चने, रोटी, चावल", (("सफ़ेद चना (काबुली)", 55), ("प्याज़", 30), ("टमाटर", 40), ("खाना पकाने का तेल", 12), roti, rice)),
+   t: tea),
+  (day: "दिन 3", date: "27 दिसंबर",
+   b: poha,
+   l: meal("कढ़ी पकौड़ा, चावल, रोटी", (("बेसन", 55), ("दही", 100), ("प्याज़", 30), ("खाना पकाने का तेल", 35), roti, rice)),
+   d: meal("मिक्स सब्ज़ी, चावल, रोटी", (("मिक्स सब्ज़ी (गाजर, फलियाँ आदि)", 150), ("आलू", 30), ("प्याज़", 25), ("टमाटर", 30), ("खाना पकाने का तेल", 12), roti, rice)),
+   t: tea),
+  (day: "दिन 4", date: "28 दिसंबर",
+   b: meal("गोभी पराठा", (("गेहूँ का आटा", 90), ("गोभी", 130), ("प्याज़", 10), ("खाना पकाने का तेल", 15))),
+   l: meal("उड़द दाल, चावल, रोटी", (("उड़द दाल (धुली)", 45), ("प्याज़", 20), ("टमाटर", 25), ("खाना पकाने का तेल", 10), roti, rice)),
+   d: meal("राजमा, चावल, रोटी", (("राजमा", 50), ("प्याज़", 35), ("टमाटर", 45), ("खाना पकाने का तेल", 12), roti, rice)),
+   t: tea),
+  (day: "दिन 5", date: "29 दिसंबर",
+   b: meal("प्याज़ के पकौड़े + ब्रेड पकौड़े", (("बेसन", 45), ("प्याज़", 80), ("ब्रेड स्लाइस", 2), ("आलू", 30), ("खाना पकाने का तेल", 45))),
+   l: meal("हरा साग, चावल, रोटी", (saag, ("प्याज़", 25), ("खाना पकाने का तेल", 12), roti, rice)),
+   d: meal("सूखी पेठा सब्ज़ी, दाल मखनी, पूरी, चावल, रोटी", (("पेठा", 150), ("साबुत काली उड़द", 35), ("राजमा", 10), ("मक्खन", 10), ("फ्रेश क्रीम", 15), ("प्याज़", 40), ("टमाटर", 60), ("खाना पकाने का तेल", 35), ("गेहूँ का आटा", 85), rice), n: last-dinner),
+   t: tea),
+)
+
+// =====================================================================
+//  4. CALCULATIONS (no need to edit)
+// =====================================================================
+#let servings(m) = if m.n == none { regular } else { m.n }
+
+#let day-totals(d) = {
+  let t = (:)
+  for m in (d.b, d.l, d.d, d.t) {
+    for (name, q) in m.items {
+      t.insert(name, t.at(name, default: 0) + q * servings(m))
+    }
+  }
+  t
+}
+
+#let grand = {
+  let g = (:)
+  for d in menu {
+    for (name, v) in day-totals(d) { g.insert(name, g.at(name, default: 0) + v) }
+  }
+  g
+}
+
+#let unit-of(name) = catalog.find(c => c.at(0) == name).at(1)
+
+// show a quantity with the buffer, rounded UP to the nearest half kg / half litre / 10 pieces
+#let show-qty(name, v) = {
+  let u = unit-of(name)
+  let x = v * buffer
+  if u == "pcs" { str(calc.ceil(x / 10) * 10) + " नग" }
+  else if u == "ml" { str(calc.ceil(x / 500) / 2) + " लीटर" }
+  else { str(calc.ceil(x / 500) / 2) + " किग्रा" }
+}
+
+// plain kg for the daily staples table (no buffer, one decimal)
+#let kg(v) = str(calc.round(v / 1000, digits: 1)) + " किग्रा"
+
+// =====================================================================
+//  PAGE 1: MENU
+// =====================================================================
+#banner("भोजन मेन्यू", event.title + ": " + event.course,
+  right-top: "25 से 29 दिसंबर", right-bottom: "भोजन")
+#v(7pt)
+#text(size: 13pt)[हर भोजन लगभग *#regular लोगों* के लिए है (#participants प्रतिभागी, #staff स्टाफ़, #cooks रसोइये)। 29 दिसंबर का समापन रात्रिभोज लगभग *#last-dinner लोगों* के लिए है।]
+#v(5pt)
+
+#let th-big(body) = table.cell(fill: hdr-fill,
+  ..(if ink-saver { (stroke: (bottom: 1.4pt + green)) } else { (:) }),
+  text(font: f-label, fill: hdr-title, weight: "bold", size: 13pt, body))
+
+#table(
+  columns: (3cm, 1fr, 1fr, 1.15fr, 5.2cm),
+  stroke: 0.5pt + line-grey, inset: (x: 8pt, y: 10pt), align: (left + horizon,) * 5,
+  table.header(th-big[दिन], th-big[नाश्ता], th-big[दोपहर का भोजन], th-big[रात का भोजन], th-big[चाय / कॉफ़ी]),
+  ..menu.map(d => (
+    table.cell(fill: tint, {
+      text(font: f-label, size: 15pt, weight: "bold", fill: green)[#d.day] + linebreak()
+      text(size: 15pt, weight: "bold")[#d.date]
+    }),
+    text(size: 15pt)[#d.b.dish],
+    text(size: 15pt)[#d.l.dish],
+    table.cell(fill: if d.d.n != none { tint } else { none },
+      text(size: 15pt)[#d.d.dish #if d.d.n != none [ \ #text(size: 11pt, fill: green, weight: "bold")[लगभग #d.d.n लोगों के लिए]]]),
+    text(size: 13pt)[सुबह चाय, शाम को ब्लैक कॉफ़ी],
+  )).flatten(),
+)
+
+```

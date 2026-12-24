@@ -1,0 +1,219 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Poppins:wght@400;600;700&family=Sail&display=swap');
+
+// Brand colors
+$white:          #ffffff !default;
+$navy-blue:      #003366 !default;
+$accent-teal:    #0F766E !default; // accent colour, can be swappet with the other accent options below
+$accent-red:    #E7553C !default;
+$accent-green:  #374f2f !default;
+
+$body-bg:        $white;
+$body-color:     $navy-blue;
+$link-color:     $accent-red;
+$link-color-hover: lighten($accent-red, 10%);
+$selection-bg:   lighten($accent-teal, 10%);
+
+$presentation-heading-color: $navy-blue;
+$presentation-heading-font:  "Poppins", sans-serif;
+$presentation-font-size-root: 32px;
+$presentation-line-height: 1.4;
+
+$code-block-bg: #f2f2f2;
+
+/*-- scss:rules --*/
+
+
+.reveal {
+  font-family: "Crimson Text", serif;
+  background-color: #efe6d9;
+
+  h1, h2, h3 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { color: $navy-blue; }
+  h2 { color: $accent-teal; }
+  h3 { color: $navy-blue; }
+  h4 { color: $navy-blue; }
+}
+
+
+.reveal .slides section.level1 {
+  //background-color: #003366;   // whole-slide background for H1 slides only
+
+  h1 {
+    color: #efe6d9;             // font color for the H1 text on these slides
+  }
+}
+
+
+
+// Cursive accent text (e.g. greetings / thank-you slides)
+.theme-cursive {
+  font-family: "Sail", cursive;
+  //color: $navy-blue;
+}
+
+// Alignment helpers
+.centering { text-align: center; }
+.left      { text-align: left; }
+.right     { text-align: right; }
+.middle    { text-align: middle; }
+.center    { align: center; }
+
+// Color helpers
+.clr-accent { color: $accent-teal; }
+.clr-navy   { color: $navy-blue; }
+
+// optional
+.clr-red    { color: $accent-red; }
+.clr-green    { color: $accent-green; }
+
+
+
+.reveal .slide-logo {
+  max-height: 55px;
+  max-width: 55px;
+}
+
+.reveal .slide-number {
+  background-color: transparent;
+  color: $navy-blue;
+}
+
+// ─────────────────────────────────────────────
+// SPEAKERS CARDS
+// ─────────────────────────────────────────────
+
+.card {
+  padding: 2rem;
+  //border-top: 8px solid;
+  border-radius: 0.5rem; 
+  box-shadow: 0 1rem 1.5rem -0.5rem rgba(0 50 100 / 0.15);
+  background: #eaedf0;
+  text-align: center;
+  font-size: 1.5rem;
+
+h3 { color: $navy-blue; }
+
+}
+
+/* On mouse-over, add a deeper shadow */
+.card:hover {
+  box-shadow: 0 8px 16px 0 rgb(220, 220, 220);
+}
+
+.layout-grid {
+  --gap: 0.85rem;
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (min-width: 800px) {
+  .layout-grid {
+    grid-template-columns: 1fr 1fr 1fr; // inc or dec 1fr to inc or dec the number of cards
+  }
+}
+
+.layout-grid > * {
+  flex: 1;
+}
+
+.col {
+  display: grid;
+  gap: var(--gap);
+  align-content: center;
+}
+
+// ─────────────────────────────────────────────
+// SPEAKERS CARDS end here
+// ─────────────────────────────────────────────
+
+
+// ─────────────────────────────────────────────
+// FINANCE TABLE starts here
+// ─────────────────────────────────────────────
+
+// FINANCE TABLE (donations & expenses)
+// Usage:
+// :::{.finance-table}
+// | Category | Amount (₹) |
+// |---|---|
+// | Donations Received | 38,000 |
+// | Expenses | -38,250 |
+// :::
+// To color specific amounts, wrap the number in a span with class
+// .amount-positive (donations) or .amount-negative (expenses), e.g.
+// [₹38,000]{.amount-positive} or [-₹38,250]{.amount-negative}
+// ================================================================
+.finance-table {
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75em;
+    margin-top: 0.5em;
+  }
+ 
+  thead {
+    background-color: $navy-blue;
+    color: $white;
+  }
+ 
+  th {
+    padding: 0.5em 0.8em;
+    text-align: left;
+    font-weight: 600;
+  }
+ 
+  td {
+    padding: 0.45em 0.8em;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+ 
+  tbody tr:nth-child(even) {
+    background-color: rgba(27,77,62,0.05);
+  }
+ 
+  tbody tr:hover {
+    background-color: rgba(201,154,46,0.12);
+  }
+}
+ 
+// Explicit helper classes if you prefer manual control per cell/row
+.amount-positive { color: $accent-teal; font-weight: 600; }
+.amount-negative { color: $accent-red; font-weight: 600; }
+ 
+
+// ─────────────────────────────────────────────
+// FINANCE TABLE ends here
+// ─────────────────────────────────────────────
+
+
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* Space between the two images */
+}
+
+.round-figure {
+  text-align: center;
+  margin: 0;
+}
+
+.round-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover; /* Ensures the image covers the circle without distortion */
+}
+
+figcaption {
+  margin-top: 10px;
+  font-family: sans-serif;
+  font-size: 14px;
+}

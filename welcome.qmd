@@ -1,0 +1,476 @@
+---
+title: "Welcome!"
+subtitle: 3rd SARA Winter School - "Statistics using R"<br>25-29 December 2026, Sonipat (HR)
+format:
+  revealjs:
+    theme: [default, theme-3sws.scss]
+    logo: images/logo-sara.png
+    slide-number: false
+    incremental: false
+    menu: false
+    scrollable: true
+    progress: false
+    transition: slide
+    lightbox: true
+    embed-resources: true
+    controls: auto
+filters:
+   - roughnotation
+#footer: "[Study Material Website](https://sara-course-r4b.netlify.app/)"  
+title-slide-attributes: 
+  data-background-image: "https://images.unsplash.com/vector-1783802830495-774b30de147a?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  #data-background-color: black
+  data-background-size: cover
+  data-background-opacity: 25%
+---
+
+## {.centering}
+
+<br>
+
+::: {.columns}
+
+::: {.column width="35%"}
+
+![](images/welcome/savi.png){fig-alt="Sara's headshot" fig-align="center" width=250px style="border-radius: 50%;"}
+
+#### Savitribai Phule (1831-1897)<br>🪷🙏🏽🪷
+
+:::
+
+
+::: {.column width="20%"}
+
+<br>
+
+![](images/welcome/logo-gold-sara.png)
+
+:::
+
+::: {.column width="35%"}
+
+![](images/welcome/ramai.png){fig-alt="Sara's headshot" fig-align="center" width=250px style="border-radius: 50%;"}
+
+#### Ramabai Ambedkar (1898-1935)<br>🪷🙏🏽🪷
+
+:::
+
+[**Savitribai Ramabai (SARA) Institute of Data Science, Sonipat**]{.r-fit-text}
+
+:::
+
+::: footer
+AI images $\cdot$ Title slide background <a href="https://unsplash.com/illustrations/abstract-blue-and-teal-waves-flow-across-a-white-background-PIzmCPaBlDI?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Illustration</a> by <a href="https://unsplash.com/@pinkyartz/illustrations?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Betsy Nwankwo</a> on <a href="https://unsplash.com/illustrations?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText">Unsplash</a>
+:::
+
+## SARA Education Trust {background-image="images/welcome/logo-gold-sara.png" background-size="20%" background-position="80%" visibility="hidden"}
+
+::: {.columns}
+
+::: {.column}
+
+::: {.nonincremental}
+
+> Education for everyone
+
+<br>
+
+- 05 Apr 2023: First class of SARA.
+
+- 02 Mar 2024: Trust registered in Delhi.
+
+- Around 300 students benefited.
+
+:::
+
+:::
+
+::: {.column}
+
+:::
+
+:::
+---
+
+## Free Education at SARA {.centering}
+
+<br>
+
+:::: {.layout-grid}
+
+::: {.col}
+
+![](https://images.unsplash.com/vector-1754892088393-6781a854f1b7?q=80&w=1412&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D){width="60%"}
+
+### SARA Bridge Courses
+
+:::
+
+::: {.col}
+
+![](images/welcome/coding-window.png){width="45%"}
+
+### **Data Literacy Workshops**
+
+:::
+
+::: {.col}
+
+![](https://images.unsplash.com/vector-1754892062331-b6723c9d6e2c?q=80&w=1412&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D){width="60%"}
+
+### SARA Online Book Club
+
+::: 
+
+::::
+
+::: footer
+<a href="https://unsplash.com/illustrations/three-friends-taking-selfies-with-phones-oLTqZPW94DQ?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Illustrations</a> by <a href="https://unsplash.com/@kertiaa/illustrations?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Muhammad Afandi</a> on <a href="https://unsplash.com/illustrations?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+:::
+
+## Data & Research Trainings {visibility="hidden"}
+
+> To overcome the fear of coding & numbers
+
+<br>
+
+- 08 Non-profit^1^ trainings held with +100 participants (female 60%).
+
+- 5 days, offline, in Dr. Ambedkar Bhawan, Sonipat (HR).
+
+- Majority PhD students, first time coders, 99% from marginalised community.
+
+- Invited international pro bono guest speakers.
+
+::: {.aside}
+^1^ Participants pay only for their food and accommodation.
+:::
+---
+
+## SARA Data Schools {background-color="cream"}
+
+::: {.panel-tabset}
+
+### July Summer School 
+
+::: {layout="[[1,1], [1]]" layout-valign="bottom"}
+
+![1st Summer School, 22-26, July 2024](images/welcome/summer-students1.jpeg)
+
+![2nd Summer School, 25-29, July 2025](images/welcome/summer-students2.png)
+
+![3rd Summer School - "R for Researchers" 22-26, July 2026](images/welcome/summer-students3.jpeg)
+
+:::
+
+### December Winter School
+
+::: {#fig-winter layout-ncol=2 layout-valign="bottom"}
+
+![1st, 16-20, Dec 2024](images/welcome/winter-students1.jpeg){#fig-surus}
+
+![2nd, 23-27,  Jan 2026](images/welcome/winter-students2.jpeg){#fig-hanno}
+
+Participants of the SARA Winter Schools "Statistics using R"
+:::
+
+### March Coding Bootcamp
+
+🎉 Completely free for all women in celebration of *International Women’s Day*
+
+::: {#fig-bootcamp layout-ncol=2 layout-valign="bottom"}
+
+![1st, 3-7, March 2025](images/welcome/bootcamp-students1.jpeg){#fig-surus}
+
+![2nd, 20-22, March 2026](images/welcome/bootcamp-students2.png){#fig-hanno}
+
+Participants of the SARA Coding Bootcamps "Publish using Quarto"
+
+:::
+
+::: 
+
+# 3rd SARA<br>Winter School {background-image="images/welcome/flyer.jpeg" background-size="contain" background-position="right" background-color="#0F766E"}
+
+## Statistics using R
+
+> To remove the fear of numbers.
+
+<br>
+
+👥 Only 20 seats
+
+📅 25-29 December 2026
+
+🍲 Food and stay included
+
+📍 Dr. Ambedkar Bhawan, Sonipat, Haryana
+
+## Programme 
+
+
+| Date | Focus |
+|-|-----|
+| **25 Dec.** | Getting started: R/RStudio, data types, importing data and tidy data |
+| **26 Dec.** | Describing data: summary statistics, tables, distributions & ggplot2 |
+| **27 Dec.** | From sample to population: sampling, probability & confidence intervals |
+| **28 Dec.** | Testing ideas: hypothesis tests, *t*-test, chi-square & ANOVA |
+| **29 Dec.** | Relationships and reporting: correlation, regression & sharing results; closing ceremony around 7 PM |
+| 30 Dec.| *Departure* |
+
+## Our Supporters 
+
+<br>
+<br>
+<br>
+
+:::: {.centering}
+::: {layout="[5,-1,5]" layout-valign="center"}
+
+![](images/welcome/sonipat-bhawan.png)
+
+![](images/welcome/JumpingRivers_Primary.png){width="2.5in"}
+
+:::
+::::
+
+## Instructors {.centering}
+
+<div class="image-container">
+  <figure class="round-figure">
+    <img src="images/welcome/speaker-gaston.jpg" alt="First Image" class="round-img">
+    <figcaption><b>Dr. Gastón Becerra</b><br>Uni. of Buenos Aires</figcaption>
+  </figure>
+  
+  <figure class="round-figure">
+    <img src="images/welcome/speaker-emi.jpg" alt="Second Image" class="round-img">
+    <figcaption><b>Dr. Emi Tanaka</b><br>The Australian National Uni.</figcaption>
+  </figure>
+  
+  <figure class="round-figure">
+    <img src="images/welcome/speaker-victoria.jpg" alt="Second Image" class="round-img">
+    <figcaption><b>Ms. Victoria Muchoki</b><br>Healthcare Data Analyst</figcaption>
+  </figure>
+</div>
+
+<div class="image-container">
+  <figure class="round-figure">
+    <img src="images/welcome/speaker-sandra.jpeg" alt="Second Image" class="round-img">
+    <figcaption><b>Dr. Sandra Barragán</b><br>Statistics Spain (INE)</figcaption>
+  </figure>
+  
+  <figure class="round-figure">
+    <img src="images/welcome/speaker-ajay.jpeg" alt="Second Image" class="round-img">
+    <figcaption><b>Dr. Ajay Kumar Koli</b><br>SARA Institute</figcaption>
+  </figure>
+</div>
+
+
+
+## Instructors {visibility="hidden"}
+
+:::: {.layout-grid}
+
+::: {.col}
+::: {.card}
+
+![](images/welcome/gaston.jpg)
+
+**Gastón Becerra, PhD** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/gaston-becerra-sociologia/)
+
+Assist. Prof. of Sociology 
+
+University of Buenos Aires, Argentina.
+
+
+:::
+:::
+
+::: {.col}
+::: {.card}
+
+![](images/welcome/emi.jpg)
+
+**Emi Tanaka, PhD** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/emitanaka/)
+
+Academic Statistician 
+
+The Australian National University, Australia.
+
+:::
+:::
+
+::::
+
+## 3rd SARA Winter School Participants {background-image="images/welcome/participants.png" background-size="contain" background-position="125%"}
+
+::: {.columns}
+
+::: {.column}
+
+(@) Kajal Mahor
+
+(@) Shreeti Chauhan
+
+(@) Dr. Krishan Kumar
+
+(@) Shubham Mahor
+
+(@) Mousumi Borkar
+
+(@) Kusuma Bhumireddy
+
+(@) Achal Bujade
+
+(@) Amit Kumar
+
+(@) Vigneshawaran
+
+(@) Pranav Dande
+
+:::
+
+::: {.column}
+
+(@) Anchal Soni
+
+(@) Roshan Pandey
+
+(@) Vikash Paonam
+
+(@) Rajat Ambade
+
+(@) Rohit Kumar
+
+(@) Tejaswini Dole
+
+(@) D. Shravan 
+
+(@) Angad Dere
+
+:::
+
+:::
+
+## Daily Logistics
+
+::: panel-tabset
+### {{< fa utensils >}} Food
+
+| Activity             | Time                        |       
+|----------------------|-----------------------------|
+| {{< fa coffee >}} Breakfast | 08:30 AM to 09:30 AM |
+| {{< fa bowl-rice >}} Lunch        | 01:30 PM to 02:30 PM |
+| {{< fa moon >}} Dinner      | 07:30 PM to 08:30 PM |
+
+### {{< fa laptop >}} Lectures
+
+| Activity         | Time                               |
+|------------------|---------------------------|
+| **{{< fa line-chart >}} Class 1** | **10:00 AM to 11:30 AM**  |
+| {{< fa refresh >}} Discussion | 30 minutes            |
+| **{{< fa line-chart >}} Class 2**  | **12:00 AM to 01:30 PM**  |
+| {{< fa pizza-slice >}} Lunch  | 01:30 AM to 02:30 PM  |
+| **{{< fa line-chart >}} Class 3**  | **02:30 PM to 04:00 PM**  |
+| {{< fa refresh >}} Discussion | 30 minutes            |
+| **{{< fa line-chart >}} Class 4** | **04:30 PM to 06:00 PM**  |
+
+:::
+
+## Code of Conduct {.scrollable}
+
+> ### SARA is an Ambedkarite community space. All participants are expected to uphold the values of equality, dignity, and respect throughout the summer school. 
+
+
+::: {.incremental}
+- [**Be Respectful & Kind**
+Treat every participant, speaker, and staff member with dignity. Discrimination or disrespectful behaviour of any kind will not be tolerated.]{.fragment .fade-in-then-semi-out}
+
+- [**Be on Time**
+Attend all sessions and meals punctually. If unavoidable, inform the coordinator in advance.]{.fragment .fade-in-then-semi-out}
+
+- [**Attend All Sessions**
+Full participation is expected. Unexplained absences may result in certificate being withheld.]{.fragment .fade-in-then-semi-out}
+
+- [**Closing at 10:00 PM**
+All participants must be back in Dr. Ambedkar Bhawan by 10:00 PM every night, no exceptions.]{.fragment .fade-in-then-semi-out}
+
+- [**Strictly Prohibited**
+Smoking, alcohol, and non-vegetarian food are not allowed inside Dr. Ambedkar Bhawan.]{.fragment .fade-in-then-semi-out}
+
+- [**Keep Spaces Clean**
+Keep your room and all shared spaces clean and tidy. Damage to property is the individual's responsibility.]{.fragment .fade-in-then-semi-out}
+
+- [**Responsible Device Use**
+Use devices for learning during sessions. Do not record lectures or participants without permission.]{.fragment .fade-in-then-semi-out}
+
+- [**Report Concerns**
+Feel unsafe or witness misconduct? Report it confidentially to the organiser immediately.]{.fragment .fade-in-then-semi-out}
+
+- [**Meals Are at Fixed Times**
+Be on time for meals to avoid waste and inconvenience to the kitchen staff.]{.fragment .fade-in-then-semi-out}
+:::
+
+## Need Help! You Are Encouraged To {.scrollable} 
+
+- [**There are no silly questions.** If you are confused, at least five others in the room are too. Your question helps everyone.]{.fragment .fade-in-then-semi-out}
+
+- [**Raise your hand anytime during the session.** We would rather pause and explain than have you left behind.]{.fragment .fade-in-then-semi-out}
+
+- [**If you miss a step, say so immediately.** It is easier to fix in the moment than to carry confusion forward.]{.fragment .fade-in-then-semi-out}
+
+- [**You do not need to understand everything at once.** R takes time. Confusion is not failure - it is the beginning of learning.]{.fragment .fade-in-then-semi-out}
+
+- [**Help your neighbour, but do not fall behind yourself.** If the person next to you is struggling, a quiet word helps - but flag to the instructor too.]{.fragment .fade-in-then-semi-out}
+
+- [**After the session, ask freely.** Approach the instructor or volunteer during breaks, meals, or free time. We are here for you beyond the classroom too.]{.fragment .fade-in-then-semi-out}
+
+- [**On the WhatsApp group, no question is too basic.** Post your error, your screenshot, your confusion - someone will respond.]{.fragment .fade-in-then-semi-out}
+
+- [**If something feels uncomfortable in the classroom, tell us.** We want this to be a safe learning space. Your feedback makes us better.]{.fragment .fade-in-then-semi-out}
+
+## 🚨 Contact Numbers:
+
+| Name                                                       | Mobile       |
+|-----------------------------|--------------|
+| **SARA** Office                                            | 925 315 2024 |
+| **Mr. Rajesh Kataria**, President <br>Dr. Ambedkar Bhawan  | 90134 99562  |
+| **Mr. Surender Kumar**, Vice President <br>Dr. Ambedkar Bhawan  | 98132 22922  |
+| **Mr. Raj Pal**, Supervisor <br>Dr. Ambedkar Bhawan        | 93063 42596<br>99917 73740  |
+
+## 
+
+:::::: columns
+::: {.column .centering width="30%"}
+<br> <br>
+
+![Savitribai Ramabai (SARA) Institute of Data
+Science](images/logo-sara.png){width=70%}
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column  width="60%"}
+<br>
+<br>
+<br>
+{{< fa mobile-screen >}}   925 315 2024 <br> {{< fa envelope >}}  
+[sara.institute.info\@gmail.com](mailto:%20sara.institute.info@gmail.com)
+<br> {{< fa globe >}}   <https://sara-edu.netlify.app/>
+
+<br> Follow SARA on Social Media.<br>
+
+[{{< fa brands github >}}](https://github.com/sara-edu)  
+[{{< fa brands twitter >}}](https://twitter.com/sara_institute)  
+[{{< fa brands facebook >}}](https://www.facebook.com/profile.php?id=61564043738390)
+  [{{< fa brands youtube >}}](https://www.youtube.com/@SARADataScience)
+ 
+[{{< fa brands linkedin >}}](https://www.linkedin.com/company/sara-institute/)
+ 
+[{{< fa brands whatsapp >}}](https://whatsapp.com/channel/0029Va4r7rGLCoWycMwThl2J)
+ 
+[{{< fa brands instagram >}}](https://www.instagram.com/sara_data_sci/)
+:::
+::::::
+

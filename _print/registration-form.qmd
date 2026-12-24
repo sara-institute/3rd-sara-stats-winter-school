@@ -1,0 +1,11 @@
+---
+# One-page registration form per participant, with a photograph box and an automatic
+# registration number. Extra numbered blank forms for walk-ins are added at the end
+# (how many: extra-blank-forms in _config.typ).
+---
+
+```{=typst}
+#show: setup.with(footer-on: false, margin: (x: 1.5cm, top: 1.5cm, bottom: 0.9cm))
+#set document(title: "Registration forms: " + event.title, author: event.org)
+#registration-forms()
+```

@@ -1,0 +1,231 @@
+---
+# Food menu and rough kitchen requirement for the 3rd SARA Winter School.
+# Edit headcounts, the buffer, the menu and the per-person quantities in the Typst block below.
+# Colours and fonts come from _config.typ and _lib.typ.
+format:
+  typst:
+    papersize: a4
+    keep-typ: false
+    font-paths: [fonts]
+    include-in-header:
+      - _config.typ
+      - _lib.typ
+---
+
+```{=typst}
+#show: setup
+#set document(title: "Food menu and kitchen estimate: " + event.title, author: event.org)
+
+// =====================================================================
+//  1. PEOPLE AND BUFFER (edit here)
+// =====================================================================
+#let participants = 18
+#let staff = 5
+#let cooks = 2
+#let regular = participants + staff + cooks        // 25 people at every normal meal
+#let last-dinner = 50                              // guests at the closing dinner on 29 Dec
+#let buffer = 1.10                                 // 10% extra for second helpings and waste
+
+// =====================================================================
+//  2. INGREDIENT LIST: name, unit, group (the order here is the order in the final table)
+// =====================================================================
+#let catalog = (
+  ("Rice", "g", "Grains and flour"),
+  ("Wheat flour (atta)", "g", "Grains and flour"),
+  ("Poha (flattened rice)", "g", "Grains and flour"),
+  ("Besan (gram flour)", "g", "Grains and flour"),
+  ("Bread slices", "pcs", "Grains and flour"),
+  ("Moong / masoor dal", "g", "Pulses"),
+  ("Urad dal (washed)", "g", "Pulses"),
+  ("Black urad (sabut)", "g", "Pulses"),
+  ("White chana (kabuli)", "g", "Pulses"),
+  ("Rajma", "g", "Pulses"),
+  ("Potato", "g", "Vegetables"),
+  ("Onion", "g", "Vegetables"),
+  ("Tomato", "g", "Vegetables"),
+  ("Green peas (shelled)", "g", "Vegetables"),
+  ("Cauliflower", "g", "Vegetables"),
+  ("Mixed vegetables (carrot, beans, etc.)", "g", "Vegetables"),
+  ("Saag (mustard greens / spinach)", "g", "Vegetables"),
+  ("Bathua", "g", "Vegetables"),
+  ("Petha (ash gourd)", "g", "Vegetables"),
+  ("Green chilli", "g", "Vegetables"),
+  ("Ginger and garlic", "g", "Vegetables"),
+  ("Coriander leaves", "g", "Vegetables"),
+  ("Cooking oil", "g", "Oil, dairy and other"),
+  ("Butter", "g", "Oil, dairy and other"),
+  ("Fresh cream", "ml", "Oil, dairy and other"),
+  ("Curd", "g", "Oil, dairy and other"),
+  ("Milk (for tea)", "ml", "Oil, dairy and other"),
+  ("Sugar", "g", "Oil, dairy and other"),
+  ("Tea leaves", "g", "Oil, dairy and other"),
+  ("Coffee powder", "g", "Oil, dairy and other"),
+  ("Peanuts", "g", "Oil, dairy and other"),
+  ("Salt", "g", "Oil, dairy and other"),
+  ("Spice powders (turmeric, chilli, coriander, garam masala)", "g", "Oil, dairy and other"),
+)
+#let groups = ("Grains and flour", "Pulses", "Vegetables", "Oil, dairy and other")
+
+// =====================================================================
+//  3. THE MENU: dish text, and rough raw quantity PER PERSON (g, ml or pieces)
+// =====================================================================
+// Added to every cooked meal: salt, spices, chilli, ginger-garlic, coriander leaves.
+#let common = (("Salt", 4), ("Spice powders (turmeric, chilli, coriander, garam masala)", 4),
+  ("Green chilli", 5), ("Ginger and garlic", 8), ("Coriander leaves", 5))
+
+#let meal(dish, items, n: none) = (dish: dish, items: items + common, n: n)
+
+// the daily tea and black coffee (no common items)
+#let tea = (dish: "Tea in the morning / black coffee in the evening",
+  items: (("Milk (for tea)", 80), ("Sugar", 13), ("Tea leaves", 2), ("Coffee powder", 2)), n: none)
+
+#let rice = ("Rice", 60)
+#let roti = ("Wheat flour (atta)", 90)
+
+#let poha = meal("Poha", (("Poha (flattened rice)", 80), ("Potato", 25), ("Onion", 25), ("Peanuts", 10), ("Cooking oil", 10)))
+#let saag = ("Saag (mustard greens / spinach)", 200)
+
+#let menu = (
+  (day: "DAY 1", date: "25 Dec",
+   b: poha,
+   l: meal("Aalu matar, roti, rice", (("Potato", 120), ("Green peas (shelled)", 50), ("Onion", 30), ("Tomato", 40), ("Cooking oil", 12), roti, rice)),
+   d: meal("Hara saag, rice, roti", (saag, ("Onion", 25), ("Cooking oil", 12), roti, rice)),
+   t: tea),
+  (day: "DAY 2", date: "26 Dec",
+   b: meal("Aalu paratha", (("Wheat flour (atta)", 90), ("Potato", 120), ("Onion", 15), ("Cooking oil", 15))),
+   l: meal("Bathua daal, rice, roti", (("Moong / masoor dal", 45), ("Bathua", 100), ("Onion", 20), ("Tomato", 20), ("Cooking oil", 8), roti, rice)),
+   d: meal("White chane, roti, rice", (("White chana (kabuli)", 55), ("Onion", 30), ("Tomato", 40), ("Cooking oil", 12), roti, rice)),
+   t: tea),
+  (day: "DAY 3", date: "27 Dec",
+   b: poha,
+   l: meal("Kaadi pakoda, rice, roti", (("Besan (gram flour)", 55), ("Curd", 100), ("Onion", 30), ("Cooking oil", 35), roti, rice)),
+   d: meal("Mixed veg, rice, roti", (("Mixed vegetables (carrot, beans, etc.)", 150), ("Potato", 30), ("Onion", 25), ("Tomato", 30), ("Cooking oil", 12), roti, rice)),
+   t: tea),
+  (day: "DAY 4", date: "28 Dec",
+   b: meal("Gobhi paratha", (("Wheat flour (atta)", 90), ("Cauliflower", 130), ("Onion", 10), ("Cooking oil", 15))),
+   l: meal("Urad daal, rice, roti", (("Urad dal (washed)", 45), ("Onion", 20), ("Tomato", 25), ("Cooking oil", 10), roti, rice)),
+   d: meal("Rajma, rice, roti", (("Rajma", 50), ("Onion", 35), ("Tomato", 45), ("Cooking oil", 12), roti, rice)),
+   t: tea),
+  (day: "DAY 5", date: "29 Dec",
+   b: meal("Pyaz ke pakode + bread pakode", (("Besan (gram flour)", 45), ("Onion", 80), ("Bread slices", 2), ("Potato", 30), ("Cooking oil", 45))),
+   l: meal("Hara saag, rice, roti", (saag, ("Onion", 25), ("Cooking oil", 12), roti, rice)),
+   d: meal("Dry petha sabji, dal makhani, poori, rice, roti", (("Petha (ash gourd)", 150), ("Black urad (sabut)", 35), ("Rajma", 10), ("Butter", 10), ("Fresh cream", 15), ("Onion", 40), ("Tomato", 60), ("Cooking oil", 35), ("Wheat flour (atta)", 85), rice), n: last-dinner),
+   t: tea),
+)
+
+// =====================================================================
+//  4. CALCULATIONS (no need to edit)
+// =====================================================================
+#let servings(m) = if m.n == none { regular } else { m.n }
+
+#let day-totals(d) = {
+  let t = (:)
+  for m in (d.b, d.l, d.d, d.t) {
+    for (name, q) in m.items {
+      t.insert(name, t.at(name, default: 0) + q * servings(m))
+    }
+  }
+  t
+}
+
+#let grand = {
+  let g = (:)
+  for d in menu {
+    for (name, v) in day-totals(d) { g.insert(name, g.at(name, default: 0) + v) }
+  }
+  g
+}
+
+#let unit-of(name) = catalog.find(c => c.at(0) == name).at(1)
+
+// show a quantity with the buffer, rounded UP to the nearest half kg / half litre / 10 pieces
+#let show-qty(name, v) = {
+  let u = unit-of(name)
+  let x = v * buffer
+  if u == "pcs" { str(calc.ceil(x / 10) * 10) + " pcs" }
+  else if u == "ml" { str(calc.ceil(x / 500) / 2) + " litre" }
+  else { str(calc.ceil(x / 500) / 2) + " kg" }
+}
+
+// plain kg for the daily staples table (no buffer, one decimal)
+#let kg(v) = str(calc.round(v / 1000, digits: 1)) + " kg"
+
+// =====================================================================
+//  PAGE 1: MENU
+// =====================================================================
+#banner("Food menu", event.title + ": " + event.course,
+  right-top: "25 TO 29 DECEMBER", right-bottom: "Meals")
+#v(7pt)
+#text(size: 9pt)[Each meal is for about *#regular people* (#participants participants, #staff staff, #cooks cooks). The closing dinner on 29 December is for about *#last-dinner people*.]
+#v(5pt)
+
+#table(
+  columns: (2cm, 1fr, 1fr, 1fr, 3.1cm),
+  stroke: 0.5pt + line-grey, inset: (x: 6pt, y: 6pt), align: (left + horizon,) * 5,
+  table.header(th[Day], th[Breakfast], th[Lunch], th[Dinner], th[Tea / coffee]),
+  ..menu.map(d => (
+    table.cell(fill: tint, {
+      text(font: f-label, size: 9pt, weight: "bold", fill: green)[#d.day] + linebreak()
+      text(size: 9pt, weight: "bold")[#d.date]
+    }),
+    text(size: 9pt)[#d.b.dish],
+    text(size: 9pt)[#d.l.dish],
+    table.cell(fill: if d.d.n != none { tint } else { none },
+      text(size: 9pt)[#d.d.dish #if d.d.n != none [ \ #text(size: 8pt, fill: green, weight: "bold")[for about #d.d.n people]]]),
+    text(size: 8.5pt)[Tea (morning), black coffee (evening)],
+  )).flatten(),
+)
+
+#v(8pt)
+#block(width: 100%, stroke: 1pt + green, radius: 5pt, inset: (x: 10pt, y: 8pt))[
+  #text(font: f-label, weight: "bold", fill: green-dark)[Please check] \
+  #text(size: 9pt)[
+    The menu starts on 25 December breakfast. Participants are asked to reach on 24 December, so please also plan *dinner on 24 December*, and *breakfast on 30 December* if guests stay the night of 29 December.
+  ]
+]
+
+// =====================================================================
+//  PAGE 2: ESTIMATE
+// =====================================================================
+#pagebreak()
+#banner("Kitchen estimate", "Rough groceries and vegetables", right-top: "WITH 10% EXTRA", right-bottom: "Shopping list")
+#v(7pt)
+
+#text(size: 9pt)[Quantities are *rough*, worked out from typical raw amounts per person per meal. Totals include #calc.round((buffer - 1) * 100)% extra and are rounded up. Adjust to your cooks' habits and the actual headcount.]
+#v(6pt)
+
+// ---- staples per day ----
+#text(font: f-label, weight: "bold", fill: green, size: 9.5pt)[Rice and wheat flour (atta) per day, before the extra #calc.round((buffer - 1) * 100)%]
+#v(3pt)
+#table(
+  columns: (1fr, 1fr, 1fr),
+  stroke: 0.5pt + line-grey, inset: (x: 6pt, y: 4pt), align: (left, center, center),
+  table.header(th[Day], th[Rice], th[Wheat flour (atta)]),
+  ..menu.map(d => {
+    let t = day-totals(d)
+    (text(size: 9pt)[#d.day, #d.date], text(size: 9pt)[#kg(t.at("Rice", default: 0))], text(size: 9pt)[#kg(t.at("Wheat flour (atta)", default: 0))])
+  }).flatten(),
+  table.cell(fill: tint, text(size: 9pt, weight: "bold")[Total with extra]),
+  table.cell(fill: tint, text(size: 9pt, weight: "bold")[#show-qty("Rice", grand.at("Rice"))]),
+  table.cell(fill: tint, text(size: 9pt, weight: "bold")[#show-qty("Wheat flour (atta)", grand.at("Wheat flour (atta)"))]),
+)
+
+#v(8pt)
+#text(font: f-label, weight: "bold", fill: green, size: 9.5pt)[Full list for the five days]
+#v(3pt)
+#table(
+  columns: (1fr, 3.2cm),
+  stroke: 0.5pt + line-grey, inset: (x: 6pt, y: 2.2pt), align: (left, right),
+  table.header(th[Item], th[Total to buy]),
+  ..groups.map(gr => {
+    let rows = catalog.filter(c => c.at(2) == gr and c.at(0) in grand)
+    (
+      table.cell(colspan: 2, fill: tint, text(font: f-label, size: 8.5pt, weight: "bold", fill: green-dark)[#gr]),
+      ..rows.map(c => (text(size: 8.8pt)[#c.at(0)], text(size: 8.8pt)[#show-qty(c.at(0), grand.at(c.at(0)))])).flatten(),
+    )
+  }).flatten(),
+)
+
+#v(3pt)
+#text(size: 8pt, fill: grey)[Also keep: salt, hing, jeera, mustard seeds, lemon, curry leaves, pickle and papad if wanted, drinking water, gas or fuel, and disposable plates and glasses.]
+```

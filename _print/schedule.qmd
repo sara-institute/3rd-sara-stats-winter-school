@@ -1,0 +1,123 @@
+---
+# Programme schedule for the 3rd SARA Winter School: one page, five days, four classes a day.
+# Edit the times, topics and guest names in the `sched` list below. Colours and event details
+# come from _config.typ and _lib.typ, so the page matches the other PDFs.
+# The format block below forces a Typst PDF, even if this file sits in a project whose default is HTML.
+format:
+  typst:
+    papersize: a4
+    keep-typ: false
+    font-paths: [fonts]
+    include-in-header:
+      - _config.typ
+      - _lib.typ
+---
+
+```{=typst}
+#show: setup
+#set document(title: "Schedule: " + event.title, author: event.org)
+
+// ---------------- the programme (all times are Indian Standard Time) ----------------
+// Each class: t = time, and for an online guest talk also by = speaker, talk = title.
+#let sched = (
+  (day: "DAY 1", date: "25 Dec, Friday", topic: "Intro to R and RStudio", classes: (
+    (t: "10:00 to 11:15 AM"),
+    (t: "11:30 AM to 1:00 PM", by: "Dr. Emi Tanaka", talk: "Visualising Spatial Data in R"),
+    (t: "2:00 to 3:30 PM"),
+    (t: "4:00 to 5:30 PM"),
+  )),
+  (day: "DAY 2", date: "26 Dec, Saturday", topic: "Descriptive statistics", classes: (
+    (t: "10:00 to 11:30 AM"),
+    (t: "12:00 to 1:30 PM"),
+    (t: "2:30 to 4:00 PM", by: "Dr. Sandra Barragán", talk: "From Data to Models: Hands-On Machine Learning with R"),
+    (t: "4:30 to 6:00 PM"),
+  )),
+  (day: "DAY 3", date: "27 Dec, Sunday", topic: "Probability", classes: (
+    (t: "10:00 to 11:30 AM"),
+    (t: "12:00 to 1:30 PM"),
+    (t: "2:30 to 4:00 PM"),
+    (t: "4:30 to 6:00 PM", by: "Victoria Muchoki", talk: "Causation vs. Correlation"),
+  )),
+  (day: "DAY 4", date: "28 Dec, Monday", topic: "Hypothesis testing", classes: (
+    (t: "10:00 to 11:30 AM"),
+    (t: "12:00 to 1:30 PM"),
+    (t: "2:30 to 4:00 PM"),
+    (t: "6:30 to 8:30 PM", by: "Dr. Gastón Becerra", talk: "Working with APIs and Web Scraping in R"),
+  )),
+  (day: "DAY 5", date: "29 Dec, Tuesday", topic: "Correlation and regression", classes: (
+    (t: "10:00 to 11:30 AM"),
+    (t: "12:00 to 1:30 PM"),
+    (t: "2:30 to 4:00 PM"),
+    (t: "4:30 to 6:30 PM", by: "Dr. Gastón Becerra", talk: "Using LLMs for Qualitative Coding in R"),
+  )),
+)
+
+#let welcome = "From 9:30 to 10:00 AM: Welcome ceremony"
+
+#let closing = "From 7:00 to 8:30 PM: Thank you ceremony"
+
+// ---------------- one table cell ----------------
+#let class-cell(c) = {
+  let by = c.at("by", default: none)
+  table.cell(
+    fill: if by != none { tint } else { none },
+    stroke: if by != none { 0.9pt + green } else { 0.5pt + line-grey },
+    {
+      text(weight: "bold", size: 9pt)[#c.t]
+      if by != none {
+        v(3pt)
+        text(font: f-label, size: 7pt, weight: "bold", fill: green, tracking: 0.5pt)[ONLINE GUEST TALK]
+        linebreak()
+        text(size: 8.5pt, weight: "bold", fill: green-dark)[#by]
+        linebreak()
+        text(size: 8pt, fill: grey, style: "italic")[#c.talk]
+      }
+    },
+  )
+}
+
+// ---------------- the page ----------------
+#banner("Programme", event.title + ": " + event.course,
+  right-top: "25 TO 29 DECEMBER", right-bottom: "Schedule")
+#v(8pt)
+
+#block(width: 100%, stroke: 1pt + green, radius: 5pt, inset: (x: 10pt, y: 8pt))[
+  #text(font: f-label, weight: "bold", fill: green-dark)[Day 1 morning] #h(8pt) #text(weight: "bold")[#welcome]
+]
+
+#table(
+  columns: (3.4cm, 1fr, 1fr, 1fr, 1fr),
+  rows: (0.8cm,) + (3.1cm,) * sched.len(),
+  stroke: 0.5pt + line-grey, inset: (x: 6pt, y: 5pt), align: horizon,
+  table.header(th[Day], th[Class 1], th[Class 2], th[Class 3], th[Class 4]),
+  ..sched.map(d => (
+    table.cell(fill: tint, {
+      text(font: f-label, size: 9pt, weight: "bold", fill: green)[#d.day] + linebreak()
+      text(size: 9pt, weight: "bold")[#d.date] + v(3pt)
+      text(size: 8.5pt, fill: grey)[#d.topic]
+    }),
+    ..d.classes.map(class-cell),
+  )).flatten(),
+)
+
+#v(8pt)
+#block(width: 100%, stroke: 1pt + green, radius: 5pt, inset: (x: 10pt, y: 8pt))[
+  #text(font: f-label, weight: "bold", fill: green-dark)[Day 5 evening] #h(8pt) #text(weight: "bold")[#closing]
+]
+
+#v(6pt)
+#block(width: 100%, fill: tint, radius: 5pt, inset: (x: 10pt, y: 8pt))[
+  #text(font: f-label, weight: "bold", fill: green-dark)[Contact] \
+  Arrival and reporting: Mr. Raj Pal, 93063 42596 / 99917 73740 \
+  Women participants queries: Dr. Kiran Lata, 81680 60500 \
+  General queries: Dr. Ajay Kumar Koli, 925 315 2924 \
+  Email: #event.email
+]
+
+#v(6pt)
+#text(size: 8.5pt, fill: grey)[
+  //All times are Indian Standard Time (IST). Shaded boxes are online guest talks. \
+  //Venue: #event.venue.\ #event.contacts \
+  More details: #event.website
+]
+```

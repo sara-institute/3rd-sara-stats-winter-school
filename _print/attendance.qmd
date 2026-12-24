@@ -1,0 +1,11 @@
+---
+# Date-wise attendance sheets for the 3rd SARA Winter School: one page per day (25 to 29 Dec)
+# plus a one-page summary that shows who is eligible for the certificate.
+# Data comes from participants.csv; event details and the daily topics are in _config.typ.
+---
+
+```{=typst}
+#show: setup
+#set document(title: "Attendance sheets: " + event.title, author: event.org)
+#attendance()
+```

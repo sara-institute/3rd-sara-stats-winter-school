@@ -1,0 +1,926 @@
+---
+title: "From Data to Uncertainty"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+  html: 
+    code-copy: true  
+    embed-resources: true
+execute:
+  echo: true
+  eval: false
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+# Session 1: Probability and the Bell Curve
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+**This session (90 min):** from *describing* data to asking "how likely is it?"
+
+::: {.callout-box}
+Today's big idea: data are a **sample**. Probability helps us say how much to trust it.
+:::
+
+## What is probability?
+
+A number from **0 to 1** that tells how likely something is.
+
+| Value | Meaning |
+|---|---|
+| 0 | impossible |
+| 0.5 | as likely as not (a fair coin landing heads) |
+| 1 | certain |
+
+Long-run idea: if you repeat it many times, probability is the **share** of times it happens.
+
+## Probability from data
+
+If you pick one penguin at random, what is the chance it is a Gentoo?
+
+```{r}
+penguins |>
+  count(species) |>
+  mutate(p = round(n / sum(n), 3))
+
+mean(penguins$species == "Gentoo")
+```
+
+`mean()` of TRUE and FALSE gives the share of TRUE.
+
+## Three simple rules
+
+| Rule | Meaning | Example |
+|---|---|---|
+| **NOT** | chance it does not happen is `1 - p` | P(not Gentoo) |
+| **OR** | add chances (if they cannot both happen) | P(Adelie or Chinstrap) |
+| **AND** | multiply chances (if independent) | two heads in a row: 0.5 × 0.5 |
+
+```{r}
+1 - mean(penguins$species == "Gentoo")
+mean(penguins$species == "Adelie") + mean(penguins$species == "Chinstrap")
+0.5 * 0.5
+```
+
+## Hands-on: probabilities from penguins {.handson}
+
+```{r}
+mean(penguins$island == "Dream")
+mean(penguins$sex == "female", na.rm = TRUE)
+mean(penguins$species == "Gentoo" & penguins$sex == "female", na.rm = TRUE)
+```
+
+1. What is the chance of a penguin from Dream island?
+2. What is the chance of a female Gentoo?
+3. Is "Gentoo and female" smaller than "Gentoo"? Why?
+
+# Part 1: Simulation {.dark background-color="#1f4e9c"}
+
+## Let the computer toss coins
+
+```{r}
+sample(c("Head", "Tail"), size = 1)
+sample(c("Head", "Tail"), size = 10, replace = TRUE)
+```
+
+- `sample()` picks at random
+- `replace = TRUE` means each toss is independent
+
+Run it twice. Do you get the same answer?
+
+## `set.seed()`: repeat the same random numbers
+
+```{r}
+set.seed(2026)
+sample(1:6, 3)
+
+set.seed(2026)
+sample(1:6, 3)       # same answer again
+```
+
+::: {.callout-box}
+Use `set.seed()` so everyone in class gets the same result.
+:::
+
+## Few tosses versus many tosses
+
+```{r}
+set.seed(1)
+flips <- sample(c(0, 1), 10, replace = TRUE)
+mean(flips)               # share of heads in 10 tosses
+
+flips <- sample(c(0, 1), 10000, replace = TRUE)
+mean(flips)               # share of heads in 10000 tosses
+```
+
+With more tosses the share gets close to **0.5**. This is the *law of large numbers*.
+
+## See it settle down
+
+```{r}
+set.seed(2026)
+flips <- tibble(n = 1:2000,
+                head = sample(c(0, 1), 2000, replace = TRUE)) |>
+  mutate(prop_heads = cumsum(head) / n)
+
+ggplot(flips, aes(x = n, y = prop_heads)) +
+  geom_line(colour = "steelblue") +
+  geom_hline(yintercept = 0.5, linetype = "dashed", colour = "firebrick") +
+  labs(x = "Number of tosses", y = "Share of heads")
+```
+
+## Hands-on: roll a die {.handson}
+
+```{r}
+set.seed(7)
+rolls <- sample(1:6, 600, replace = TRUE)
+
+table(rolls)
+round(prop.table(table(rolls)), 3)
+```
+
+Each face should be close to 1/6 = 0.167. Is it exactly?
+
+## Your turn: simulate {.your-turn}
+
+::: {.task}
+1. Roll the die 60 times. Are the shares closer to or further from 0.167 than with 600 rolls?
+2. Estimate the chance of getting **at least one 6** in 3 rolls. Hint: `replicate(1000, any(sample(1:6, 3, replace = TRUE) == 6))` then `mean()`.
+:::
+
+::: {.timer}
+8 minutes
+:::
+
+# Part 2: Random variables {.dark background-color="#1f4e9c"}
+
+## Random variable and distribution
+
+A **random variable** is a number that comes from a chance process.
+
+| Kind | Example |
+|---|---|
+| Discrete | number of heads in 10 tosses |
+| Continuous | body mass of a randomly chosen penguin |
+
+Its **distribution** tells how likely each value is.
+
+## Binomial distribution
+
+Number of successes in a fixed number of tries, each with the same chance.
+
+```{r}
+dbinom(6, size = 10, prob = 0.5)      # exactly 6 heads in 10 tosses
+pbinom(6, size = 10, prob = 0.5)      # 6 heads or fewer
+1 - pbinom(6, size = 10, prob = 0.5)  # more than 6 heads
+```
+
+## Draw the binomial
+
+```{r}
+tibble(heads = 0:10, p = dbinom(0:10, size = 10, prob = 0.5)) |>
+  ggplot(aes(x = heads, y = p)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Number of heads in 10 tosses", y = "Probability")
+```
+
+# Part 3: The normal distribution {.dark background-color="#1f4e9c"}
+
+## The bell curve again
+
+For a measurement like body mass in one species, the **normal distribution** is a good model, described by a mean and a standard deviation.
+
+```{r}
+adelie_mass <- penguins |>
+  filter(species == "Adelie") |>
+  pull(body_mass_g)
+
+m <- mean(adelie_mass, na.rm = TRUE)
+s <- sd(adelie_mass, na.rm = TRUE)
+m
+s
+```
+
+## `pnorm()`: probability below a value
+
+What is the chance an Adelie penguin weighs **less than 3500 g**?
+
+```{r}
+pnorm(3500, mean = m, sd = s)
+```
+
+`pnorm()` gives the area under the bell curve **to the left** of the value.
+
+## Between two values
+
+Chance of weighing **between 3500 and 4500 g**:
+
+```{r}
+pnorm(4500, mean = m, sd = s) - pnorm(3500, mean = m, sd = s)
+```
+
+More than 4500 g:
+
+```{r}
+1 - pnorm(4500, mean = m, sd = s)
+```
+
+## `qnorm()`: the value for a probability
+
+Which body mass do **90%** of Adelie penguins fall below?
+
+```{r}
+qnorm(0.90, mean = m, sd = s)
+```
+
+| Function | You give | You get |
+|---|---|---|
+| `pnorm()` | a value | a probability |
+| `qnorm()` | a probability | a value |
+
+## The standard normal and z-scores
+
+A z-score says how many standard deviations a value is from the mean.
+
+```{r}
+z <- (3500 - m) / s
+z
+pnorm(z)                       # same answer as before
+pnorm(z, mean = 0, sd = 1)
+```
+
+## Does the model match the data?
+
+```{r}
+pnorm(3500, mean = m, sd = s)        # from the model
+mean(adelie_mass < 3500, na.rm = TRUE)   # from the real data
+```
+
+If these two numbers are close, the bell-curve model fits well.
+
+## Hands-on: Gentoo flippers {.handson}
+
+```{r}
+gentoo_flip <- penguins |>
+  filter(species == "Gentoo") |>
+  pull(flipper_length_mm)
+
+m2 <- mean(gentoo_flip, na.rm = TRUE)
+s2 <- sd(gentoo_flip, na.rm = TRUE)
+
+pnorm(215, mean = m2, sd = s2)
+mean(gentoo_flip < 215, na.rm = TRUE)
+```
+
+Is the model close to the data?
+
+## Is it really a bell? The Q-Q plot
+
+Points on the line mean the data are close to normal.
+
+```{r}
+ggplot(tibble(x = adelie_mass), aes(sample = x)) +
+  stat_qq() +
+  stat_qq_line(colour = "firebrick")
+```
+
+## When the bell does not fit
+
+All penguins together are **not** bell-shaped. There are three species.
+
+```{r}
+ggplot(penguins, aes(sample = body_mass_g)) +
+  stat_qq() +
+  stat_qq_line(colour = "firebrick")
+```
+
+::: {.callout-box}
+Always check the shape. Do not use `pnorm()` on a mixture of groups.
+:::
+
+## Your turn: normal probabilities {.your-turn}
+
+::: {.task}
+1. For Gentoo body mass, what is the chance of a penguin above 6000 g?
+2. Below which flipper length (Adelie) do 25% of penguins fall? Use `qnorm()`.
+3. Draw a Q-Q plot for Chinstrap `bill_length_mm`. Is it close to normal?
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+1. **Probability** is a number between 0 and 1
+2. `mean(condition)` gives a probability from data
+3. **Simulation** (`sample()`, `set.seed()`) lets the computer try it many times
+4. **Binomial** counts successes; **normal** models measurements
+5. `pnorm()` and `qnorm()` move between values and probabilities
+
+**Next session:** sampling and the central limit theorem.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `cannot take a sample larger than the population` | add `replace = TRUE` |
+| result is `NA` | add `na.rm = TRUE` |
+| `pnorm` gives a strange number | check you passed `mean =` and `sd =` |
+| different numbers from a friend | use the same `set.seed()` |
+| `object 'm' not found` | run the earlier line that creates it |
+
+# Session 2: Sampling and the Central Limit Theorem
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+mass <- penguins$body_mass_g[!is.na(penguins$body_mass_g)]
+```
+
+**This session (90 min):** why a sample can tell us about a whole population, and how sure we can be.
+
+::: {.callout-box}
+We can only ever measure a **sample**, but we want to know about the **population**.
+:::
+
+## Population and sample
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Population** | everyone we want to know about | all penguins on the islands |
+| **Sample** | the ones we measured | 344 penguins |
+| **Parameter** | a number for the population | the true mean body mass |
+| **Statistic** | a number from the sample | the sample mean |
+
+::: {.callout-box}
+Today we pretend the 342 penguins with body mass are our **whole population**, then draw small samples from it.
+:::
+
+## One sample
+
+```{r}
+set.seed(1)
+sample(mass, 30)                 # 30 random penguins
+mean(sample(mass, 30))           # their mean body mass
+mean(mass)                       # the "true" population mean
+```
+
+The sample mean is **close to**, but not the same as, the population mean.
+
+## Another sample, another mean
+
+```{r}
+mean(sample(mass, 30))
+mean(sample(mass, 30))
+mean(sample(mass, 30))
+```
+
+Every sample gives a **different** mean. This is called *sampling variation*.
+
+## Hands-on: draw samples {.handson}
+
+```{r}
+set.seed(2026)
+mean(sample(mass, 10))
+mean(sample(mass, 100))
+mean(mass)
+```
+
+Which is usually closer to the population mean: the small or the large sample?
+
+## How we sample matters
+
+| Method | How | Note |
+|---|---|---|
+| Simple random | everyone has an equal chance | the gold standard |
+| Stratified | random pick within groups | makes sure small groups appear |
+| Convenience | whoever is easy to reach | can be badly biased |
+
+```{r}
+penguins |>
+  group_by(species) |>
+  slice_sample(n = 10)       # 10 random penguins from each species
+```
+
+## A biased sample
+
+Suppose we only measure Gentoo penguins because they are easy to find:
+
+```{r}
+gentoo_mass <- penguins$body_mass_g[penguins$species == "Gentoo" & !is.na(penguins$body_mass_g)]
+
+mean(gentoo_mass)      # our "convenience" sample
+mean(mass)             # the true population mean
+```
+
+::: {.callout-box}
+A bigger sample does **not** fix bias. Only random sampling does.
+:::
+
+# Part 1: The sampling distribution {.dark background-color="#1f4e9c"}
+
+## Repeat 1000 times
+
+```{r}
+set.seed(2026)
+sample_means <- replicate(1000, mean(sample(mass, 30)))
+
+head(sample_means)
+mean(sample_means)
+```
+
+`replicate(1000, ...)` runs the code 1000 times. We now have 1000 sample means.
+
+## The distribution of sample means
+
+```{r}
+ggplot(tibble(sample_mean = sample_means), aes(x = sample_mean)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  geom_vline(xintercept = mean(mass), colour = "firebrick", linewidth = 1) +
+  labs(x = "Mean body mass of 30 penguins (g)", y = "Number of samples")
+```
+
+The red line is the true mean. The sample means are centred on it.
+
+## Compare with the population
+
+```{r}
+ggplot(tibble(mass = mass), aes(x = mass)) +
+  geom_histogram(bins = 30, fill = "darkorange", colour = "white") +
+  labs(x = "Body mass of one penguin (g)", y = "Number of penguins")
+```
+
+Individual penguins: wide and lumpy. Sample means: narrow and bell-shaped.
+
+## Standard error
+
+The **standard error (SE)** is the standard deviation of the sample means. It shows how much a sample mean usually varies.
+
+```{r}
+sd(sample_means)                   # from the simulation
+sd(mass) / sqrt(30)                # the formula: sd / sqrt(n)
+```
+
+The two numbers are close.
+
+::: {.callout-box}
+SD: spread of **individuals**. SE: spread of **sample means**.
+:::
+
+## Bigger samples give smaller SE
+
+```{r}
+set.seed(2026)
+sims <- map_dfr(c(10, 30, 100), function(n) {
+  tibble(n = n, sample_mean = replicate(1000, mean(sample(mass, n))))
+})
+
+sims |>
+  group_by(n) |>
+  summarise(se = round(sd(sample_mean), 1))
+```
+
+## Picture the effect of `n`
+
+```{r}
+ggplot(sims, aes(x = sample_mean)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  facet_wrap(~ n, labeller = label_both) +
+  labs(x = "Sample mean (g)", y = "Number of samples")
+```
+
+More penguins in the sample: the means bunch closer to the truth.
+
+## How often are we close?
+
+How often is a sample mean (n = 30) within 100 g of the truth?
+
+```{r}
+mean(abs(sample_means - mean(mass)) < 100)
+```
+
+With a larger sample, this share goes up. That is what "more data, more precision" means.
+
+## Hands-on: standard error {.handson}
+
+```{r}
+flip <- penguins$flipper_length_mm[!is.na(penguins$flipper_length_mm)]
+
+set.seed(5)
+one_sample <- sample(flip, 40)
+sd(one_sample) / sqrt(length(one_sample))
+```
+
+This is the SE of **one** sample mean, found without any repeating.
+
+# Part 2: The central limit theorem {.dark background-color="#1f4e9c"}
+
+## The big idea
+
+::: {.callout-box}
+**Central limit theorem:** if the sample is big enough, the sample mean follows a **bell curve**, even when the data themselves are not bell-shaped.
+:::
+
+- centred at the population mean
+- spread equal to the standard error, `sd / sqrt(n)`
+- it works better as `n` grows (about 30 is a common rule of thumb)
+
+## A very skewed population
+
+```{r}
+set.seed(11)
+skewed <- rexp(10000, rate = 1)
+
+ggplot(tibble(x = skewed), aes(x = x)) +
+  geom_histogram(bins = 40, fill = "darkorange", colour = "white")
+```
+
+Not a bell at all: a long tail to the right.
+
+## Its sample means
+
+```{r}
+skewed_means <- replicate(1000, mean(sample(skewed, 30)))
+
+ggplot(tibble(m = skewed_means), aes(x = m)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white")
+```
+
+The means form a **bell**. That is the central limit theorem at work.
+
+## Hands-on: the CLT yourself {.handson}
+
+```{r}
+set.seed(99)
+bd <- penguins$bill_depth_mm[!is.na(penguins$bill_depth_mm)]
+
+means_bd <- replicate(1000, mean(sample(bd, 30)))
+
+ggplot(tibble(m = means_bd), aes(x = m)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white")
+```
+
+Is the histogram of means bell-shaped? Is the histogram of `bd` itself?
+
+## Why the CLT matters
+
+- It lets us say how far a sample mean is **likely** to be from the population mean
+- About **95%** of sample means lie within **2 standard errors** of the truth
+- It is the base for confidence intervals and tests in the next sessions
+
+```{r}
+se <- sd(mass) / sqrt(30)
+mean(mass) + c(-2, 2) * se
+mean(abs(sample_means - mean(mass)) < 2 * se)    # close to 0.95
+```
+
+## SE for a proportion
+
+```{r}
+p <- mean(penguins$sex == "female", na.rm = TRUE)
+n <- sum(!is.na(penguins$sex))
+
+p
+sqrt(p * (1 - p) / n)         # standard error of a proportion
+```
+
+## Your turn: sampling {.your-turn}
+
+::: {.task}
+1. Take 1000 samples of size 25 from `flip` and plot the means.
+2. Compute their standard deviation. How close is it to `sd(flip) / sqrt(25)`?
+3. Repeat with size 100. What happens to the SE?
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+| Idea | Remember |
+|---|---|
+| Sample versus population | a statistic estimates a parameter |
+| Sampling variation | every sample gives a different mean |
+| Standard error | `sd / sqrt(n)`; shrinks as `n` grows |
+| Central limit theorem | sample means are bell-shaped for large `n` |
+
+**Next session:** confidence intervals.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `cannot take a sample larger than the population` | choose `n` below the data size, or `replace = TRUE` |
+| result is `NA` | `mass` was made without `NA`; check you ran the set-up |
+| `replicate` is slow | use 1000 repeats, not millions |
+| histograms look different from a friend | use the same `set.seed()` |
+
+# Session 3: Confidence Intervals
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+adelie <- penguins |> filter(species == "Adelie")
+x <- adelie$body_mass_g[!is.na(adelie$body_mass_g)]
+```
+
+**This session (90 min):** give an estimate **with** its uncertainty.
+
+::: {.callout-box}
+"The average body mass is 3700 g" is a guess. "Between 3650 and 3750 g" is more honest.
+:::
+
+## Point estimate and interval
+
+| Term | Meaning |
+|---|---|
+| **Point estimate** | one number from the sample, e.g. the mean |
+| **Confidence interval** | a range of believable values for the population |
+
+A 95% confidence interval is roughly
+
+> **estimate ± about 2 × standard error**
+
+## Compute it by hand
+
+```{r}
+n  <- length(x)
+m  <- mean(x)
+se <- sd(x) / sqrt(n)
+
+c(m - 2 * se, m + 2 * se)
+```
+
+## A more exact way: `t.test()`
+
+```{r}
+t.test(x)
+t.test(x)$conf.int
+```
+
+::: {.callout-box}
+For small samples we use the **t** distribution, which has slightly fatter tails than the normal.
+:::
+
+## Why t and not z?
+
+```{r}
+qnorm(0.975)            # about 1.96
+qt(0.975, df = 9)       # n = 10: larger multiplier
+qt(0.975, df = 151)     # n = 152: almost 1.96
+```
+
+Small samples need a wider interval, because we know less.
+
+## Hands-on: your first interval {.handson}
+
+```{r}
+gentoo <- penguins |> filter(species == "Gentoo")
+flip <- gentoo$flipper_length_mm[!is.na(gentoo$flipper_length_mm)]
+
+t.test(flip)$conf.int
+```
+
+Say in a sentence what this interval tells us.
+
+## How to read a confidence interval
+
+::: {.callout-box}
+"We are **95% confident** that the true mean body mass of Adelie penguins is between *low* and *high* grams."
+:::
+
+**Not correct:**
+
+- "95% of penguins weigh between low and high" (that is about individuals)
+- "There is a 95% chance the mean is in this interval" (the true mean is fixed; the interval is what varies)
+
+## What does "95%" mean?
+
+If we repeat the study many times, about **95 out of 100** intervals will contain the true mean.
+
+```{r}
+set.seed(1)
+pop <- penguins$body_mass_g[!is.na(penguins$body_mass_g)]
+true_mean <- mean(pop)
+
+intervals <- map_dfr(1:50, function(i) {
+  s  <- sample(pop, 30)
+  ci <- t.test(s)$conf.int
+  tibble(id = i, mean = mean(s), low = ci[1], high = ci[2])
+}) |>
+  mutate(hit = low <= true_mean & true_mean <= high)
+
+mean(intervals$hit)
+```
+
+## See the 50 intervals
+
+```{r}
+ggplot(intervals, aes(x = id, y = mean, ymin = low, ymax = high, colour = hit)) +
+  geom_pointrange() +
+  geom_hline(yintercept = true_mean, linetype = "dashed") +
+  coord_flip() +
+  scale_colour_manual(values = c("TRUE" = "steelblue", "FALSE" = "firebrick")) +
+  labs(x = "Sample number", y = "Body mass (g)", colour = "Contains\ntrue mean")
+```
+
+The red ones missed the true mean. We expect about 2 or 3 in 50.
+
+# Part 1: What changes the width? {.dark background-color="#1f4e9c"}
+
+## Three things
+
+| To make the interval narrower | Because |
+|---|---|
+| a **bigger** sample | SE becomes smaller |
+| **less** variation in the data | SD becomes smaller |
+| **lower** confidence (90% not 99%) | we accept a higher risk |
+
+## Confidence level
+
+```{r}
+t.test(x, conf.level = 0.90)$conf.int
+t.test(x, conf.level = 0.95)$conf.int
+t.test(x, conf.level = 0.99)$conf.int
+```
+
+A more confident interval has to be **wider**.
+
+## Sample size
+
+```{r}
+set.seed(3)
+small <- sample(x, 15)
+large <- sample(x, 100)
+
+t.test(small)$conf.int
+t.test(large)$conf.int
+```
+
+Which interval is narrower? Why?
+
+# Part 2: Intervals for proportions {.dark background-color="#1f4e9c"}
+
+## A proportion
+
+What share of penguins are female? We want an interval, not just one number.
+
+```{r}
+n_female <- sum(penguins$sex == "female", na.rm = TRUE)
+n_total  <- sum(!is.na(penguins$sex))
+
+n_female / n_total
+prop.test(n_female, n_total)$conf.int
+```
+
+## Hands-on: proportions {.handson}
+
+```{r}
+n_dream <- sum(penguins$island == "Dream")
+prop.test(n_dream, nrow(penguins))$conf.int
+```
+
+1. What share live on Dream?
+2. Does the interval include 0.5?
+
+# Part 3: The bootstrap {.dark background-color="#1f4e9c"}
+
+## An idea without formulas
+
+We have only **one** sample. So we **resample from our sample** many times, with replacement. This is called the *bootstrap*.
+
+```{r}
+set.seed(10)
+one_boot <- sample(x, length(x), replace = TRUE)
+mean(one_boot)
+```
+
+## Many bootstrap means
+
+```{r}
+boot_means <- replicate(2000, mean(sample(x, length(x), replace = TRUE)))
+
+quantile(boot_means, c(0.025, 0.975))      # 95% bootstrap interval
+t.test(x)$conf.int                         # compare with the t interval
+```
+
+The two intervals are very close.
+
+## Bootstrap works for any statistic
+
+A t-test interval is hard for the **median**. The bootstrap is easy:
+
+```{r}
+boot_medians <- replicate(2000, median(sample(x, length(x), replace = TRUE)))
+quantile(boot_medians, c(0.025, 0.975))
+```
+
+## Your turn: bootstrap {.your-turn}
+
+::: {.task}
+1. Find a 95% bootstrap interval for the **standard deviation** of Adelie body mass.
+2. Find a bootstrap interval for the median `flipper_length_mm` of Gentoo penguins.
+3. Is the Gentoo interval wider or narrower than the Adelie one?
+:::
+
+::: {.timer}
+10 minutes
+:::
+
+# Part 4: Compare and report {.dark background-color="#1f4e9c"}
+
+## Intervals for each species
+
+```{r}
+ci_table <- penguins |>
+  filter(!is.na(body_mass_g)) |>
+  group_by(species) |>
+  summarise(n = n(),
+            avg = mean(body_mass_g),
+            se = sd(body_mass_g) / sqrt(n),
+            low = avg - qt(0.975, n - 1) * se,
+            high = avg + qt(0.975, n - 1) * se)
+
+ci_table
+```
+
+## Plot the intervals
+
+```{r}
+ggplot(ci_table, aes(x = species, y = avg, ymin = low, ymax = high, colour = species)) +
+  geom_pointrange(linewidth = 1) +
+  labs(x = NULL, y = "Mean body mass (g), with 95% CI") +
+  theme(legend.position = "none")
+```
+
+When two intervals do **not** overlap, the groups likely really differ.
+
+## Write it in words
+
+Template:
+
+> The mean body mass of **Adelie** penguins was **3701 g** (95% CI: **3650 to 3753 g**, n = 151).
+
+Always give the estimate, the interval, the confidence level and the sample size.
+
+## Hands-on: report one {.handson}
+
+```{r}
+t.test(flip)
+```
+
+Write one sentence for Gentoo flipper length, using the template.
+
+## Recap of Day 3
+
+| Session | What we learned |
+|---|---|
+| 1 | probability, simulation, binomial, normal, `pnorm()`, `qnorm()` |
+| 2 | sampling variation, standard error, central limit theorem |
+| 3 | confidence intervals, t interval, proportions, bootstrap |
+
+::: {.callout-box}
+Every estimate should come with a **measure of uncertainty**.
+:::
+
+**Next (Day 4):** testing claims with p-values.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `not enough 'x' observations` | the group is too small or all `NA`; check `n` |
+| `object 'x' not found` | run the set-up chunk |
+| interval looks too narrow | check that you used `sd / sqrt(n)`, not `sd` |
+| `prop.test` needs counts | give the number of successes and the total, not the proportion |
+

@@ -1,0 +1,116 @@
+---
+# One-page participant feedback form for the 3rd SARA Winter School (blank; print one per participant).
+# Edit the lists of sessions and questions in the `days-rows`, `talk-rows` and `aspect-rows` lists below.
+format:
+  typst:
+    papersize: a4
+    keep-typ: false
+    font-paths: [fonts]
+    include-in-header:
+      - _config.typ
+      - _lib.typ
+---
+
+```{=typst}
+#show: setup.with(margin: (x: 1.5cm, top: 1.9cm, bottom: 1.5cm))
+#set document(title: "Feedback form: " + event.title, author: event.org)
+
+// ---------------- what participants rate ----------------
+#let days-rows = (
+  "Day 1: Intro to R and RStudio",
+  "Day 2: Descriptive statistics",
+  "Day 3: Probability",
+  "Day 4: Hypothesis testing",
+  "Day 5: Correlation and regression",
+)
+#let talk-rows = (
+  "Dr. Emi Tanaka: Visualising Spatial Data in R",
+  "Dr. Sandra Barragán: Machine Learning with R",
+  "Victoria Muchoki: Causation vs. Correlation",
+  "Dr. Gastón Becerra: APIs and Web Scraping in R",
+  "Dr. Gastón Becerra: LLMs for Qualitative Coding",
+)
+#let aspect-rows = (
+  "Clarity of teaching",
+  "Hands-on practice",
+  "Slides and course files",
+  "Support from volunteers",
+  "Venue and facilities",
+  "Food and stay",
+  "Overall organisation",
+)
+
+// ---------------- helpers ----------------
+#let rate-table(title, items) = table(
+  columns: (1fr,) + (0.6cm,) * 5,
+  stroke: 0.5pt + line-grey, inset: (x: 4pt, y: 3.2pt), align: (left + horizon,) + (center + horizon,) * 5,
+  table.header(th[#title], th[1], th[2], th[3], th[4], th[5]),
+  ..items.map(t => (text(size: 8.4pt)[#t], ..range(5).map(_ => checkbox()))).flatten(),
+)
+
+#let lines(n, h: 0.72cm) = stack(spacing: 0pt, ..range(n).map(_ => box(width: 100%, height: h,
+  stroke: (bottom: (paint: rgb("#8aa095"), thickness: 0.6pt, dash: "dotted")))))
+
+// ---------------- header ----------------
+#block(width: 100%, fill: hdr-fill, stroke: hdr-stroke, radius: 7pt, inset: (x: 13pt, y: 9pt))[
+  #text(font: f-label, size: 7.8pt, fill: hdr-kicker, weight: "bold", tracking: 1pt)[PARTICIPANT FEEDBACK FORM · #upper(event.org)] \
+  #text(size: 16pt, weight: "bold", fill: hdr-title)[#event.title: #event.course] \
+  #text(size: 9pt, fill: hdr-sub)[#event.dates · #event.venue.split(",").slice(0, 2).join(",")]
+]
+#v(5pt)
+#text(size: 9pt)[Thank you for learning with us. Your honest feedback helps us improve the next Winter School. Name is optional.]
+#v(3pt)
+
+#grid(columns: (2fr, 1fr), gutter: 14pt,
+  field(text()[Name (optional)]),
+  field(text()[Reg. no. (optional)]))
+
+// ---------------- ratings ----------------
+#section("Rate each part   (1 = poor, 5 = excellent)")
+#grid(columns: (1fr, 1fr), gutter: 12pt, align: top,
+  stack(spacing: 8pt,
+    rate-table("Learning days", days-rows),
+    rate-table("Guest talks (online)", talk-rows)),
+  stack(spacing: 8pt,
+    rate-table("Overall", aspect-rows),
+    block(width: 100%, stroke: 0.5pt + line-grey, inset: 6pt, radius: 3pt)[
+      #text(size: 8.4pt, weight: "bold")[Pace of the course] \
+      #v(2pt)
+      #opts(opt("Too slow"), opt("About right"), opt("Too fast"))
+      #v(5pt)
+      #text(size: 8.4pt, weight: "bold")[My confidence in using R] \
+      #v(2pt)
+      #text(size: 8.4pt)[Before: ] #opts(..range(1, 6).map(i => opt(str(i)))) \
+      #v(1pt)
+      #text(size: 8.4pt)[After: #h(5pt)] #opts(..range(1, 6).map(i => opt(str(i))))
+    ]))
+
+// ---------------- open comments ----------------
+#section("In your words")
+#text(size: 8.8pt)[What did you like most?]
+#lines(2)
+#v(2pt)
+#text(size: 8.8pt)[What should we improve?]
+#lines(2)
+#v(2pt)
+#text(size: 8.8pt)[Which topics would you like in the next workshop?]
+#lines(1)
+
+// ---------------- final questions ----------------
+#section("A few more questions")
+#grid(columns: (auto, 1fr), gutter: 8pt, row-gutter: 7pt, align: horizon,
+  text(size: 8.8pt)[Would you recommend this course?],
+  opts(opt("Yes"), opt("Maybe"), opt("No")),
+  text(size: 8.8pt)[I am interested in],
+  opts(opt("SARA updates"), opt("Volunteering"), opt("Next workshops"), opt("SARA Network")),
+  text(size: 8.8pt)[May we quote your comments?],
+  opts(opt("Yes, with my name"), opt("Yes, without my name"), opt("No")),
+)
+
+#v(8pt)
+#grid(columns: (2fr, 1fr), gutter: 14pt,
+  field(text()[Signature (optional)]),
+  field(text()[Date])) 
+#v(4pt)
+#align(center, text(size: 8.5pt, fill: grey)[Thank you! Please hand this form to the coordinator. · #event.email])
+```

@@ -1,0 +1,850 @@
+---
+title: "Testing Claims"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+  html: 
+    code-copy: true  
+    embed-resources: true
+execute:
+  echo: true
+  eval: false
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+# Session 1: The Logic of Hypothesis Testing
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+**This session (90 min):** how do we decide whether a pattern is **real** or just **chance**?
+
+::: {.callout-box}
+Day 3 gave us estimates with uncertainty. Today we use that uncertainty to **test a claim**.
+:::
+
+## A question about chance
+
+Someone says: "This coin is fair." You toss it 100 times and get **60 heads**.
+
+- A fair coin should give about 50 heads
+- 60 is more than 50, but is it **too far** to be luck?
+
+This is the question every statistical test answers.
+
+## Null and alternative hypotheses
+
+| | Meaning | Coin example |
+|---|---|---|
+| **Null, H0** | nothing special is going on | the coin is fair (p = 0.5) |
+| **Alternative, H1** | something is going on | the coin is not fair (p ≠ 0.5) |
+
+::: {.callout-box}
+We start by **assuming H0 is true**, then ask how surprising our data would be.
+:::
+
+## Think like a court
+
+| Court | Statistics |
+|---|---|
+| Presumed innocent | assume H0 is true |
+| Evidence | the data |
+| "Beyond reasonable doubt" | a very small p-value |
+| Not guilty | we **fail to reject** H0 (not proof of H0) |
+
+## The p-value
+
+::: {.callout-box}
+**p-value** = the chance of getting a result **at least this extreme**, if H0 were true.
+:::
+
+- Small p: our data would be very surprising under H0, so we doubt H0
+- Large p: our data are quite ordinary under H0
+
+## Find the p-value by simulation
+
+```{r}
+set.seed(2026)
+heads <- rbinom(10000, size = 100, prob = 0.5)    # 10000 fair-coin experiments
+
+mean(abs(heads - 50) >= 10)    # how often is the result 10 or more from 50?
+```
+
+Out of 10 000 fair coins, this share is as extreme as our 60 heads. That share is the p-value.
+
+## The same with a ready test
+
+```{r}
+binom.test(60, 100, p = 0.5)
+```
+
+Read three things in the output: the **p-value**, the **estimate** and the **confidence interval**.
+
+## Steps of every test
+
+1. State **H0** and **H1**
+2. Choose the **significance level** `alpha` (usually 0.05)
+3. Compute a **test statistic** and its **p-value**
+4. **Decide:** if `p < alpha`, reject H0; otherwise do not reject
+5. **Say it in words**, with the size of the effect
+
+## The decision rule
+
+| p-value | Decision at alpha = 0.05 |
+|---|---|
+| p < 0.05 | reject H0: the result is "statistically significant" |
+| p ≥ 0.05 | do not reject H0: not enough evidence |
+
+::: {.callout-box}
+0.05 is a convention, not a law. A p of 0.049 and 0.051 are almost the same evidence.
+:::
+
+## Hands-on: is the coin fair? {.handson}
+
+```{r}
+binom.test(55, 100, p = 0.5)$p.value
+binom.test(60, 100, p = 0.5)$p.value
+binom.test(70, 100, p = 0.5)$p.value
+```
+
+What happens to the p-value as the number of heads moves away from 50?
+
+## One-sided or two-sided?
+
+| Alternative | Question | In R |
+|---|---|---|
+| Two-sided | different in **either** direction | default |
+| One-sided | **only** larger, or **only** smaller | `alternative = "greater"` or `"less"` |
+
+```{r}
+binom.test(60, 100, p = 0.5, alternative = "greater")$p.value
+```
+
+::: {.callout-box}
+Choose before seeing the data. When in doubt, use two-sided.
+:::
+
+# Part 1: A permutation test {.dark background-color="#1f4e9c"} 
+
+## A real question
+
+Do male Adelie penguins weigh more than female ones?
+
+```{r}
+d <- penguins |>
+  filter(species == "Adelie", !is.na(sex), !is.na(body_mass_g))
+
+d |>
+  group_by(sex) |>
+  summarise(n = n(), mean_mass = round(mean(body_mass_g), 1))
+```
+
+## The observed difference
+
+```{r}
+obs <- mean(d$body_mass_g[d$sex == "male"]) -
+       mean(d$body_mass_g[d$sex == "female"])
+obs
+```
+
+Is this difference real, or could it come from chance in who was sampled?
+
+## The shuffling idea
+
+If H0 is true (sex makes no difference to body mass), the labels "male" and "female" are **meaningless**. We can shuffle them and the data should look the same.
+
+```{r}
+set.seed(3)
+shuffled <- sample(d$sex)                 # shuffle the sex labels
+
+mean(d$body_mass_g[shuffled == "male"]) -
+  mean(d$body_mass_g[shuffled == "female"])
+```
+
+## Shuffle 2000 times
+
+```{r}
+set.seed(3)
+perm_diffs <- replicate(2000, {
+  shuffled <- sample(d$sex)
+  mean(d$body_mass_g[shuffled == "male"]) -
+    mean(d$body_mass_g[shuffled == "female"])
+})
+
+head(perm_diffs)
+```
+
+## Compare with what we saw
+
+```{r}
+ggplot(tibble(diff = perm_diffs), aes(x = diff)) +
+  geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
+  geom_vline(xintercept = c(-obs, obs), colour = "firebrick", linewidth = 1) +
+  labs(x = "Difference in mean body mass after shuffling (g)",
+       y = "Number of shuffles")
+```
+
+Our real difference (red) is far from everything shuffling produces.
+
+## The permutation p-value
+
+```{r}
+mean(abs(perm_diffs) >= abs(obs))
+```
+
+The share of shuffles at least as extreme as our data. A very small number means: **very unlikely under H0**.
+
+## Hands-on: another group {.handson}
+
+```{r}
+g <- penguins |>
+  filter(species == "Gentoo", !is.na(sex), !is.na(body_mass_g))
+
+obs_g <- mean(g$body_mass_g[g$sex == "male"]) -
+         mean(g$body_mass_g[g$sex == "female"])
+
+set.seed(4)
+perm_g <- replicate(2000, {
+  s <- sample(g$sex)
+  mean(g$body_mass_g[s == "male"]) - mean(g$body_mass_g[s == "female"])
+})
+
+mean(abs(perm_g) >= abs(obs_g))
+```
+
+# Part 2: Mistakes and good habits {.dark background-color="#1f4e9c"}
+
+## Two kinds of mistakes
+
+| | H0 is really true | H0 is really false |
+|---|---|---|
+| **Reject H0** | **Type I error** (false alarm), chance = alpha | correct |
+| **Do not reject H0** | correct | **Type II error** (missed effect) |
+
+- Lower alpha: fewer false alarms but more missed effects
+- A bigger sample reduces Type II errors
+
+## What a p-value is **not**
+
+| Wrong | Right |
+|---|---|
+| "p = 0.03 means H0 has a 3% chance of being true" | it is the chance of data this extreme **if H0 is true** |
+| "p > 0.05 proves no effect" | we only lack evidence |
+| "p < 0.05 means a big effect" | p says nothing about **size** |
+
+## Significant is not important
+
+A tiny difference can be "significant" with a huge sample. A big difference can be "not significant" with a tiny sample.
+
+::: {.callout-box}
+Always report the **size** of the effect and its **confidence interval**, not only the p-value.
+:::
+
+## Reporting a test
+
+Template:
+
+> Male Adelie penguins were on average **[difference] g heavier** than females (permutation test, p = [p-value]).
+
+Give: the **direction**, the **size**, the **test used** and the **p-value**.
+
+## Your turn: testing logic {.your-turn}
+
+::: {.task}
+1. A coin gives 540 heads in 1000 tosses. Use `binom.test()` to test fairness. Is it significant?
+2. Run the permutation test for **Chinstrap** penguins and `body_mass_g` by sex.
+3. In one sentence, explain the difference between "statistically significant" and "important".
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+| Step | Remember |
+|---|---|
+| Hypotheses | H0 is "nothing going on"; H1 is the claim |
+| p-value | how surprising the data are if H0 is true |
+| Decision | compare p with alpha (0.05) |
+| Errors | Type I false alarm, Type II missed effect |
+| Report | effect size, interval and p-value |
+
+**Next session:** the t-test and ANOVA.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `binom.test` needs counts | give successes and the total, not percentages |
+| result is `NA` | filter out missing values before shuffling |
+| shuffled p-value changes each time | use `set.seed()`; more shuffles make it stable |
+| "p = 0.000" | write `p < 0.001` |
+
+# Session 2: Comparing Means (t-test and ANOVA)
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** compare averages between a value, two groups, or three groups.
+
+| Question | Test |
+|---|---|
+| Does the mean equal a value? | one-sample t-test |
+| Do two groups differ? | two-sample t-test |
+| Do three or more groups differ? | ANOVA |
+
+## One-sample t-test
+
+A report says the average Adelie body mass is **3700 g**. Is that consistent with our data?
+
+```{r}
+adelie <- penguins |> filter(species == "Adelie")
+
+t.test(adelie$body_mass_g, mu = 3700)
+```
+
+- H0: the true mean is 3700
+- `mu = 3700` is the value we test against
+
+## Read the t-test output
+
+| Output | Meaning |
+|---|---|
+| `t` | the test statistic: how many SEs the mean is from 3700 |
+| `df` | degrees of freedom (about n minus 1) |
+| `p-value` | evidence against H0 |
+| `95 percent confidence interval` | believable values for the true mean |
+| `mean of x` | the sample mean |
+
+::: {.callout-box}
+If the interval **contains** 3700, the p-value will be above 0.05.
+:::
+
+## Hands-on: one-sample {.handson}
+
+```{r}
+gentoo <- penguins |> filter(species == "Gentoo")
+
+t.test(gentoo$flipper_length_mm, mu = 220)
+```
+
+Is the mean flipper length of Gentoo penguins different from 220 mm?
+
+# Part 1: Two groups {.dark background-color="#1f4e9c"}
+
+## Look first
+
+Do male and female Adelie penguins differ in body mass?
+
+```{r}
+d <- adelie |> filter(!is.na(sex))
+
+ggplot(d, aes(x = sex, y = body_mass_g, fill = sex)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Body mass (g)") +
+  theme(legend.position = "none")
+```
+
+## Two-sample t-test
+
+```{r}
+t.test(body_mass_g ~ sex, data = d)
+```
+
+- The formula `body_mass_g ~ sex` reads "body mass **by** sex"
+- H0: the two group means are equal
+- R uses **Welch's** test, which does not assume equal spreads
+
+## Read the result
+
+```{r}
+res <- t.test(body_mass_g ~ sex, data = d)
+
+res$estimate           # the two group means
+res$conf.int           # interval for the difference
+res$p.value
+```
+
+A confidence interval for the difference that **excludes 0** goes with a small p-value.
+
+## Effect size: Cohen's d
+
+How big is the difference compared with the spread?
+
+```{r}
+m <- d |>
+  group_by(sex) |>
+  summarise(avg = mean(body_mass_g), s = sd(body_mass_g), n = n())
+
+pooled_sd <- sqrt(sum((m$n - 1) * m$s^2) / (sum(m$n) - 2))
+(m$avg[m$sex == "male"] - m$avg[m$sex == "female"]) / pooled_sd
+```
+
+| d | Size |
+|---|---|
+| 0.2 | small |
+| 0.5 | medium |
+| 0.8 | large |
+
+## Hands-on: two groups {.handson}
+
+```{r}
+t.test(flipper_length_mm ~ sex, data = gentoo |> filter(!is.na(sex)))
+```
+
+Is the difference significant? How big is it in millimetres?
+
+## Test and interval agree
+
+For the two-sample test, the interval for the **difference** tells the same story as the p-value:
+
+| Interval for the difference | p-value | Reading |
+|---|---|---|
+| does **not** contain 0 | below 0.05 | groups differ |
+| **contains** 0 | above 0.05 | no clear difference |
+
+## Paired data
+
+When the **same person** is measured twice, use a paired test. Example: phone hours and study hours (same unit) for the same student.
+
+```{r}
+t.test(students$phone_hours, students$study_hours, paired = TRUE)
+```
+
+::: {.callout-box}
+Paired: the same unit measured twice (before and after). Unpaired: two different groups.
+:::
+
+## Student's t or Welch's t?
+
+| Version | Assumes | In R |
+|---|---|---|
+| Student's | equal spread in both groups | `var.equal = TRUE` |
+| **Welch's** | spreads may differ | the **default** |
+
+```{r}
+t.test(body_mass_g ~ sex, data = d, var.equal = TRUE)
+```
+
+::: {.callout-box}
+Welch's test is safe in almost every case, so keep the default.
+:::
+
+## Assumptions of the t-test
+
+| Assumption | Check |
+|---|---|
+| Independent observations | how the data were collected |
+| Roughly bell-shaped data in each group, or a large sample (30+) | histogram or Q-Q plot |
+| No extreme outliers | boxplot |
+
+```{r}
+ggplot(d, aes(sample = body_mass_g)) +
+  stat_qq() + stat_qq_line() +
+  facet_wrap(~ sex)
+```
+
+## Your turn: two groups {.your-turn}
+
+::: {.task}
+1. Test whether `bill_length_mm` differs between male and female Chinstrap penguins.
+2. Compare `study_hours` in `students` between people with phone use above and below the median. Hint: `mutate(heavy = phone_hours > median(phone_hours))`.
+3. Report one result in a sentence: direction, size, interval, p-value.
+:::
+
+::: {.timer}
+10 minutes
+:::
+
+# Part 2: Three or more groups {.dark background-color="#1f4e9c"}
+
+## Why not many t-tests?
+
+With 3 species there are 3 pairs. Each test has a 5% false-alarm chance, so together the risk grows.
+
+**ANOVA** (analysis of variance) tests all groups at once.
+
+- H0: all group means are equal
+- H1: at least one mean is different
+
+## Look at the groups
+
+```{r}
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Body mass (g)") +
+  theme(legend.position = "none")
+```
+
+## One-way ANOVA
+
+```{r}
+fit <- aov(body_mass_g ~ species, data = penguins)
+summary(fit)
+```
+
+| Column | Meaning |
+|---|---|
+| `Df` | degrees of freedom |
+| `F value` | ratio of between-group to within-group variation |
+| `Pr(>F)` | the p-value |
+
+## Which groups differ? Tukey's test
+
+ANOVA says "at least one differs". Tukey's test compares each pair.
+
+```{r}
+TukeyHSD(fit)
+```
+
+Look at `diff`, the interval (`lwr`, `upr`) and `p adj`.
+
+## Hands-on: ANOVA {.handson}
+
+```{r}
+fit2 <- aov(flipper_length_mm ~ species, data = penguins)
+summary(fit2)
+TukeyHSD(fit2)
+```
+
+Which pairs of species differ in flipper length?
+
+## Check the ANOVA assumptions
+
+```{r}
+plot(fit, which = 1)       # residuals versus fitted: roughly equal spread?
+plot(fit, which = 2)       # Q-Q plot of residuals: roughly a line?
+```
+
+If they fail badly, a non-parametric test such as `kruskal.test()` is an option.
+
+```{r}
+kruskal.test(body_mass_g ~ species, data = penguins)
+```
+
+## Report an ANOVA
+
+> Body mass differed between species (one-way ANOVA, F([df1], [df2]) = [F], p = [p-value]). [Species] were heaviest; Tukey comparisons showed that [which pairs] differ.
+
+Fill every bracket from your own output.
+
+## Your turn: ANOVA {.your-turn}
+
+::: {.task}
+1. Does `bill_depth_mm` differ across the three species? Run `aov()` and `TukeyHSD()`.
+2. In `students`, does `study_hours` differ by `eye_color`? Is the result convincing? Look at the group sizes.
+3. Plot the groups, then write a one-sentence conclusion.
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+| Question | Test | R |
+|---|---|---|
+| Mean versus a value | one-sample t-test | `t.test(x, mu = ...)` |
+| Two groups | two-sample t-test | `t.test(y ~ g, data)` |
+| Same unit twice | paired t-test | `t.test(a, b, paired = TRUE)` |
+| 3+ groups | ANOVA, then Tukey | `aov()`, `TukeyHSD()` |
+
+**Next session:** testing categories with chi-square.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `grouping factor must have exactly 2 levels` | filter to two groups, or use ANOVA |
+| `not enough 'x' observations` | a group is too small or all `NA` |
+| `object 'd' not found` | run the earlier chunk that creates it |
+| `aov` result looks odd | check the grouping column is a factor or text |
+
+# Session 3: Testing Categories (Chi-square)
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** test claims about **counts and proportions** in categories.
+
+| Question | Test |
+|---|---|
+| One proportion versus a value | `binom.test()`, `prop.test()` |
+| Two proportions | `prop.test()` |
+| Counts versus expected shares | chi-square goodness of fit |
+| Two categorical variables linked? | chi-square test of independence |
+
+## Counts and tables
+
+```{r}
+tab <- table(penguins$species, penguins$island)
+tab
+```
+
+Counts are the raw material for chi-square tests. Always **look at the table first**.
+
+## Plot the table
+
+```{r}
+ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar(position = "fill") +
+  labs(x = NULL, y = "Share of penguins")
+```
+
+`position = "fill"` shows shares, so every bar reaches 100%.
+
+# Part 1: One proportion {.dark background-color="#1f4e9c"}
+
+## A claim about a share
+
+Is exactly half of the penguin population female?
+
+```{r}
+n_f <- sum(penguins$sex == "female", na.rm = TRUE)
+n   <- sum(!is.na(penguins$sex))
+
+binom.test(n_f, n, p = 0.5)
+```
+
+## Read it
+
+- H0: the share of females is 0.5
+- Look at the **estimate** (the share in the sample), the **interval** and the **p-value**
+- A large p-value: no evidence that the sex ratio differs from 50:50
+
+## Compare two proportions
+
+Is the share of females the same on Biscoe and on Dream?
+
+```{r}
+d <- penguins |>
+  filter(!is.na(sex), island %in% c("Biscoe", "Dream")) |>
+  group_by(island) |>
+  summarise(female = sum(sex == "female"), n = n())
+
+d
+prop.test(d$female, d$n)
+```
+
+## Hands-on: proportions {.handson}
+
+```{r}
+n_adelie <- sum(penguins$species == "Adelie")
+binom.test(n_adelie, nrow(penguins), p = 1/3)
+```
+
+Is the share of Adelie penguins different from one third?
+
+# Part 2: Chi-square tests {.dark background-color="#1f4e9c"}
+
+## Goodness of fit
+
+Do the three species appear in **equal numbers**?
+
+```{r}
+obs <- table(penguins$species)
+obs
+
+chisq.test(obs, p = c(1/3, 1/3, 1/3))
+```
+
+H0: each species is one third of the penguins.
+
+## Test of independence
+
+Are two categorical variables **linked**? Is the species related to the island?
+
+```{r}
+tab <- table(penguins$species, penguins$island)
+chisq.test(tab)
+```
+
+- H0: species and island are **independent** (no link)
+- H1: they are associated
+
+## What does the test compare?
+
+It compares **observed** counts with the counts we would **expect** if there were no link.
+
+```{r}
+test <- chisq.test(tab)
+test$observed
+round(test$expected, 1)
+```
+
+## Expected counts by hand
+
+For each cell: **row total × column total ÷ grand total**.
+
+```{r}
+row_tot <- rowSums(tab)
+col_tot <- colSums(tab)
+
+outer(row_tot, col_tot) / sum(tab)
+```
+
+This should match `test$expected`.
+
+## Which cells drive it?
+
+Standardised residuals: values beyond about ±2 show cells that differ most from expectation.
+
+```{r}
+round(test$stdres, 1)
+```
+
+Large positive: more than expected. Large negative: fewer than expected.
+
+## A case with no link
+
+Is species related to **sex**?
+
+```{r}
+tab2 <- table(penguins$species, penguins$sex)
+tab2
+chisq.test(tab2)
+```
+
+A large p-value: no evidence of a link. Sex is balanced across species.
+
+## Compare the two results
+
+| Test | p-value | Meaning |
+|---|---|---|
+| species and island | tiny | strongly linked |
+| species and sex | large | no evidence of a link |
+
+::: {.callout-box}
+A small p-value says a link **exists**. It does not say how **strong** it is.
+:::
+
+## Effect size: Cramér's V
+
+```{r}
+chi2 <- unname(chisq.test(tab)$statistic)
+n    <- sum(tab)
+k    <- min(nrow(tab), ncol(tab)) - 1
+
+sqrt(chi2 / (n * k))
+```
+
+| V | Strength |
+|---|---|
+| 0.1 | small |
+| 0.3 | medium |
+| 0.5 | large |
+
+## When counts are small
+
+Chi-square needs **expected counts of about 5 or more** in each cell. Otherwise use Fisher's exact test.
+
+```{r}
+small <- matrix(c(3, 1, 2, 6), nrow = 2)
+chisq.test(small)$expected
+fisher.test(small)
+```
+
+## Hands-on: independence {.handson}
+
+```{r}
+chisq.test(table(penguins$island, penguins$sex))
+```
+
+Is the island related to the sex of the penguins? Plot it with `geom_bar(position = "fill")`.
+
+## Hands-on: effect size {.handson}
+
+```{r}
+t3 <- table(penguins$island, penguins$sex)
+chi3 <- unname(chisq.test(t3)$statistic)
+sqrt(chi3 / (sum(t3) * (min(dim(t3)) - 1)))
+```
+
+Is the link between island and sex strong or weak?
+
+## Your turn: chi-square {.your-turn}
+
+::: {.task}
+1. In `students`, create `high_phone <- students$phone_hours > 4.5` and cross it with `eye_color` using `table()`.
+2. Run `chisq.test()` on it. Check the expected counts. Can you trust the result?
+3. Test whether the three penguin **islands** are equally common (goodness of fit).
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+# Part 3: Putting it together {.dark background-color="#1f4e9c"}
+
+## Which test? A decision guide
+
+| Your variables | Test |
+|---|---|
+| 1 numeric, compare to a value | one-sample t-test |
+| numeric by 2 groups | two-sample t-test |
+| numeric by 3+ groups | ANOVA |
+| category by category | chi-square |
+| numeric by numeric | correlation and regression (Day 5) |
+
+## Report a chi-square test
+
+> Species and island were strongly associated (chi-square test, X²([df]) = [value], p = [p-value], Cramér's V = [V]). Gentoo were found only on Biscoe and Chinstrap only on Dream.
+
+Fill every bracket from your own output.
+
+## Recap of Day 4
+
+| Session | What we learned |
+|---|---|
+| 1 | null and alternative, p-value, errors, permutation test |
+| 2 | t-tests, effect size, ANOVA and Tukey |
+| 3 | proportions, chi-square, Cramér's V, Fisher |
+
+::: {.callout-box}
+A test answers "is it real?". The **effect size** answers "does it matter?".
+:::
+
+**Next (Day 5):** correlation and regression.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `Chi-squared approximation may be incorrect` | some expected counts are small; use `fisher.test()` or merge categories |
+| `'x' and 'y' must have the same length` | build the table from two columns of the same data |
+| `prop.test` fails | give counts of successes and totals |
+| `argument is not numeric or logical` | check you did not pass text to `mean()` |

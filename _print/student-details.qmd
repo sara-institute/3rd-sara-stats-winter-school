@@ -1,0 +1,10 @@
+---
+# Student (participant) details: seat summary and one landscape table of everyone registered.
+# Data comes from participants.csv.
+---
+
+```{=typst}
+#show: setup.with(flipped: true)
+#set document(title: "Participant details: " + event.title, author: event.org)
+#details()
+```

@@ -1,0 +1,15 @@
+project:
+  type: default
+  render:
+    - attendance.qmd
+    - student-details.qmd
+    - registration-form.qmd
+
+format:
+  typst:
+    papersize: a4
+    keep-typ: false
+    font-paths: [fonts]
+    include-in-header:
+      - _config.typ
+      - _lib.typ

@@ -1,0 +1,1230 @@
+---
+title: "Descriptive Statistics"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+    scrollable: true
+  html: 
+    code-copy: true  
+    embed-resources: true
+execute:
+  echo: true
+  eval: true
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+## Plan for today (3 sessions)
+
+| Session | Topic |
+|---|---|
+| **1** | Import data, look at it, variable types |
+| 2 | Summary statistics and tables |
+| 3 | Distributions and `ggplot2` |
+
+**This session (90 min):** import a file, understand what a data set is, meet the penguins data, and pick rows and columns.
+
+::: {.callout-box}
+No coding experience needed. We type together, step by step.
+:::
+
+## Why describe data first?
+
+Before any test or model, a statistician asks:
+
+- What is in this data?
+- What do the numbers look like?
+- Is anything missing or strange?
+
+::: {.callout-box}
+**Describing data** is the first step of every statistical story.
+:::
+
+## A data set is a table
+
+| species | island | body_mass_g | sex |
+|---|---|---|---|
+| Adelie | Torgersen | 3750 | male |
+| Adelie | Torgersen | 3800 | female |
+| Gentoo | Biscoe | 5000 | male |
+
+- Each **row** is one observation (one person, one penguin)
+- Each **column** is one variable (something we measure)
+
+## Types of variables
+
+| Type | Meaning | Example |
+|---|---|---|
+| **Categorical** | groups or labels | eye colour, penguin species |
+| **Numerical** | numbers we can add and average | age, body mass |
+
+. . .
+
+- Categorical can be *nominal* (no order) or *ordinal* (ordered: low, medium, high)
+- Numerical can be *discrete* (counts) or *continuous* (measured)
+
+. . .
+
+::: {.callout-box}
+The type of a variable decides which summary or plot is right.
+:::
+
+## Quick check: what type is it?
+
+| Variable | Your answer |
+|---|---|
+| Eye colour | ? |
+| Hours of study per day | ? |
+| Number of siblings | ? |
+| Rating: poor, fair, good | ? |
+
+<br>
+
+::: {.small .muted .fragment}
+Answers: nominal, continuous, discrete, ordinal.
+:::
+
+# Part 1: Import data {.dark background-color="#1f4e9c"}
+
+## First: set up the tools
+
+Install once, load every session:
+
+<br>
+
+```{r}
+#install.packages("tidyverse")        # once per computer
+library(tidyverse)                   # every new R session
+```
+
+<br>
+
+::: {.callout-box .fragment}
+Install = buy the book. Load = open the book.
+:::
+
+## Where is my file?
+
+R looks for files in the **working directory**.
+
+```{r}
+getwd()          # where is R looking?
+```
+
+. . .
+
+```{r}
+list.files()     # is students.csv in the list?
+```
+
+. . .
+
+<br>
+
+::: {.callout-box}
+Best habit: make an **RStudio Project** in your folder. R then always looks there.
+:::
+
+## Import a CSV file
+
+A CSV is a plain text table, values separated by commas.
+
+<br>
+
+```{r}
+students <- read_csv("students.csv")
+```
+
+<br>
+
+1. `read_csv()` is the function
+1. `"students.csv"` is the file name, in quotes
+1. `<-` saves the result in an object called `students`
+
+## Hands-on: import `students.csv` {.handson}
+
+<br>
+
+```{r}
+library(tidyverse)
+
+students <- read_csv("students.csv")
+
+students
+```
+
+<br>
+
+. . .
+
+- Read the message R prints
+- Do you see `students` in the **Environment** pane?
+
+## What did R understand?
+
+```{r}
+glimpse(students)
+```
+
+<br>
+
+. . .
+
+| Column | R type | Meaning |
+|---|---|---|
+| `age` | `<dbl>` | number |
+| `dob` | `<date>` | date |
+| `eye_color` | `<chr>` | text |
+
+::: {.callout-box}
+Always check that R read each column as the type you expect.
+:::
+
+# Pt. 2: Meet the Penguins 🐧  {.dark background-color="#1f4e9c"}
+
+## Our main data: penguins
+
+Body measurements of 344 penguins from three islands in Antarctica.
+
+<br>
+
+```{r}
+#install.packages("palmerpenguins")     # once
+library(palmerpenguins)
+
+penguins
+```
+
+::: {.footer}
+Data collected by Dr. Kristen Gorman at Palmer Station, Antarctica.
+:::
+
+## Data dictionary
+
+| Column | Meaning | Type |
+|---|---|---|
+| `species` | Adelie, Chinstrap, Gentoo | categorical |
+| `island` | Biscoe, Dream, Torgersen | categorical |
+| `bill_length_mm` | length of the bill | numerical |
+| `bill_depth_mm` | depth of the bill | numerical |
+| `flipper_length_mm` | length of the flipper | numerical |
+| `body_mass_g` | weight in grams | numerical |
+| `sex` | female, male | categorical |
+| `year` | year of study | numerical |
+
+## First look: size and names
+
+<br>
+
+```{r}
+dim(penguins)         # rows and columns
+
+names(penguins)       # column names
+
+head(penguins)        # first 6 rows
+
+tail(penguins, 3)     # last 3 rows
+```
+
+<br>
+
+You should see **344 rows and 8 columns**.
+
+## Structure: `glimpse()` and `str()`
+
+<br>
+
+```{r}
+glimpse(penguins)
+```
+
+<br>
+
+. . .
+
+1. `<fct>` is a factor (categorical)
+1. `<dbl>` and `<int>` are numbers
+1. Read this like a map of your data
+
+## Quick numbers: `summary()`
+
+```{r}
+summary(penguins)
+```
+
+<br>
+
+1. Numbers: minimum, quartiles, median, mean, maximum
+
+1. Categories: counts
+
+1. `NA's` shows missing values
+
+## Hands-on: first look at penguins {.handson}
+
+```{r}
+library(palmerpenguins)
+
+dim(penguins)
+
+head(penguins)
+
+glimpse(penguins)
+
+summary(penguins)
+```
+
+<br>
+
+Answer in your notebook:
+
+1. How many penguins are there?
+1. Which columns are numbers?
+1. Which column has the most `NA`?
+
+# Part 3: Data types and missing values
+
+## Types in R
+
+| R type | Looks like | Used for |
+|---|---|---|
+| `numeric` / `dbl` | 3.5, 42 | measurements |
+| `integer` / `int` | 3, 42 | counts |
+| `character` / `chr` | "Brown" | text |
+| `factor` / `fct` | Adelie, Gentoo | categories |
+| `Date` | 2026-12-25 | dates |
+| `logical` | TRUE, FALSE | yes or no |
+
+## Check and change a type
+
+```{r}
+class(penguins$body_mass_g)
+class(penguins$species)
+
+class(students$eye_color)          # character
+students$eye_color <- factor(students$eye_color)
+class(students$eye_color)          # now factor
+levels(students$eye_color)
+```
+
+::: {.callout-box}
+`$` picks one column: `data$column`.
+:::
+
+## Missing values: `NA`
+
+`NA` means "not available". A measurement is missing.
+
+```{r}
+x <- c(10, 20, NA, 40)
+mean(x)                    # NA, because R cannot guess
+mean(x, na.rm = TRUE)      # remove NA first
+```
+
+::: {.callout-box}
+Never ignore `NA`. Always ask: **why** is it missing?
+:::
+
+## Find the missing values
+
+```{r}
+is.na(x)                       # TRUE where missing
+sum(is.na(penguins))           # total missing cells
+colSums(is.na(penguins))       # missing per column
+```
+
+- Some penguins have no `sex` recorded
+- A few have no body measurements
+
+## Your turn: missing values {.your-turn}
+
+::: {.task}
+1. Count the missing values in each column of `students`.
+2. Which penguin columns have missing values?
+3. What is the mean of `body_mass_g`? Then use `na.rm = TRUE`.
+:::
+
+::: {.timer}
+5 minutes
+:::
+
+# Part 4: Pick rows and columns {.dark background-color="#1f4e9c"}
+
+## The pipe `|>`
+
+Read it as **"and then"**.
+
+```{r}
+penguins |>
+  select(species, body_mass_g) |>
+  head()
+```
+
+"Take penguins, **and then** select two columns, **and then** show the first rows."
+
+## `select()`: choose columns
+
+```{r}
+penguins |> select(species, island, body_mass_g)
+penguins |> select(-year)                      # drop a column
+penguins |> select(where(is.numeric))          # all number columns
+```
+
+## `filter()`: choose rows
+
+```{r}
+penguins |> filter(species == "Gentoo")
+penguins |> filter(body_mass_g > 5000)
+penguins |> filter(species == "Adelie", sex == "female")
+```
+
+| Symbol | Meaning |
+|---|---|
+| `==` | equal to |
+| `!=` | not equal to |
+| `>` `<` | greater, less |
+| `>=` `<=` | at least, at most |
+
+## `arrange()`: sort rows
+
+```{r}
+penguins |> arrange(body_mass_g)           # smallest first
+penguins |> arrange(desc(body_mass_g))     # largest first
+```
+
+## `mutate()`: make a new column
+
+```{r}
+penguins |>
+  mutate(body_mass_kg = body_mass_g / 1000) |>
+  select(species, body_mass_g, body_mass_kg)
+```
+
+::: {.callout-box}
+Results print on screen only. To keep them, save with `<-`.
+:::
+
+## Hands-on: put it together {.handson}
+
+```{r}
+penguins |>
+  filter(species == "Gentoo", !is.na(body_mass_g)) |>
+  select(species, island, body_mass_g) |>
+  arrange(desc(body_mass_g)) |>
+  head(5)
+```
+
+Read it aloud, one line at a time, using the words "and then".
+
+## Your turn: pick and filter {.your-turn}
+
+::: {.task}
+1. Show only `species` and `flipper_length_mm`.
+2. Filter the penguins that live on `Dream` island.
+3. Which penguin is the heaviest? Use `arrange()`.
+4. In `students`, filter people aged 30 or more and sort by `income`.
+:::
+
+::: {.timer}
+10 minutes
+:::
+
+## Recap
+
+1. A data set: rows are observations, columns are variables
+2. Variable types: categorical and numerical
+3. Import with `read_csv()`; check with `glimpse()` and `summary()`
+4. `NA` is missing: use `is.na()` and `na.rm = TRUE`
+5. `select`, `filter`, `arrange`, `mutate` joined by `|>`
+
+**Next session:** summary statistics and tables.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `cannot open file 'students.csv'` | check `getwd()` and `list.files()` |
+| `could not find function "read_csv"` | run `library(tidyverse)` |
+| `there is no package called ...` | run `install.packages("...")` |
+| `object 'penguins' not found` | run `library(palmerpenguins)` |
+| result is `NA` | add `na.rm = TRUE` |
+| `unexpected symbol` | check quotes, commas and brackets |
+
+# Summary Statistics and Tables
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** describe data with a few good numbers and simple tables.
+
+::: {.callout-box}
+Problem with `NA`? Remember `na.rm = TRUE`.
+:::
+
+## Why summarise?
+
+A long column of numbers is hard to read. We need a few numbers that tell the story:
+
+| Question | Idea | Measures |
+|---|---|---|
+| Where is the middle? | **Centre** | mean, median, mode |
+| How spread out is it? | **Spread** | range, IQR, standard deviation |
+| How many in each group? | **Counts** | tables, percentages |
+
+# Part 1: The centre {.dark background-color="#1f4e9c"}
+
+## The mean
+
+Add all values, divide by how many.
+
+```{r}
+x <- c(4, 8, 6, 5, 7)
+sum(x)
+length(x)
+mean(x)          # (4 + 8 + 6 + 5 + 7) / 5 = 6
+```
+
+```{r}
+mean(penguins$body_mass_g, na.rm = TRUE)
+```
+
+## The median
+
+Put values in order. The median is the **middle** one.
+
+```{r}
+y <- c(3, 9, 1, 7, 5)       # in order: 1 3 5 7 9
+median(y)                   # 5
+median(penguins$body_mass_g, na.rm = TRUE)
+```
+
+::: {.callout-box}
+Half of the values are below the median, half above.
+:::
+
+## Mean or median?
+
+Monthly salaries in thousands of rupees. One person earns a lot:
+
+```{r}
+salary <- c(20, 22, 25, 24, 23, 200)
+mean(salary)        # 52.3
+median(salary)      # 23.5
+```
+
+- The mean is pulled up by the one big value
+- The median stays near the typical person
+
+::: {.callout-box}
+Skewed data or extreme values: prefer the **median**.
+:::
+
+## The mode: most common value
+
+For categories, the mode is the group with the most members.
+
+```{r}
+table(penguins$species)
+```
+
+```{r}
+penguins |> count(species, sort = TRUE)
+```
+
+## Hands-on: centre {.handson}
+
+```{r}
+mean(penguins$flipper_length_mm, na.rm = TRUE)
+median(penguins$flipper_length_mm, na.rm = TRUE)
+
+mean(students$study_hours)
+median(students$study_hours)
+```
+
+Are the mean and median close? What does that tell you?
+
+# Part 2: The spread {.dark background-color="#1f4e9c"}
+
+## Same mean, different story
+
+```{r}
+class_a <- c(50, 50, 50, 50, 50)
+class_b <- c(10, 30, 50, 70, 90)
+
+mean(class_a)
+mean(class_b)
+```
+
+Both means are 50, but the classes are very different. We need a number for **spread**.
+
+## Range
+
+Biggest minus smallest.
+
+```{r}
+range(class_b)                 # 10 90
+max(class_b) - min(class_b)    # 80
+
+range(penguins$body_mass_g, na.rm = TRUE)
+```
+
+::: {.callout-box}
+Easy, but one extreme value changes it a lot.
+:::
+
+## Standard deviation
+
+The **typical distance** of values from the mean. Small = values close together. Large = spread out.
+
+```{r}
+sd(class_a)        # 0
+sd(class_b)        # 31.6
+
+sd(penguins$body_mass_g, na.rm = TRUE)
+```
+
+- It has the same unit as the data (grams for body mass)
+- `var()` gives the variance, which is `sd` squared
+
+## Quartiles and IQR
+
+Quartiles cut the ordered data in four equal parts.
+
+```{r}
+quantile(penguins$body_mass_g, na.rm = TRUE)
+IQR(penguins$body_mass_g, na.rm = TRUE)    # Q3 minus Q1
+```
+
+| Cut | Meaning |
+|---|---|
+| Q1 (25%) | a quarter of values are below |
+| Q2 (50%) | the median |
+| Q3 (75%) | three quarters are below |
+
+::: {.callout-box}
+IQR is the spread of the **middle half** of the data. It ignores extremes.
+:::
+
+## Percentiles
+
+```{r}
+quantile(penguins$body_mass_g, probs = c(0.10, 0.50, 0.90), na.rm = TRUE)
+```
+
+"A penguin at the 90th percentile is heavier than 90% of penguins."
+
+## Spotting unusual values
+
+A common rule: a value is unusual if it is more than **1.5 × IQR** beyond the quartiles.
+
+```{r}
+x <- penguins$body_mass_g
+q <- quantile(x, c(0.25, 0.75), na.rm = TRUE)
+low  <- q[1] - 1.5 * IQR(x, na.rm = TRUE)
+high <- q[2] + 1.5 * IQR(x, na.rm = TRUE)
+low
+high
+```
+
+::: {.callout-box}
+An unusual value is not always an error. Ask why it is there.
+:::
+
+## Hands-on: spread {.handson}
+
+```{r}
+sd(penguins$flipper_length_mm, na.rm = TRUE)
+IQR(penguins$flipper_length_mm, na.rm = TRUE)
+range(penguins$flipper_length_mm, na.rm = TRUE)
+
+sd(students$phone_hours)
+IQR(students$phone_hours)
+```
+
+## Your turn: centre and spread {.your-turn}
+
+::: {.task}
+1. Find the mean, median and standard deviation of `bill_length_mm`.
+2. Find the IQR of `bill_depth_mm`.
+3. In `students`, find the mean and median of `income`. Which is higher? Why?
+:::
+
+::: {.timer}
+8 minutes
+:::
+
+# Part 3: Summaries by group {.dark background-color="#1f4e9c"}
+
+## `summarise()`: many numbers in one table
+
+```{r}
+penguins |>
+  summarise(n = n(),
+            mean_mass = mean(body_mass_g, na.rm = TRUE),
+            sd_mass = sd(body_mass_g, na.rm = TRUE))
+```
+
+`n()` counts the rows.
+
+## `group_by()`: one row per group
+
+```{r}
+penguins |>
+  group_by(species) |>
+  summarise(n = n(),
+            mean_mass = mean(body_mass_g, na.rm = TRUE),
+            sd_mass = sd(body_mass_g, na.rm = TRUE))
+```
+
+"Split by species, **and then** summarise each group."
+
+## Round the numbers
+
+```{r}
+penguins |>
+  group_by(species) |>
+  summarise(mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),
+            median_mass = median(body_mass_g, na.rm = TRUE))
+```
+
+::: {.callout-box}
+Report 1 or 2 decimals. More digits give a false feeling of accuracy.
+:::
+
+## Hands-on: groups {.handson}
+
+```{r}
+penguins |>
+  group_by(species, sex) |>
+  summarise(n = n(),
+            mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),
+            .groups = "drop")
+```
+
+Which group is the heaviest on average?
+
+# Part 4: Tables {.dark background-color="#1f4e9c"}
+
+## Frequency table
+
+How many in each category?
+
+```{r}
+table(penguins$species)
+table(penguins$island)
+```
+
+## Percentages
+
+```{r}
+tab <- table(penguins$species)
+prop.table(tab)                       # proportions
+round(100 * prop.table(tab), 1)       # percentages
+```
+
+## Tidy way: `count()`
+
+```{r}
+penguins |>
+  count(species) |>
+  mutate(percent = round(100 * n / sum(n), 1))
+```
+
+::: {.callout-box}
+The result is a data frame, ready to plot in Session 3.
+:::
+
+## Two-way table
+
+Two categorical variables together.
+
+```{r}
+table(penguins$species, penguins$island)
+```
+
+```{r}
+penguins |> count(species, island)
+```
+
+## Row percentages
+
+```{r}
+tab2 <- table(penguins$species, penguins$island)
+round(100 * prop.table(tab2, margin = 1), 1)    # each row adds to 100
+```
+
+- `margin = 1`: percentages within each **row**
+- `margin = 2`: percentages within each **column**
+
+## Read the table
+
+Look at the species and island table.
+
+- **Adelie** live on all three islands
+- **Chinstrap** are found only on Dream
+- **Gentoo** are found only on Biscoe
+
+::: {.callout-box}
+A table is not finished until you say in one sentence what it shows.
+:::
+
+## Hands-on: tables {.handson}
+
+```{r}
+table(penguins$sex)
+table(penguins$sex, useNA = "ifany")     # also count missing
+
+penguins |>
+  count(species, sex) |>
+  mutate(percent = round(100 * n / sum(n), 1))
+```
+
+## Your turn: tables {.your-turn}
+
+::: {.task}
+1. Make a table of `eye_color` in `students`. Which colour is most common?
+2. In `penguins`, what percent of penguins are female?
+3. Make a two-way table of `species` and `sex`.
+4. Make a `group_by(species)` summary of `flipper_length_mm` with `n`, `mean` and `sd`.
+:::
+
+::: {.timer}
+12 minutes
+:::
+
+## Recap
+
+| To describe... | Use |
+|---|---|
+| Centre | `mean()`, `median()` |
+| Spread | `sd()`, `IQR()`, `range()`, `quantile()` |
+| By group | `group_by()` + `summarise()` |
+| Categories | `table()`, `count()`, `prop.table()` |
+
+**Next session:** distributions and `ggplot2`.
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| result is `NA` | add `na.rm = TRUE` |
+| `object 'x' not found` | check spelling and run earlier lines |
+| `non-numeric argument to ...` | the column is text; check `class()` |
+| `could not find function "summarise"` | run `library(tidyverse)` |
+| `unexpected ')'` | count your brackets |
+
+# Distributions and `ggplot2`
+
+## Set up (do this first)
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+students <- read_csv("students.csv")
+```
+
+**This session (90 min):** see the shape of data with plots, and learn `ggplot2` step by step.
+
+::: {.callout-box}
+Seeing a warning about "removed rows"? It is only R telling you about `NA`. It is fine.
+:::
+
+## Why plot?
+
+Numbers like the mean can hide the story. A plot shows:
+
+- the **shape** of the data
+- **groups** that behave differently
+- **unusual** values
+- **relationships** between variables
+
+::: {.callout-box}
+Always plot your data before you trust a summary.
+:::
+
+## What is a distribution?
+
+A distribution tells us **which values occur, and how often**.
+
+When you describe one, mention:
+
+| Feature | Question |
+|---|---|
+| **Centre** | Where is the middle? |
+| **Spread** | How wide is it? |
+| **Shape** | Symmetric, skewed, or two humps? |
+| **Unusual values** | Any far from the rest? |
+
+# Part 1: ggplot2 basics {.dark background-color="#1f4e9c"}
+
+## The idea of ggplot2
+
+Build a plot in **layers**, like stacking transparent sheets.
+
+| Layer | Question it answers |
+|---|---|
+| **data** | Which table? |
+| **aes()** | Which column goes where (x, y, colour)? |
+| **geom_** | Which shape: bars, points, lines? |
+| **labs(), theme_** | Titles, labels, look |
+
+Layers are joined with `+`.
+
+## Our first plot
+
+```{r}
+ggplot(data = penguins, aes(x = body_mass_g)) +
+  geom_histogram()
+```
+
+- `ggplot(data, aes(...))` sets up the canvas
+- `+ geom_histogram()` draws the bars
+
+## Read the code
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x
+  geom_histogram()                          # the shape to draw
+```
+
+::: {.callout-box}
+Put `+` at the **end** of the line, never at the start of the next one.
+:::
+
+## Hands-on: first histogram {.handson}
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram()
+
+ggplot(students, aes(x = age)) +
+  geom_histogram()
+```
+
+## Bars: `bins` and `binwidth`
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(binwidth = 250)
+```
+
+- `binwidth = 250`: each bar covers 250 grams
+- or `bins = 20`: draw 20 bars
+- Try different values. The shape can change!
+
+## Titles and labels
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(binwidth = 250) +
+  labs(title = "Body mass of penguins",
+       x = "Body mass (g)",
+       y = "Number of penguins")
+```
+
+## Colours
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(binwidth = 250, fill = "steelblue", colour = "white") +
+  labs(x = "Body mass (g)", y = "Number of penguins")
+```
+
+- `fill` is the inside of the bar
+- `colour` is the outline
+
+# Part 2: One variable {.dark background-color="#1f4e9c"}
+
+## Describe the shape
+
+| Shape | Looks like | Example |
+|---|---|---|
+| Symmetric | same on both sides | heights |
+| Right-skewed | long tail to the right | income |
+| Left-skewed | long tail to the left | marks in an easy exam |
+| Two humps | two groups mixed | body mass of 3 species |
+
+Draw the income of `students` and the body mass of `penguins`. Which shapes do you see?
+
+## Density plot
+
+A smooth version of the histogram.
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_density(fill = "steelblue", alpha = 0.5)
+```
+
+`alpha` is transparency, from 0 (invisible) to 1 (solid).
+
+## Boxplot
+
+```{r}
+ggplot(penguins, aes(y = body_mass_g)) +
+  geom_boxplot()
+```
+
+| Part | Meaning |
+|---|---|
+| Line in box | median |
+| Box | middle half of data (Q1 to Q3, the IQR) |
+| Whiskers | typical range |
+| Dots | unusual values |
+
+## Bar chart for categories
+
+```{r}
+ggplot(penguins, aes(x = species)) +
+  geom_bar(fill = "seagreen") +
+  labs(x = NULL, y = "Number of penguins")
+```
+
+::: {.callout-box}
+Histogram: for **numbers**. Bar chart: for **categories**.
+:::
+
+## Hands-on: one variable {.handson}
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm)) +
+  geom_histogram(binwidth = 3, fill = "steelblue", colour = "white")
+
+ggplot(penguins, aes(y = flipper_length_mm)) +
+  geom_boxplot()
+```
+
+Describe the shape, the centre and the spread in two sentences.
+
+## Your turn: one variable {.your-turn}
+
+::: {.task}
+1. Draw a histogram of `bill_length_mm` with your own `binwidth`.
+2. Add a title and axis labels.
+3. Draw a bar chart of `island`.
+4. Draw a histogram of `income` in `students`. Is it skewed?
+:::
+
+::: {.timer}
+8 minutes
+:::
+
+# Part 3: Compare groups {.dark background-color="#1f4e9c"}
+
+## Colour by group
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g, fill = species)) +
+  geom_histogram(binwidth = 250, alpha = 0.6, position = "identity")
+```
+
+The two humps were really **different species**.
+
+::: {.callout-box}
+Inside `aes()` a column controls the look. Outside, you set one fixed look.
+:::
+
+## Boxplot by group
+
+```{r}
+ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Body mass (g)")
+```
+
+Compare the **medians** and the **spread** across species.
+
+## Facets: one panel per group
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(binwidth = 250, fill = "steelblue", colour = "white") +
+  facet_wrap(~ species)
+```
+
+## Bars side by side
+
+```{r}
+ggplot(penguins, aes(x = species, fill = sex)) +
+  geom_bar(position = "dodge")
+```
+
+`position = "dodge"` puts the bars next to each other.
+
+## Scatterplot: two numbers
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point()
+```
+
+Each dot is one penguin. Do longer flippers go with heavier bodies?
+
+## Colour and shape by species
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,
+                     colour = species, shape = species)) +
+  geom_point(size = 2, alpha = 0.8) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)")
+```
+
+## Add a trend line
+
+```{r}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, colour = "firebrick")
+```
+
+A line going **up** means a positive relationship.
+
+```{r}
+cor(penguins$flipper_length_mm, penguins$body_mass_g, use = "complete.obs")
+```
+
+## Hands-on: groups {.handson}
+
+```{r}
+ggplot(penguins, aes(x = species, y = flipper_length_mm, fill = species)) +
+  geom_boxplot()
+
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +
+  geom_point()
+```
+
+Which species has the longest flippers? Can you tell the species apart using the bills?
+
+# Part 4: The bell curve {.dark background-color="#1f4e9c"}
+
+## The normal distribution
+
+Many measurements make a **bell shape**: most values near the mean, few far away.
+
+A bell curve is described by only two numbers: the **mean** and the **standard deviation**.
+
+| Rule | Share of values |
+|---|---|
+| mean ± 1 sd | about 68% |
+| mean ± 2 sd | about 95% |
+| mean ± 3 sd | about 99.7% |
+
+## Is the data a bell?
+
+Look at the body mass of one species, Adelie:
+
+```{r}
+adelie <- penguins |> filter(species == "Adelie")
+
+ggplot(adelie, aes(x = body_mass_g)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 250,
+                 fill = "steelblue", colour = "white") +
+  stat_function(fun = dnorm,
+                args = list(mean = mean(adelie$body_mass_g, na.rm = TRUE),
+                            sd = sd(adelie$body_mass_g, na.rm = TRUE)),
+                colour = "firebrick", linewidth = 1)
+```
+
+The red bell curve fits the bars quite well.
+
+## Check the 68% rule
+
+```{r}
+x <- adelie$body_mass_g
+m <- mean(x, na.rm = TRUE)
+s <- sd(x, na.rm = TRUE)
+
+mean(x > m - s & x < m + s, na.rm = TRUE)          # close to 0.68
+mean(x > m - 2 * s & x < m + 2 * s, na.rm = TRUE)  # close to 0.95
+```
+
+`mean()` of TRUE and FALSE gives the **share** of TRUE.
+
+## The z-score
+
+How many standard deviations is a value from the mean?
+
+```{r}
+adelie |>
+  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /
+             sd(body_mass_g, na.rm = TRUE)) |>
+  select(body_mass_g, z) |>
+  head()
+```
+
+| z | Meaning |
+|---|---|
+| 0 | exactly average |
+| +2 | 2 sd above average, quite heavy |
+| -1 | 1 sd below average |
+
+## Save your plot
+
+```{r}
+p <- ggplot(penguins, aes(x = body_mass_g, fill = species)) +
+  geom_histogram(binwidth = 250, alpha = 0.6, position = "identity") +
+  labs(x = "Body mass (g)", y = "Number of penguins") +
+  theme_minimal()
+
+p
+ggsave("penguin_body_mass.png", plot = p, width = 6, height = 4)
+```
+
+`theme_minimal()`, `theme_bw()` and `theme_classic()` change the look.
+
+## Your turn: put it all together {.your-turn}
+
+::: {.task}
+1. Make a boxplot of `bill_length_mm` by `species`. Which species has the longest bills?
+2. Make a histogram of `body_mass_g` for **Gentoo** only. Does the 68% rule work?
+3. Make a scatterplot of `phone_hours` and `study_hours` in `students`. Add a trend line.
+4. Save your favourite plot with `ggsave()`.
+:::
+
+::: {.timer}
+15 minutes
+:::
+
+## Recap of Day 2
+
+| Session | What we learned |
+|---|---|
+| 1 | import data, variable types, `NA`, `select`, `filter`, `arrange`, `mutate` |
+| 2 | `mean`, `median`, `sd`, `IQR`, `group_by` + `summarise`, tables |
+| 3 | histogram, density, boxplot, bar, scatter, facets, the bell curve |
+
+::: {.callout-box}
+Describing data well: **centre, spread, shape, groups**, and a plot to show it.
+:::
+
+## Common errors
+
+| Message | Fix |
+|---|---|
+| `could not find function "ggplot"` | run `library(tidyverse)` |
+| `object 'xyz' not found` | check the column name with `names()` |
+| nothing is drawn after `+` | a `+` is missing or at the start of a line |
+| `Removed 2 rows containing ...` | just `NA` values, not an error |
+| `Aesthetics must be either length 1 ...` | put a column inside `aes()`, a fixed colour outside |

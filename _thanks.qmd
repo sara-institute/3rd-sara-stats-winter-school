@@ -1,0 +1,324 @@
+---
+format: revealjs
+logo: images/logo-sara.png
+theme: [default, theme-3sws.scss]
+progress: false
+menu: false
+scrollable: false
+---
+
+#  {background-image="images/thanks/3sws-thanks-invitation.png" background-size="contain" background-position="right"}
+
+::: {.columns .centering}
+
+::: {.column width=35%}
+
+[[Welcome]{.theme-cursive}<br>to SARA]{.r-fit-text}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+## {.centering}
+
+<br>
+
+::: {.columns}
+
+::: {.column width="35%"}
+
+![](images/welcome/savi.png){fig-alt="Sara's headshot" fig-align="center" width=250px style="border-radius: 50%;"}
+
+#### Savitribai Phule (1831-1897)<br>🪷🙏🏽🪷
+
+:::
+
+
+::: {.column width="20%"}
+
+<br>
+
+![](images/welcome/logo-gold-sara.png)
+
+:::
+
+::: {.column width="35%"}
+
+![](images/welcome/ramai.png){fig-alt="Sara's headshot" fig-align="center" width=250px style="border-radius: 50%;"}
+
+#### Ramabai Ambedkar (1898-1935)<br>🪷🙏🏽🪷
+
+:::
+
+[**Savitribai Ramabai (SARA) Institute of Data Science, Sonipat**]{.r-fit-text}
+
+:::
+
+::: footer
+AI images
+:::
+
+## Free Education at SARA {.centering}
+
+<br>
+
+:::: {.layout-grid}
+
+::: {.col}
+
+![](https://images.unsplash.com/vector-1754892088393-6781a854f1b7?q=80&w=1412&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D){width="60%"}
+
+### SARA Bridge Courses
+
+:::
+
+::: {.col}
+
+![](images/welcome/coding-window.png){width="45%"}
+
+### **Data Literacy Workshops**
+
+:::
+
+::: {.col}
+
+![](https://images.unsplash.com/vector-1754892062331-b6723c9d6e2c?q=80&w=1412&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D){width="60%"}
+
+### SARA Online Book Club
+
+::: 
+
+::::
+
+::: footer
+<a href="https://unsplash.com/illustrations/three-friends-taking-selfies-with-phones-oLTqZPW94DQ?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Illustrations</a> by <a href="https://unsplash.com/@kertiaa/illustrations?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Muhammad Afandi</a> on <a href="https://unsplash.com/illustrations?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+:::
+
+## SARA Data Schools {background-color="cream" .scrollable}
+
+::: {.panel-tabset}
+
+
+### July Summer School 
+
+::: {layout="[[1,1], [1]]" layout-valign="bottom"}
+
+![1st Summer School, 22-26, July 2024](images/welcome/summer-students1.jpeg)
+
+![2nd Summer School, 25-29, July 2025](images/welcome/summer-students2.png)
+
+![3rd Summer School - "R for Researchers" 22-26, July 2026](images/welcome/summer-students3.jpeg)
+
+:::
+
+### December Winter School
+
+::: {#fig-winter layout-ncol=2 layout-valign="bottom"}
+
+![1st, 16-20, Dec 2024](images/welcome/winter-students1.jpeg){#fig-surus}
+
+![2nd, 23-27,  Jan 2026](images/welcome/winter-students2.jpeg){#fig-hanno}
+
+Participants of the SARA Winter Schools "Statistics using R"
+:::
+
+### March Coding Bootcamp
+
+🎉 Completely free for all women in celebration of *International Women’s Day*
+
+::: {#fig-bootcamp layout-ncol=2 layout-valign="bottom"}
+
+![1st, 3-7, March 2025](images/welcome/bootcamp-students1.jpeg){#fig-surus}
+
+![2nd, 20-22, March 2026](images/welcome/bootcamp-students2.png){#fig-hanno}
+
+Participants of the SARA Coding Bootcamps "Publish using Quarto"
+
+:::
+
+::: 
+
+
+#  {background-image="images/thanks/3sws-thanks-invitation.png" background-size="contain" background-position="right"}
+
+
+::: {.columns}
+
+::: {.column}
+
+[[🎉 Success]{.theme-cursive}<br>of 3rd SARA<br>Winter School]{.r-fit-text}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+# {background-image="images/thanks/logo-gold-sara.png" background-position="90% 50%" background-size="35%"}
+
+::: {.columns}
+
+::: {.column}
+
+[[Meet]{.theme-cursive}<br>Instructors]{.r-fit-text}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+
+## {background-image="images/thanks/3sws-emi.png" background-size="cover"}
+
+## {background-image="images/thanks/3sws-sandra.png" background-size="cover"}
+
+## {background-image="images/thanks/3sws-victoria.png" background-size="cover"}
+
+## {background-image="images/thanks/3sws-gaston1.png" background-size="cover"}
+
+## {background-image="images/thanks/3sws-gaston2.png" background-size="cover"}
+
+## {background-image="images/thanks/3sws-ajay.png" background-size="cover"}
+
+
+# {background-image="images/thanks/logo-gold-sara.png" background-position="90% 50%" background-size="35%"}
+
+::: {.columns}
+
+::: {.column}
+
+[[Meet]{.theme-cursive}<br>Participants]{.r-fit-text}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+## {background-image="images/thanks/01-kajal.png" background-size="cover"}
+
+## {background-image="images/thanks/02-shreeti.png" background-size="cover"}
+
+## {background-image="images/thanks/03-krishan.png" background-size="cover"}
+
+## {background-image="images/thanks/04-shubham.png" background-size="cover"}
+
+## {background-image="images/thanks/05-mousami.png" background-size="cover"}
+
+## {background-image="images/thanks/06-kusuma.png" background-size="cover"}
+
+## {background-image="images/thanks/07-achal.png" background-size="cover"}
+
+## {background-image="images/thanks/08-amit.png" background-size="cover"}
+
+## {background-image="images/thanks/09-vignesh.png" background-size="cover"}
+
+## {background-image="images/thanks/10-pranav.png" background-size="cover"}
+
+## {background-image="images/thanks/11-anchal.png" background-size="cover"}
+
+## {background-image="images/thanks/12-roshan.png" background-size="cover"}
+
+## {background-image="images/thanks/13-vikash.png" background-size="cover"}
+
+## {background-image="images/thanks/14-rajat.png" background-size="cover"}
+
+## {background-image="images/thanks/15-rohit.png" background-size="cover"}
+
+## {background-image="images/thanks/16-tejaswani.png" background-size="cover"}
+
+# {background-image="images/thanks/banner-ambedkar-bhavan.png" background-size="cover"}
+
+# {background-image="images/thanks/qr-sara-donate.png" background-position="right" background-size="contain" background-color="#1f4e9c"}
+
+
+::: {.columns}
+
+::: {.column}
+
+[Donate]{.theme-cursive .r-fit-text}
+
+:::
+
+::: {.column}
+
+:::
+
+:::
+
+# {background-image="images/thanks/logo-circle.png" background-position="90% 50%" background-size="35%" background-color="#1f4e9c"}
+
+
+::: {.columns}
+
+::: {.column}
+
+[Join]{.r-fit-text .theme-cursive}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+::: footer
+Next community meet-up on Jan 3, 2027
+:::
+
+
+# {background-image="images/thanks/qr-sara-whatsapp.jpeg" background-position="right" background-size="contain" background-color="#1f4e9c"}
+
+
+::: {.columns}
+
+::: {.column}
+
+[Follow]{.r-fit-text .theme-cursive}
+
+:::
+
+::: {.column}
+
+
+:::
+
+:::
+
+::: footer
++900 followers
+:::
+
+## {background-image="images/thanks/banner-sara.png" background-size="contain" background-position="center" background-color="#1f4e9c"}
+
+<br>
+
+[🎉 Jai Bhim! Success of 3rd SARA Winter School 25-29 Dec. 2026]{.r-fit-text}
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+[Thank You!]{.theme-cursive .r-fit-text}
+

@@ -1,0 +1,62 @@
+---
+title: "3rd SARA Winter School: Speaker Brief"
+subtitle: "Statistics using R, 25-29 December 2026"
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    fontsize: 14pt
+    toc: false
+---
+
+```{=typst}
+#set par(justify: false)
+#set text(hyphenate: false)
+#show table: set text(size: 9pt)
+```
+
+## Schedule at a glance
+
+| Day | Date | Speaker | Topic | India time (IST) | Speaker's local time |
+|---|---|---|---|---|---|
+| 1 | 25 Dec | Dr. Emi Tanaka | Visualising Spatial Data in R | 11:30 am - 1:00 pm | 5:00 - 6:30 pm AEDT |
+| 2 | 26 Dec | Dr. Sandra Barragán | From Data to Models: Hands-On Machine Learning with R | 2:30 - 4:00 pm | 10:00 - 11:30 am CET |
+| 3 | 27 Dec | Vicktoria Muchoki | Causation vs. Correlation | 4:30 - 6:00 pm | 2:00 - 3:30 pm EAT (Kenya) |
+| 4 | 28 Dec | Dr. Gastón Becerra | Working with APIs and Web Scraping in R | 6:30 - 8:30 pm | 10:00 am - 12 noon (Argentina) |
+| 5 | 29 Dec | Dr. Gastón Becerra | Using LLMs for Qualitative Coding in R | 4:30 - 6:30 pm | 8:00 - 10:00 am (Argentina) |
+
+*Dates for Days 3 to 5 follow the 25-29 Dec school; please confirm.*
+
+## About the speakers
+
+### Day 1: Dr. Emi Tanaka
+
+**Talk:** Visualising Spatial Data in R  
+**When:** 25 Dec, 11:30 am - 1:00 pm IST (5:00 - 6:30 pm AEDT)
+
+Academic statistician at the Australian National University (ANU), with a passion for data science and open-source software. She is Editor-in-Chief of the *R Journal*, leads the ANU team for the Analytics for the Australian Grains Industry Project, and is an Elected Member of the International Statistical Institute.
+
+### Day 2: Dr. Sandra Barragán
+
+**Talk:** From Data to Models: Hands-On Machine Learning with R  
+**When:** 26 Dec, 2:30 - 4:00 pm IST (10:00 - 11:30 am CET, Spain)
+
+Head of Unit, Methodology Department, Statistics Spain (INE). An Official Statistician at Statistics Spain since 2016, she completed her studies from undergraduate to doctoral degree at the University of Valladolid. As Head of Unit for Methodology and Sampling Design, she leads projects on selective editing, machine learning techniques, and standardised, modular production processes.
+
+### Day 3: Vicktoria Muchoki
+
+**Talk:** Causation vs. Correlation  
+**When:** 27 Dec, 4:30 - 6:00 pm IST (2:00 - 3:30 pm Kenya time)
+
+Victoria Muchoki is a nurse and healthcare data analyst based in Kenya. She understands firsthand how the right information, delivered at the right time, can change patient outcomes and that's what drew her into data. She now builds dashboards and analytics tools using SQL, Power BI and Excel, turning messy healthcare data into insights that help providers and health-tech teams make better decisions, cut costs, and improve care. She currently freelances as a healthcare data analyst and is passionate about showing what's possible when clinical experience and data skills come together.
+
+### Days 4 and 5: Dr. Gastón Becerra
+
+**Talks:**
+
+- Day 4 (28 Dec): Working with APIs and Web Scraping in R, 6:30 - 8:30 pm IST (10:00 am - 12 noon Argentina)
+- Day 5 (29 Dec): Using LLMs for Qualitative Coding in R, 4:30 - 6:30 pm IST (8:00 - 10:00 am Argentina)
+
+Adjunct Researcher at CONICET (Argentina), Assistant Professor of Sociology at the University of Buenos Aires (UBA), and Academic Director of the Bachelor's Degree in Sociology at UFLO University. He holds a PhD in Philosophy and specialises in social theory, epistemology and computational social sciences. His research focuses on the social and epistemological implications of big data, artificial intelligence and datafication, and on the methodological transformations of the social sciences.
