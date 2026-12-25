@@ -474,3 +474,7 @@ Science](images/logo-sara.png){width=70%}
 :::
 ::::::
 
+::: footer
+Slide Link: <https://sara-winter-school-2026.netlify.app/>
+:::
+

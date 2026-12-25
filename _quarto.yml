@@ -5,14 +5,22 @@ project:
  
 website:
   title: "SARA | The Non-Profit"
-  description: "The best data science education is free and open-source. SARA is committed to provide free data science education to under-represented communities in India."
-  #favicon: images/icon.png
+  favicon: "images/logo-sara.png"
+  site-url: "https://sara-winter-school-2026.netlify.app/"
+  description: "SARA is a non-profit institute brining free, open-source & inclusive data science education to first-generation learners across India."
   twitter-card: 
     creator: "@sara_institute"
     site: "@sara_institute"
     card-style: summary_large_image
-    image: "images/flyer.png"
-  site-url: https://sara-course-r4b.netlify.app/
+    image: social-default.png
+  cookie-consent: false
+  # announcement:
+  #   icon: rocket
+  #   dismissable: true
+  #   content: "Applications Open for 'Statistics using R' Dec 2026 [more info](https://sara-edu.netlify.app/winter/2026-rstats-winter/)"
+  #   type: success
+  #   position: below-navbar
+  back-to-top-navigation: true
   
 
   navbar:

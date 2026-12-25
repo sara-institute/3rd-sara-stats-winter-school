@@ -1,31 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sara-course-r4b.netlify.app/index.html</loc>
+    <loc>https://sara-winter-school-2026.netlify.app/welcome.html</loc>
+    <lastmod>2026-12-25T00:20:43.209Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sara-winter-school-2026.netlify.app/intro.html</loc>
+    <lastmod>2026-12-25T00:20:47.892Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sara-winter-school-2026.netlify.app/index.html</loc>
     <lastmod>2026-12-24T23:41:09.275Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/thanks.html</loc>
-    <lastmod>2026-12-13T06:51:31.619Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/testing.html</loc>
-    <lastmod>2026-12-20T16:05:17.352Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/descriptive.html</loc>
-    <lastmod>2026-12-20T18:08:10.075Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/probability.html</loc>
-    <lastmod>2026-12-20T15:59:50.409Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/welcome.html</loc>
-    <lastmod>2026-12-24T23:23:24.713Z</lastmod>
-  </url>
-  <url>
-    <loc>https://sara-course-r4b.netlify.app/intro.html</loc>
-    <lastmod>2026-12-24T23:21:25.065Z</lastmod>
   </url>
 </urlset>
