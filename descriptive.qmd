@@ -15,12 +15,10 @@ format:
     code-line-numbers: false
     center: false
     scrollable: true
-  html: 
-    code-copy: true  
     embed-resources: true
 execute:
   echo: true
-  eval: true
+  eval: false
 filter:
   - roughnotation
 title-slide-attributes:
@@ -29,20 +27,6 @@ title-slide-attributes:
 #  data-background-opacity: "0.2"
 #   data-background-color: "black"
 ---
-
-## Plan for today (3 sessions)
-
-| Session | Topic |
-|---|---|
-| **1** | Import data, look at it, variable types |
-| 2 | Summary statistics and tables |
-| 3 | Distributions and `ggplot2` |
-
-**This session (90 min):** import a file, understand what a data set is, meet the penguins data, and pick rows and columns.
-
-::: {.callout-box}
-No coding experience needed. We type together, step by step.
-:::
 
 ## Why describe data first?
 
@@ -128,6 +112,8 @@ getwd()          # where is R looking?
 ```
 
 . . .
+
+<br>
 
 ```{r}
 list.files()     # is students.csv in the list?

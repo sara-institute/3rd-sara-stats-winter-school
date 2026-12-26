@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://sara-winter-school-2026.netlify.app/descriptive.html</loc>
+    <lastmod>2026-12-26T03:33:28.555Z</lastmod>
+  </url>
+  <url>
+    <loc>https://sara-winter-school-2026.netlify.app/index.html</loc>
+    <lastmod>2026-12-26T03:33:51.248Z</lastmod>
+  </url>
+  <url>
     <loc>https://sara-winter-school-2026.netlify.app/welcome.html</loc>
     <lastmod>2026-12-25T00:20:43.209Z</lastmod>
   </url>
@@ -9,7 +17,7 @@
     <lastmod>2026-12-25T00:20:47.892Z</lastmod>
   </url>
   <url>
-    <loc>https://sara-winter-school-2026.netlify.app/index.html</loc>
-    <lastmod>2026-12-24T23:41:09.275Z</lastmod>
+    <loc>https://sara-winter-school-2026.netlify.app/day2.html</loc>
+    <lastmod>2026-12-26T03:32:32.877Z</lastmod>
   </url>
 </urlset>
