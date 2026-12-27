@@ -366,19 +366,31 @@ penguins |>
 
 ## `select()`: choose columns
 
+<br>
+
 ```{r}
 penguins |> select(species, island, body_mass_g)
+
 penguins |> select(-year)                      # drop a column
+
 penguins |> select(where(is.numeric))          # all number columns
 ```
 
 ## `filter()`: choose rows
 
+<br>
+
 ```{r}
 penguins |> filter(species == "Gentoo")
+
 penguins |> filter(body_mass_g > 5000)
+
 penguins |> filter(species == "Adelie", sex == "female")
 ```
+
+. . .
+
+<br>
 
 | Symbol | Meaning |
 |---|---|
@@ -389,12 +401,17 @@ penguins |> filter(species == "Adelie", sex == "female")
 
 ## `arrange()`: sort rows
 
+<br>
+
 ```{r}
 penguins |> arrange(body_mass_g)           # smallest first
+
 penguins |> arrange(desc(body_mass_g))     # largest first
 ```
 
 ## `mutate()`: make a new column
+
+<br>
 
 ```{r}
 penguins |>
@@ -402,11 +419,17 @@ penguins |>
   select(species, body_mass_g, body_mass_kg)
 ```
 
+. . .
+
+<br>
+
 ::: {.callout-box}
 Results print on screen only. To keep them, save with `<-`.
 :::
 
 ## Hands-on: put it together {.handson}
+
+<br>
 
 ```{r}
 penguins |>
@@ -419,6 +442,8 @@ penguins |>
 Read it aloud, one line at a time, using the words "and then".
 
 ## Your turn: pick and filter {.your-turn}
+
+<br>
 
 ::: {.task}
 1. Show only `species` and `flipper_length_mm`.
@@ -487,10 +512,17 @@ Add all values, divide by how many.
 
 ```{r}
 x <- c(4, 8, 6, 5, 7)
+
 sum(x)
+
 length(x)
+
 mean(x)          # (4 + 8 + 6 + 5 + 7) / 5 = 6
 ```
+
+. . .
+
+<br>
 
 ```{r}
 mean(penguins$body_mass_g, na.rm = TRUE)
@@ -502,9 +534,13 @@ Put values in order. The median is the **middle** one.
 
 ```{r}
 y <- c(3, 9, 1, 7, 5)       # in order: 1 3 5 7 9
+
 median(y)                   # 5
+
 median(penguins$body_mass_g, na.rm = TRUE)
 ```
+
+<br>
 
 ::: {.callout-box}
 Half of the values are below the median, half above.
@@ -516,12 +552,20 @@ Monthly salaries in thousands of rupees. One person earns a lot:
 
 ```{r}
 salary <- c(20, 22, 25, 24, 23, 200)
+
 mean(salary)        # 52.3
+
 median(salary)      # 23.5
 ```
 
+::: incremental
+
 - The mean is pulled up by the one big value
 - The median stays near the typical person
+
+:::
+
+. . .
 
 ::: {.callout-box}
 Skewed data or extreme values: prefer the **median**.
@@ -534,6 +578,10 @@ For categories, the mode is the group with the most members.
 ```{r}
 table(penguins$species)
 ```
+
+. . .
+
+<br>
 
 ```{r}
 penguins |> count(species, sort = TRUE)
@@ -567,63 +615,78 @@ Both means are 50, but the classes are very different. We need a number for **sp
 
 ## Range
 
-Biggest minus smallest.
+- It's the distance between the largest and smallest values. Biggest minus smallest.
+
+- A larger range means the extreme values are farther apart.
+
+- Its main weakness is that it uses only two values, so it says nothing about how the rest are spread.
+
+- It's also very sensitive to outliers
+
+## Range
+
+<br>
 
 ```{r}
 range(class_b)                 # 10 90
 max(class_b) - min(class_b)    # 80
+diff(range(class_b))  # 80
 
 range(penguins$body_mass_g, na.rm = TRUE)
 ```
 
-::: {.callout-box}
-Easy, but one extreme value changes it a lot.
+## Interquartile range (IQR)
+
+::: incremental
+
+- The spread of the middle 50% of the data
+
+- **IQR = Q3 − Q1**
+
+  - Q1 (first quartile): about 25% of values lie below it
+  - Q2: the median
+  - Q3 (third quartile): about 75% of values lie below it
+
+- Outliers have little effect
 :::
 
-## Standard deviation
+## IQR in R
 
-The **typical distance** of values from the mean. Small = values close together. Large = spread out.
-
-```{r}
-sd(class_a)        # 0
-sd(class_b)        # 31.6
-
-sd(penguins$body_mass_g, na.rm = TRUE)
-```
-
-- It has the same unit as the data (grams for body mass)
-- `var()` gives the variance, which is `sd` squared
-
-## Quartiles and IQR
-
-Quartiles cut the ordered data in four equal parts.
+<br>
 
 ```{r}
-quantile(penguins$body_mass_g, na.rm = TRUE)
-IQR(penguins$body_mass_g, na.rm = TRUE)    # Q3 minus Q1
+x <- c(45, 52, 60, 68, 85)
+quantile(x)   # 45 52 60 68 85
+IQR(x)        # 16
+boxplot(x)
 ```
-
-| Cut | Meaning |
-|---|---|
-| Q1 (25%) | a quarter of values are below |
-| Q2 (50%) | the median |
-| Q3 (75%) | three quarters are below |
-
-::: {.callout-box}
-IQR is the spread of the **middle half** of the data. It ignores extremes.
-:::
-
-## Percentiles
-
-```{r}
-quantile(penguins$body_mass_g, probs = c(0.10, 0.50, 0.90), na.rm = TRUE)
-```
-
-"A penguin at the 90th percentile is heavier than 90% of penguins."
 
 ## Spotting unusual values
 
-A common rule: a value is unusual if it is more than **1.5 × IQR** beyond the quartiles.
+A common rule: a value is unusual if it is more than **1.5 × IQR** outside these limits:
+
+- Lower limit: Q1 − 1.5 × IQR = 52 − 24 = 28
+
+- Upper limit: Q3 + 1.5 × IQR = 68 + 24 = 92
+
+. . .
+
+<br>
+
+::: {.callout-box}
+An unusual value is not always an error. Ask why it is there.
+:::
+
+## Spotting unusual values
+
+```{r}
+x <- c(45, 52, 60, 68, 85)
+quantile(x)   # 45 52 60 68 85
+IQR(x)        # 16
+boxplot(x)
+```
+
+## Spotting unusual values
 
 ```{r}
 x <- penguins$body_mass_g
@@ -634,9 +697,31 @@ low
 high
 ```
 
-::: {.callout-box}
-An unusual value is not always an error. Ask why it is there.
+## Standard deviation
+
+::: incremental
+
+- The **typical distance** of values from the mean. Small = values close together. Large = spread out.
+
+- Unlike the IQR, the SD uses every value, but it is sensitive to outliers. 
+
+- For skewed data, report the median and IQR; for roughly symmetric data, the mean and SD work well.
+
 :::
+
+## Standard deviation
+
+```{r}
+class_a
+sd(class_a)        # 0
+
+class_b
+sd(class_b)        # 31.6
+
+sd(penguins$body_mass_g, na.rm = TRUE)
+```
+
+- It has the same unit as the data (grams for body mass)
 
 ## Hands-on: spread {.handson}
 
@@ -695,6 +780,8 @@ penguins |>
             median_mass = median(body_mass_g, na.rm = TRUE))
 ```
 
+<br>
+
 ::: {.callout-box}
 Report 1 or 2 decimals. More digits give a false feeling of accuracy.
 :::
@@ -738,6 +825,8 @@ penguins |>
   mutate(percent = round(100 * n / sum(n), 1))
 ```
 
+<br>
+
 ::: {.callout-box}
 The result is a data frame, ready to plot in Session 3.
 :::
@@ -749,6 +838,8 @@ Two categorical variables together.
 ```{r}
 table(penguins$species, penguins$island)
 ```
+
+<br>
 
 ```{r}
 penguins |> count(species, island)
@@ -877,7 +968,7 @@ Build a plot in **layers**, like stacking transparent sheets.
 | **geom_** | Which shape: bars, points, lines? |
 | **labs(), theme_** | Titles, labels, look |
 
-Layers are joined with `+`.
+Layers are joined with `+`
 
 ## Our first plot
 
@@ -895,6 +986,8 @@ ggplot(data = penguins, aes(x = body_mass_g)) +
 ggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x
   geom_histogram()                          # the shape to draw
 ```
+
+<br>
 
 ::: {.callout-box}
 Put `+` at the **end** of the line, never at the start of the next one.
@@ -954,6 +1047,10 @@ ggplot(penguins, aes(x = body_mass_g)) +
 | Two humps | two groups mixed | body mass of 3 species |
 
 Draw the income of `students` and the body mass of `penguins`. Which shapes do you see?
+
+## Describe the shape
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20250610182733685996/Skewness.webp)
 
 ## Density plot
 
@@ -1214,3 +1311,43 @@ Describing data well: **centre, spread, shape, groups**, and a plot to show it.
 | nothing is drawn after `+` | a `+` is missing or at the start of a line |
 | `Removed 2 rows containing ...` | just `NA` values, not an error |
 | `Aesthetics must be either length 1 ...` | put a column inside `aes()`, a fixed colour outside |
+
+## 
+
+:::::: columns
+::: {.column .centering width="30%"}
+<br> <br>
+
+![Savitribai Ramabai (SARA) Institute of Data
+Science](images/logo-sara.png){width=70%}
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column  width="60%"}
+<br>
+<br>
+<br>
+{{< fa mobile-screen >}}   925 315 2024 <br> {{< fa envelope >}}  
+[sara.institute.info\@gmail.com](mailto:%20sara.institute.info@gmail.com)
+<br> {{< fa globe >}}   <https://sara-edu.netlify.app/>
+
+<br> Follow SARA on Social Media.<br>
+
+[{{< fa brands github >}}](https://github.com/sara-edu)  
+[{{< fa brands twitter >}}](https://twitter.com/sara_institute)  
+[{{< fa brands facebook >}}](https://www.facebook.com/profile.php?id=61564043738390)
+  [{{< fa brands youtube >}}](https://www.youtube.com/@SARADataScience)
+ 
+[{{< fa brands linkedin >}}](https://www.linkedin.com/company/sara-institute/)
+ 
+[{{< fa brands whatsapp >}}](https://whatsapp.com/channel/0029Va4r7rGLCoWycMwThl2J)
+ 
+[{{< fa brands instagram >}}](https://www.instagram.com/sara_data_sci/)
+:::
+::::::
+
+::: footer
+Slide Link: <https://sara-winter-school-2026.netlify.app/>
+:::

@@ -1,663 +1,5 @@
 [
   {
-    "objectID": "descriptive.html#why-describe-data-first",
-    "href": "descriptive.html#why-describe-data-first",
-    "title": "Descriptive Statistics",
-    "section": "Why describe data first?",
-    "text": "Why describe data first?\nBefore any test or model, a statistician asks:\n\nWhat is in this data?\nWhat do the numbers look like?\nIs anything missing or strange?\n\n\nDescribing data is the first step of every statistical story."
-  },
-  {
-    "objectID": "descriptive.html#a-data-set-is-a-table",
-    "href": "descriptive.html#a-data-set-is-a-table",
-    "title": "Descriptive Statistics",
-    "section": "A data set is a table",
-    "text": "A data set is a table\n\n\n\nspecies\nisland\nbody_mass_g\nsex\n\n\n\n\nAdelie\nTorgersen\n3750\nmale\n\n\nAdelie\nTorgersen\n3800\nfemale\n\n\nGentoo\nBiscoe\n5000\nmale\n\n\n\n\nEach row is one observation (one person, one penguin)\nEach column is one variable (something we measure)"
-  },
-  {
-    "objectID": "descriptive.html#types-of-variables",
-    "href": "descriptive.html#types-of-variables",
-    "title": "Descriptive Statistics",
-    "section": "Types of variables",
-    "text": "Types of variables\n\n\n\nType\nMeaning\nExample\n\n\n\n\nCategorical\ngroups or labels\neye colour, penguin species\n\n\nNumerical\nnumbers we can add and average\nage, body mass\n\n\n\n\n\nCategorical can be nominal (no order) or ordinal (ordered: low, medium, high)\nNumerical can be discrete (counts) or continuous (measured)\n\n\n\n\nThe type of a variable decides which summary or plot is right."
-  },
-  {
-    "objectID": "descriptive.html#quick-check-what-type-is-it",
-    "href": "descriptive.html#quick-check-what-type-is-it",
-    "title": "Descriptive Statistics",
-    "section": "Quick check: what type is it?",
-    "text": "Quick check: what type is it?\n\n\n\nVariable\nYour answer\n\n\n\n\nEye colour\n?\n\n\nHours of study per day\n?\n\n\nNumber of siblings\n?\n\n\nRating: poor, fair, good\n?\n\n\n\n\n\nAnswers: nominal, continuous, discrete, ordinal."
-  },
-  {
-    "objectID": "descriptive.html#first-set-up-the-tools",
-    "href": "descriptive.html#first-set-up-the-tools",
-    "title": "Descriptive Statistics",
-    "section": "First: set up the tools",
-    "text": "First: set up the tools\nInstall once, load every session:\n\n\n#install.packages(\"tidyverse\")        # once per computer\nlibrary(tidyverse)                   # every new R session\n\n\n\nInstall = buy the book. Load = open the book."
-  },
-  {
-    "objectID": "descriptive.html#where-is-my-file",
-    "href": "descriptive.html#where-is-my-file",
-    "title": "Descriptive Statistics",
-    "section": "Where is my file?",
-    "text": "Where is my file?\nR looks for files in the working directory.\n\ngetwd()          # where is R looking?\n\n\n\n\nlist.files()     # is students.csv in the list?\n\n\n\n\n\nBest habit: make an RStudio Project in your folder. R then always looks there."
-  },
-  {
-    "objectID": "descriptive.html#import-a-csv-file",
-    "href": "descriptive.html#import-a-csv-file",
-    "title": "Descriptive Statistics",
-    "section": "Import a CSV file",
-    "text": "Import a CSV file\nA CSV is a plain text table, values separated by commas.\n\n\nstudents &lt;- read_csv(\"students.csv\")\n\n\n\nread_csv() is the function\n\"students.csv\" is the file name, in quotes\n&lt;- saves the result in an object called students"
-  },
-  {
-    "objectID": "descriptive.html#hands-on-import-students.csv",
-    "href": "descriptive.html#hands-on-import-students.csv",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: import students.csv",
-    "text": "Hands-on: import students.csv\n\n\nlibrary(tidyverse)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nstudents\n\n\n\n\nRead the message R prints\nDo you see students in the Environment pane?"
-  },
-  {
-    "objectID": "descriptive.html#what-did-r-understand",
-    "href": "descriptive.html#what-did-r-understand",
-    "title": "Descriptive Statistics",
-    "section": "What did R understand?",
-    "text": "What did R understand?\n\nglimpse(students)\n\n\n\n\n\n\nColumn\nR type\nMeaning\n\n\n\n\nage\n&lt;dbl&gt;\nnumber\n\n\ndob\n&lt;date&gt;\ndate\n\n\neye_color\n&lt;chr&gt;\ntext\n\n\n\n\nAlways check that R read each column as the type you expect."
-  },
-  {
-    "objectID": "descriptive.html#our-main-data-penguins",
-    "href": "descriptive.html#our-main-data-penguins",
-    "title": "Descriptive Statistics",
-    "section": "Our main data: penguins",
-    "text": "Our main data: penguins\nBody measurements of 344 penguins from three islands in Antarctica.\n\n\n#install.packages(\"palmerpenguins\")     # once\nlibrary(palmerpenguins)\n\npenguins\n\n\nData collected by Dr. Kristen Gorman at Palmer Station, Antarctica."
-  },
-  {
-    "objectID": "descriptive.html#data-dictionary",
-    "href": "descriptive.html#data-dictionary",
-    "title": "Descriptive Statistics",
-    "section": "Data dictionary",
-    "text": "Data dictionary\n\n\n\nColumn\nMeaning\nType\n\n\n\n\nspecies\nAdelie, Chinstrap, Gentoo\ncategorical\n\n\nisland\nBiscoe, Dream, Torgersen\ncategorical\n\n\nbill_length_mm\nlength of the bill\nnumerical\n\n\nbill_depth_mm\ndepth of the bill\nnumerical\n\n\nflipper_length_mm\nlength of the flipper\nnumerical\n\n\nbody_mass_g\nweight in grams\nnumerical\n\n\nsex\nfemale, male\ncategorical\n\n\nyear\nyear of study\nnumerical"
-  },
-  {
-    "objectID": "descriptive.html#first-look-size-and-names",
-    "href": "descriptive.html#first-look-size-and-names",
-    "title": "Descriptive Statistics",
-    "section": "First look: size and names",
-    "text": "First look: size and names\n\n\ndim(penguins)         # rows and columns\n\nnames(penguins)       # column names\n\nhead(penguins)        # first 6 rows\n\ntail(penguins, 3)     # last 3 rows\n\n\nYou should see 344 rows and 8 columns."
-  },
-  {
-    "objectID": "descriptive.html#structure-glimpse-and-str",
-    "href": "descriptive.html#structure-glimpse-and-str",
-    "title": "Descriptive Statistics",
-    "section": "Structure: glimpse() and str()",
-    "text": "Structure: glimpse() and str()\n\n\nglimpse(penguins)\n\n\n\n\n&lt;fct&gt; is a factor (categorical)\n&lt;dbl&gt; and &lt;int&gt; are numbers\nRead this like a map of your data"
-  },
-  {
-    "objectID": "descriptive.html#quick-numbers-summary",
-    "href": "descriptive.html#quick-numbers-summary",
-    "title": "Descriptive Statistics",
-    "section": "Quick numbers: summary()",
-    "text": "Quick numbers: summary()\n\nsummary(penguins)\n\n\n\nNumbers: minimum, quartiles, median, mean, maximum\nCategories: counts\nNA's shows missing values"
-  },
-  {
-    "objectID": "descriptive.html#hands-on-first-look-at-penguins",
-    "href": "descriptive.html#hands-on-first-look-at-penguins",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: first look at penguins",
-    "text": "Hands-on: first look at penguins\n\nlibrary(palmerpenguins)\n\ndim(penguins)\n\nhead(penguins)\n\nglimpse(penguins)\n\nsummary(penguins)\n\n\nAnswer in your notebook:\n\nHow many penguins are there?\nWhich columns are numbers?\nWhich column has the most NA?"
-  },
-  {
-    "objectID": "descriptive.html#types-in-r",
-    "href": "descriptive.html#types-in-r",
-    "title": "Descriptive Statistics",
-    "section": "Types in R",
-    "text": "Types in R\n\n\n\nR type\nLooks like\nUsed for\n\n\n\n\nnumeric / dbl\n3.5, 42\nmeasurements\n\n\ninteger / int\n3, 42\ncounts\n\n\ncharacter / chr\n“Brown”\ntext\n\n\nfactor / fct\nAdelie, Gentoo\ncategories\n\n\nDate\n2026-12-25\ndates\n\n\nlogical\nTRUE, FALSE\nyes or no"
-  },
-  {
-    "objectID": "descriptive.html#check-and-change-a-type",
-    "href": "descriptive.html#check-and-change-a-type",
-    "title": "Descriptive Statistics",
-    "section": "Check and change a type",
-    "text": "Check and change a type\n\nclass(penguins$body_mass_g)\nclass(penguins$species)\n\nclass(students$eye_color)          # character\nstudents$eye_color &lt;- factor(students$eye_color)\nclass(students$eye_color)          # now factor\nlevels(students$eye_color)\n\n\n$ picks one column: data$column."
-  },
-  {
-    "objectID": "descriptive.html#missing-values-na",
-    "href": "descriptive.html#missing-values-na",
-    "title": "Descriptive Statistics",
-    "section": "Missing values: NA",
-    "text": "Missing values: NA\nNA means “not available”. A measurement is missing.\n\nx &lt;- c(10, 20, NA, 40)\nmean(x)                    # NA, because R cannot guess\nmean(x, na.rm = TRUE)      # remove NA first\n\n\nNever ignore NA. Always ask: why is it missing?"
-  },
-  {
-    "objectID": "descriptive.html#find-the-missing-values",
-    "href": "descriptive.html#find-the-missing-values",
-    "title": "Descriptive Statistics",
-    "section": "Find the missing values",
-    "text": "Find the missing values\n\nis.na(x)                       # TRUE where missing\nsum(is.na(penguins))           # total missing cells\ncolSums(is.na(penguins))       # missing per column\n\n\nSome penguins have no sex recorded\nA few have no body measurements"
-  },
-  {
-    "objectID": "descriptive.html#your-turn-missing-values",
-    "href": "descriptive.html#your-turn-missing-values",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: missing values",
-    "text": "Your turn: missing values\n\n\nCount the missing values in each column of students.\nWhich penguin columns have missing values?\nWhat is the mean of body_mass_g? Then use na.rm = TRUE.\n\n\n\n5 minutes"
-  },
-  {
-    "objectID": "descriptive.html#the-pipe",
-    "href": "descriptive.html#the-pipe",
-    "title": "Descriptive Statistics",
-    "section": "The pipe |>",
-    "text": "The pipe |&gt;\nRead it as “and then”.\n\npenguins |&gt;\n  select(species, body_mass_g) |&gt;\n  head()\n\n“Take penguins, and then select two columns, and then show the first rows.”"
-  },
-  {
-    "objectID": "descriptive.html#select-choose-columns",
-    "href": "descriptive.html#select-choose-columns",
-    "title": "Descriptive Statistics",
-    "section": "select(): choose columns",
-    "text": "select(): choose columns\n\npenguins |&gt; select(species, island, body_mass_g)\npenguins |&gt; select(-year)                      # drop a column\npenguins |&gt; select(where(is.numeric))          # all number columns"
-  },
-  {
-    "objectID": "descriptive.html#filter-choose-rows",
-    "href": "descriptive.html#filter-choose-rows",
-    "title": "Descriptive Statistics",
-    "section": "filter(): choose rows",
-    "text": "filter(): choose rows\n\npenguins |&gt; filter(species == \"Gentoo\")\npenguins |&gt; filter(body_mass_g &gt; 5000)\npenguins |&gt; filter(species == \"Adelie\", sex == \"female\")\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n==\nequal to\n\n\n!=\nnot equal to\n\n\n&gt; &lt;\ngreater, less\n\n\n&gt;= &lt;=\nat least, at most"
-  },
-  {
-    "objectID": "descriptive.html#arrange-sort-rows",
-    "href": "descriptive.html#arrange-sort-rows",
-    "title": "Descriptive Statistics",
-    "section": "arrange(): sort rows",
-    "text": "arrange(): sort rows\n\npenguins |&gt; arrange(body_mass_g)           # smallest first\npenguins |&gt; arrange(desc(body_mass_g))     # largest first"
-  },
-  {
-    "objectID": "descriptive.html#mutate-make-a-new-column",
-    "href": "descriptive.html#mutate-make-a-new-column",
-    "title": "Descriptive Statistics",
-    "section": "mutate(): make a new column",
-    "text": "mutate(): make a new column\n\npenguins |&gt;\n  mutate(body_mass_kg = body_mass_g / 1000) |&gt;\n  select(species, body_mass_g, body_mass_kg)\n\n\nResults print on screen only. To keep them, save with &lt;-."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-put-it-together",
-    "href": "descriptive.html#hands-on-put-it-together",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: put it together",
-    "text": "Hands-on: put it together\n\npenguins |&gt;\n  filter(species == \"Gentoo\", !is.na(body_mass_g)) |&gt;\n  select(species, island, body_mass_g) |&gt;\n  arrange(desc(body_mass_g)) |&gt;\n  head(5)\n\nRead it aloud, one line at a time, using the words “and then”."
-  },
-  {
-    "objectID": "descriptive.html#your-turn-pick-and-filter",
-    "href": "descriptive.html#your-turn-pick-and-filter",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: pick and filter",
-    "text": "Your turn: pick and filter\n\n\nShow only species and flipper_length_mm.\nFilter the penguins that live on Dream island.\nWhich penguin is the heaviest? Use arrange().\nIn students, filter people aged 30 or more and sort by income.\n\n\n\n10 minutes"
-  },
-  {
-    "objectID": "descriptive.html#recap",
-    "href": "descriptive.html#recap",
-    "title": "Descriptive Statistics",
-    "section": "Recap",
-    "text": "Recap\n\nA data set: rows are observations, columns are variables\nVariable types: categorical and numerical\nImport with read_csv(); check with glimpse() and summary()\nNA is missing: use is.na() and na.rm = TRUE\nselect, filter, arrange, mutate joined by |&gt;\n\nNext session: summary statistics and tables."
-  },
-  {
-    "objectID": "descriptive.html#common-errors",
-    "href": "descriptive.html#common-errors",
-    "title": "Descriptive Statistics",
-    "section": "Common errors",
-    "text": "Common errors\n\n\n\n\n\n\n\nMessage\nFix\n\n\n\n\ncannot open file 'students.csv'\ncheck getwd() and list.files()\n\n\ncould not find function \"read_csv\"\nrun library(tidyverse)\n\n\nthere is no package called ...\nrun install.packages(\"...\")\n\n\nobject 'penguins' not found\nrun library(palmerpenguins)\n\n\nresult is NA\nadd na.rm = TRUE\n\n\nunexpected symbol\ncheck quotes, commas and brackets"
-  },
-  {
-    "objectID": "descriptive.html#set-up-do-this-first",
-    "href": "descriptive.html#set-up-do-this-first",
-    "title": "Descriptive Statistics",
-    "section": "Set up (do this first)",
-    "text": "Set up (do this first)\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nThis session (90 min): describe data with a few good numbers and simple tables.\n\nProblem with NA? Remember na.rm = TRUE."
-  },
-  {
-    "objectID": "descriptive.html#why-summarise",
-    "href": "descriptive.html#why-summarise",
-    "title": "Descriptive Statistics",
-    "section": "Why summarise?",
-    "text": "Why summarise?\nA long column of numbers is hard to read. We need a few numbers that tell the story:\n\n\n\nQuestion\nIdea\nMeasures\n\n\n\n\nWhere is the middle?\nCentre\nmean, median, mode\n\n\nHow spread out is it?\nSpread\nrange, IQR, standard deviation\n\n\nHow many in each group?\nCounts\ntables, percentages"
-  },
-  {
-    "objectID": "descriptive.html#the-mean",
-    "href": "descriptive.html#the-mean",
-    "title": "Descriptive Statistics",
-    "section": "The mean",
-    "text": "The mean\nAdd all values, divide by how many.\n\nx &lt;- c(4, 8, 6, 5, 7)\nsum(x)\nlength(x)\nmean(x)          # (4 + 8 + 6 + 5 + 7) / 5 = 6\n\n\nmean(penguins$body_mass_g, na.rm = TRUE)"
-  },
-  {
-    "objectID": "descriptive.html#the-median",
-    "href": "descriptive.html#the-median",
-    "title": "Descriptive Statistics",
-    "section": "The median",
-    "text": "The median\nPut values in order. The median is the middle one.\n\ny &lt;- c(3, 9, 1, 7, 5)       # in order: 1 3 5 7 9\nmedian(y)                   # 5\nmedian(penguins$body_mass_g, na.rm = TRUE)\n\n\nHalf of the values are below the median, half above."
-  },
-  {
-    "objectID": "descriptive.html#mean-or-median",
-    "href": "descriptive.html#mean-or-median",
-    "title": "Descriptive Statistics",
-    "section": "Mean or median?",
-    "text": "Mean or median?\nMonthly salaries in thousands of rupees. One person earns a lot:\n\nsalary &lt;- c(20, 22, 25, 24, 23, 200)\nmean(salary)        # 52.3\nmedian(salary)      # 23.5\n\n\nThe mean is pulled up by the one big value\nThe median stays near the typical person\n\n\nSkewed data or extreme values: prefer the median."
-  },
-  {
-    "objectID": "descriptive.html#the-mode-most-common-value",
-    "href": "descriptive.html#the-mode-most-common-value",
-    "title": "Descriptive Statistics",
-    "section": "The mode: most common value",
-    "text": "The mode: most common value\nFor categories, the mode is the group with the most members.\n\ntable(penguins$species)\n\n\npenguins |&gt; count(species, sort = TRUE)"
-  },
-  {
-    "objectID": "descriptive.html#hands-on-centre",
-    "href": "descriptive.html#hands-on-centre",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: centre",
-    "text": "Hands-on: centre\n\nmean(penguins$flipper_length_mm, na.rm = TRUE)\nmedian(penguins$flipper_length_mm, na.rm = TRUE)\n\nmean(students$study_hours)\nmedian(students$study_hours)\n\nAre the mean and median close? What does that tell you?"
-  },
-  {
-    "objectID": "descriptive.html#same-mean-different-story",
-    "href": "descriptive.html#same-mean-different-story",
-    "title": "Descriptive Statistics",
-    "section": "Same mean, different story",
-    "text": "Same mean, different story\n\nclass_a &lt;- c(50, 50, 50, 50, 50)\nclass_b &lt;- c(10, 30, 50, 70, 90)\n\nmean(class_a)\nmean(class_b)\n\nBoth means are 50, but the classes are very different. We need a number for spread."
-  },
-  {
-    "objectID": "descriptive.html#range",
-    "href": "descriptive.html#range",
-    "title": "Descriptive Statistics",
-    "section": "Range",
-    "text": "Range\nBiggest minus smallest.\n\nrange(class_b)                 # 10 90\nmax(class_b) - min(class_b)    # 80\n\nrange(penguins$body_mass_g, na.rm = TRUE)\n\n\nEasy, but one extreme value changes it a lot."
-  },
-  {
-    "objectID": "descriptive.html#standard-deviation",
-    "href": "descriptive.html#standard-deviation",
-    "title": "Descriptive Statistics",
-    "section": "Standard deviation",
-    "text": "Standard deviation\nThe typical distance of values from the mean. Small = values close together. Large = spread out.\n\nsd(class_a)        # 0\nsd(class_b)        # 31.6\n\nsd(penguins$body_mass_g, na.rm = TRUE)\n\n\nIt has the same unit as the data (grams for body mass)\nvar() gives the variance, which is sd squared"
-  },
-  {
-    "objectID": "descriptive.html#quartiles-and-iqr",
-    "href": "descriptive.html#quartiles-and-iqr",
-    "title": "Descriptive Statistics",
-    "section": "Quartiles and IQR",
-    "text": "Quartiles and IQR\nQuartiles cut the ordered data in four equal parts.\n\nquantile(penguins$body_mass_g, na.rm = TRUE)\nIQR(penguins$body_mass_g, na.rm = TRUE)    # Q3 minus Q1\n\n\n\n\nCut\nMeaning\n\n\n\n\nQ1 (25%)\na quarter of values are below\n\n\nQ2 (50%)\nthe median\n\n\nQ3 (75%)\nthree quarters are below\n\n\n\n\nIQR is the spread of the middle half of the data. It ignores extremes."
-  },
-  {
-    "objectID": "descriptive.html#percentiles",
-    "href": "descriptive.html#percentiles",
-    "title": "Descriptive Statistics",
-    "section": "Percentiles",
-    "text": "Percentiles\n\nquantile(penguins$body_mass_g, probs = c(0.10, 0.50, 0.90), na.rm = TRUE)\n\n“A penguin at the 90th percentile is heavier than 90% of penguins.”"
-  },
-  {
-    "objectID": "descriptive.html#spotting-unusual-values",
-    "href": "descriptive.html#spotting-unusual-values",
-    "title": "Descriptive Statistics",
-    "section": "Spotting unusual values",
-    "text": "Spotting unusual values\nA common rule: a value is unusual if it is more than 1.5 × IQR beyond the quartiles.\n\nx &lt;- penguins$body_mass_g\nq &lt;- quantile(x, c(0.25, 0.75), na.rm = TRUE)\nlow  &lt;- q[1] - 1.5 * IQR(x, na.rm = TRUE)\nhigh &lt;- q[2] + 1.5 * IQR(x, na.rm = TRUE)\nlow\nhigh\n\n\nAn unusual value is not always an error. Ask why it is there."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-spread",
-    "href": "descriptive.html#hands-on-spread",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: spread",
-    "text": "Hands-on: spread\n\nsd(penguins$flipper_length_mm, na.rm = TRUE)\nIQR(penguins$flipper_length_mm, na.rm = TRUE)\nrange(penguins$flipper_length_mm, na.rm = TRUE)\n\nsd(students$phone_hours)\nIQR(students$phone_hours)"
-  },
-  {
-    "objectID": "descriptive.html#your-turn-centre-and-spread",
-    "href": "descriptive.html#your-turn-centre-and-spread",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: centre and spread",
-    "text": "Your turn: centre and spread\n\n\nFind the mean, median and standard deviation of bill_length_mm.\nFind the IQR of bill_depth_mm.\nIn students, find the mean and median of income. Which is higher? Why?\n\n\n\n8 minutes"
-  },
-  {
-    "objectID": "descriptive.html#summarise-many-numbers-in-one-table",
-    "href": "descriptive.html#summarise-many-numbers-in-one-table",
-    "title": "Descriptive Statistics",
-    "section": "summarise(): many numbers in one table",
-    "text": "summarise(): many numbers in one table\n\npenguins |&gt;\n  summarise(n = n(),\n            mean_mass = mean(body_mass_g, na.rm = TRUE),\n            sd_mass = sd(body_mass_g, na.rm = TRUE))\n\nn() counts the rows."
-  },
-  {
-    "objectID": "descriptive.html#group_by-one-row-per-group",
-    "href": "descriptive.html#group_by-one-row-per-group",
-    "title": "Descriptive Statistics",
-    "section": "group_by(): one row per group",
-    "text": "group_by(): one row per group\n\npenguins |&gt;\n  group_by(species) |&gt;\n  summarise(n = n(),\n            mean_mass = mean(body_mass_g, na.rm = TRUE),\n            sd_mass = sd(body_mass_g, na.rm = TRUE))\n\n“Split by species, and then summarise each group.”"
-  },
-  {
-    "objectID": "descriptive.html#round-the-numbers",
-    "href": "descriptive.html#round-the-numbers",
-    "title": "Descriptive Statistics",
-    "section": "Round the numbers",
-    "text": "Round the numbers\n\npenguins |&gt;\n  group_by(species) |&gt;\n  summarise(mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),\n            median_mass = median(body_mass_g, na.rm = TRUE))\n\n\nReport 1 or 2 decimals. More digits give a false feeling of accuracy."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-groups",
-    "href": "descriptive.html#hands-on-groups",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: groups",
-    "text": "Hands-on: groups\n\npenguins |&gt;\n  group_by(species, sex) |&gt;\n  summarise(n = n(),\n            mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),\n            .groups = \"drop\")\n\nWhich group is the heaviest on average?"
-  },
-  {
-    "objectID": "descriptive.html#frequency-table",
-    "href": "descriptive.html#frequency-table",
-    "title": "Descriptive Statistics",
-    "section": "Frequency table",
-    "text": "Frequency table\nHow many in each category?\n\ntable(penguins$species)\ntable(penguins$island)"
-  },
-  {
-    "objectID": "descriptive.html#percentages",
-    "href": "descriptive.html#percentages",
-    "title": "Descriptive Statistics",
-    "section": "Percentages",
-    "text": "Percentages\n\ntab &lt;- table(penguins$species)\nprop.table(tab)                       # proportions\nround(100 * prop.table(tab), 1)       # percentages"
-  },
-  {
-    "objectID": "descriptive.html#tidy-way-count",
-    "href": "descriptive.html#tidy-way-count",
-    "title": "Descriptive Statistics",
-    "section": "Tidy way: count()",
-    "text": "Tidy way: count()\n\npenguins |&gt;\n  count(species) |&gt;\n  mutate(percent = round(100 * n / sum(n), 1))\n\n\nThe result is a data frame, ready to plot in Session 3."
-  },
-  {
-    "objectID": "descriptive.html#two-way-table",
-    "href": "descriptive.html#two-way-table",
-    "title": "Descriptive Statistics",
-    "section": "Two-way table",
-    "text": "Two-way table\nTwo categorical variables together.\n\ntable(penguins$species, penguins$island)\n\n\npenguins |&gt; count(species, island)"
-  },
-  {
-    "objectID": "descriptive.html#row-percentages",
-    "href": "descriptive.html#row-percentages",
-    "title": "Descriptive Statistics",
-    "section": "Row percentages",
-    "text": "Row percentages\n\ntab2 &lt;- table(penguins$species, penguins$island)\nround(100 * prop.table(tab2, margin = 1), 1)    # each row adds to 100\n\n\nmargin = 1: percentages within each row\nmargin = 2: percentages within each column"
-  },
-  {
-    "objectID": "descriptive.html#read-the-table",
-    "href": "descriptive.html#read-the-table",
-    "title": "Descriptive Statistics",
-    "section": "Read the table",
-    "text": "Read the table\nLook at the species and island table.\n\nAdelie live on all three islands\nChinstrap are found only on Dream\nGentoo are found only on Biscoe\n\n\nA table is not finished until you say in one sentence what it shows."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-tables",
-    "href": "descriptive.html#hands-on-tables",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: tables",
-    "text": "Hands-on: tables\n\ntable(penguins$sex)\ntable(penguins$sex, useNA = \"ifany\")     # also count missing\n\npenguins |&gt;\n  count(species, sex) |&gt;\n  mutate(percent = round(100 * n / sum(n), 1))"
-  },
-  {
-    "objectID": "descriptive.html#your-turn-tables",
-    "href": "descriptive.html#your-turn-tables",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: tables",
-    "text": "Your turn: tables\n\n\nMake a table of eye_color in students. Which colour is most common?\nIn penguins, what percent of penguins are female?\nMake a two-way table of species and sex.\nMake a group_by(species) summary of flipper_length_mm with n, mean and sd.\n\n\n\n12 minutes"
-  },
-  {
-    "objectID": "descriptive.html#recap-1",
-    "href": "descriptive.html#recap-1",
-    "title": "Descriptive Statistics",
-    "section": "Recap",
-    "text": "Recap\n\n\n\nTo describe…\nUse\n\n\n\n\nCentre\nmean(), median()\n\n\nSpread\nsd(), IQR(), range(), quantile()\n\n\nBy group\ngroup_by() + summarise()\n\n\nCategories\ntable(), count(), prop.table()\n\n\n\nNext session: distributions and ggplot2."
-  },
-  {
-    "objectID": "descriptive.html#common-errors-1",
-    "href": "descriptive.html#common-errors-1",
-    "title": "Descriptive Statistics",
-    "section": "Common errors",
-    "text": "Common errors\n\n\n\nMessage\nFix\n\n\n\n\nresult is NA\nadd na.rm = TRUE\n\n\nobject 'x' not found\ncheck spelling and run earlier lines\n\n\nnon-numeric argument to ...\nthe column is text; check class()\n\n\ncould not find function \"summarise\"\nrun library(tidyverse)\n\n\nunexpected ')'\ncount your brackets"
-  },
-  {
-    "objectID": "descriptive.html#set-up-do-this-first-1",
-    "href": "descriptive.html#set-up-do-this-first-1",
-    "title": "Descriptive Statistics",
-    "section": "Set up (do this first)",
-    "text": "Set up (do this first)\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nThis session (90 min): see the shape of data with plots, and learn ggplot2 step by step.\n\nSeeing a warning about “removed rows”? It is only R telling you about NA. It is fine."
-  },
-  {
-    "objectID": "descriptive.html#why-plot",
-    "href": "descriptive.html#why-plot",
-    "title": "Descriptive Statistics",
-    "section": "Why plot?",
-    "text": "Why plot?\nNumbers like the mean can hide the story. A plot shows:\n\nthe shape of the data\ngroups that behave differently\nunusual values\nrelationships between variables\n\n\nAlways plot your data before you trust a summary."
-  },
-  {
-    "objectID": "descriptive.html#what-is-a-distribution",
-    "href": "descriptive.html#what-is-a-distribution",
-    "title": "Descriptive Statistics",
-    "section": "What is a distribution?",
-    "text": "What is a distribution?\nA distribution tells us which values occur, and how often.\nWhen you describe one, mention:\n\n\n\nFeature\nQuestion\n\n\n\n\nCentre\nWhere is the middle?\n\n\nSpread\nHow wide is it?\n\n\nShape\nSymmetric, skewed, or two humps?\n\n\nUnusual values\nAny far from the rest?"
-  },
-  {
-    "objectID": "descriptive.html#the-idea-of-ggplot2",
-    "href": "descriptive.html#the-idea-of-ggplot2",
-    "title": "Descriptive Statistics",
-    "section": "The idea of ggplot2",
-    "text": "The idea of ggplot2\nBuild a plot in layers, like stacking transparent sheets.\n\n\n\nLayer\nQuestion it answers\n\n\n\n\ndata\nWhich table?\n\n\naes()\nWhich column goes where (x, y, colour)?\n\n\ngeom_\nWhich shape: bars, points, lines?\n\n\nlabs(), theme_\nTitles, labels, look\n\n\n\nLayers are joined with +."
-  },
-  {
-    "objectID": "descriptive.html#our-first-plot",
-    "href": "descriptive.html#our-first-plot",
-    "title": "Descriptive Statistics",
-    "section": "Our first plot",
-    "text": "Our first plot\n\nggplot(data = penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\n\nggplot(data, aes(...)) sets up the canvas\n+ geom_histogram() draws the bars"
-  },
-  {
-    "objectID": "descriptive.html#read-the-code",
-    "href": "descriptive.html#read-the-code",
-    "title": "Descriptive Statistics",
-    "section": "Read the code",
-    "text": "Read the code\n\nggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x\n  geom_histogram()                          # the shape to draw\n\n\nPut + at the end of the line, never at the start of the next one."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-first-histogram",
-    "href": "descriptive.html#hands-on-first-histogram",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: first histogram",
-    "text": "Hands-on: first histogram\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\nggplot(students, aes(x = age)) +\n  geom_histogram()"
-  },
-  {
-    "objectID": "descriptive.html#bars-bins-and-binwidth",
-    "href": "descriptive.html#bars-bins-and-binwidth",
-    "title": "Descriptive Statistics",
-    "section": "Bars: bins and binwidth",
-    "text": "Bars: bins and binwidth\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250)\n\n\nbinwidth = 250: each bar covers 250 grams\nor bins = 20: draw 20 bars\nTry different values. The shape can change!"
-  },
-  {
-    "objectID": "descriptive.html#titles-and-labels",
-    "href": "descriptive.html#titles-and-labels",
-    "title": "Descriptive Statistics",
-    "section": "Titles and labels",
-    "text": "Titles and labels\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250) +\n  labs(title = \"Body mass of penguins\",\n       x = \"Body mass (g)\",\n       y = \"Number of penguins\")"
-  },
-  {
-    "objectID": "descriptive.html#colours",
-    "href": "descriptive.html#colours",
-    "title": "Descriptive Statistics",
-    "section": "Colours",
-    "text": "Colours\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\")\n\n\nfill is the inside of the bar\ncolour is the outline"
-  },
-  {
-    "objectID": "descriptive.html#describe-the-shape",
-    "href": "descriptive.html#describe-the-shape",
-    "title": "Descriptive Statistics",
-    "section": "Describe the shape",
-    "text": "Describe the shape\n\n\n\nShape\nLooks like\nExample\n\n\n\n\nSymmetric\nsame on both sides\nheights\n\n\nRight-skewed\nlong tail to the right\nincome\n\n\nLeft-skewed\nlong tail to the left\nmarks in an easy exam\n\n\nTwo humps\ntwo groups mixed\nbody mass of 3 species\n\n\n\nDraw the income of students and the body mass of penguins. Which shapes do you see?"
-  },
-  {
-    "objectID": "descriptive.html#density-plot",
-    "href": "descriptive.html#density-plot",
-    "title": "Descriptive Statistics",
-    "section": "Density plot",
-    "text": "Density plot\nA smooth version of the histogram.\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_density(fill = \"steelblue\", alpha = 0.5)\n\nalpha is transparency, from 0 (invisible) to 1 (solid)."
-  },
-  {
-    "objectID": "descriptive.html#boxplot",
-    "href": "descriptive.html#boxplot",
-    "title": "Descriptive Statistics",
-    "section": "Boxplot",
-    "text": "Boxplot\n\nggplot(penguins, aes(y = body_mass_g)) +\n  geom_boxplot()\n\n\n\n\nPart\nMeaning\n\n\n\n\nLine in box\nmedian\n\n\nBox\nmiddle half of data (Q1 to Q3, the IQR)\n\n\nWhiskers\ntypical range\n\n\nDots\nunusual values"
-  },
-  {
-    "objectID": "descriptive.html#bar-chart-for-categories",
-    "href": "descriptive.html#bar-chart-for-categories",
-    "title": "Descriptive Statistics",
-    "section": "Bar chart for categories",
-    "text": "Bar chart for categories\n\nggplot(penguins, aes(x = species)) +\n  geom_bar(fill = \"seagreen\") +\n  labs(x = NULL, y = \"Number of penguins\")\n\n\nHistogram: for numbers. Bar chart: for categories."
-  },
-  {
-    "objectID": "descriptive.html#hands-on-one-variable",
-    "href": "descriptive.html#hands-on-one-variable",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: one variable",
-    "text": "Hands-on: one variable\n\nggplot(penguins, aes(x = flipper_length_mm)) +\n  geom_histogram(binwidth = 3, fill = \"steelblue\", colour = \"white\")\n\nggplot(penguins, aes(y = flipper_length_mm)) +\n  geom_boxplot()\n\nDescribe the shape, the centre and the spread in two sentences."
-  },
-  {
-    "objectID": "descriptive.html#your-turn-one-variable",
-    "href": "descriptive.html#your-turn-one-variable",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: one variable",
-    "text": "Your turn: one variable\n\n\nDraw a histogram of bill_length_mm with your own binwidth.\nAdd a title and axis labels.\nDraw a bar chart of island.\nDraw a histogram of income in students. Is it skewed?\n\n\n\n8 minutes"
-  },
-  {
-    "objectID": "descriptive.html#colour-by-group",
-    "href": "descriptive.html#colour-by-group",
-    "title": "Descriptive Statistics",
-    "section": "Colour by group",
-    "text": "Colour by group\n\nggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\")\n\nThe two humps were really different species.\n\nInside aes() a column controls the look. Outside, you set one fixed look."
-  },
-  {
-    "objectID": "descriptive.html#boxplot-by-group",
-    "href": "descriptive.html#boxplot-by-group",
-    "title": "Descriptive Statistics",
-    "section": "Boxplot by group",
-    "text": "Boxplot by group\n\nggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Body mass (g)\")\n\nCompare the medians and the spread across species."
-  },
-  {
-    "objectID": "descriptive.html#facets-one-panel-per-group",
-    "href": "descriptive.html#facets-one-panel-per-group",
-    "title": "Descriptive Statistics",
-    "section": "Facets: one panel per group",
-    "text": "Facets: one panel per group\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  facet_wrap(~ species)"
-  },
-  {
-    "objectID": "descriptive.html#bars-side-by-side",
-    "href": "descriptive.html#bars-side-by-side",
-    "title": "Descriptive Statistics",
-    "section": "Bars side by side",
-    "text": "Bars side by side\n\nggplot(penguins, aes(x = species, fill = sex)) +\n  geom_bar(position = \"dodge\")\n\nposition = \"dodge\" puts the bars next to each other."
-  },
-  {
-    "objectID": "descriptive.html#scatterplot-two-numbers",
-    "href": "descriptive.html#scatterplot-two-numbers",
-    "title": "Descriptive Statistics",
-    "section": "Scatterplot: two numbers",
-    "text": "Scatterplot: two numbers\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point()\n\nEach dot is one penguin. Do longer flippers go with heavier bodies?"
-  },
-  {
-    "objectID": "descriptive.html#colour-and-shape-by-species",
-    "href": "descriptive.html#colour-and-shape-by-species",
-    "title": "Descriptive Statistics",
-    "section": "Colour and shape by species",
-    "text": "Colour and shape by species\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,\n                     colour = species, shape = species)) +\n  geom_point(size = 2, alpha = 0.8) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\")"
-  },
-  {
-    "objectID": "descriptive.html#add-a-trend-line",
-    "href": "descriptive.html#add-a-trend-line",
-    "title": "Descriptive Statistics",
-    "section": "Add a trend line",
-    "text": "Add a trend line\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\", se = FALSE, colour = \"firebrick\")\n\nA line going up means a positive relationship.\n\ncor(penguins$flipper_length_mm, penguins$body_mass_g, use = \"complete.obs\")"
-  },
-  {
-    "objectID": "descriptive.html#hands-on-groups-1",
-    "href": "descriptive.html#hands-on-groups-1",
-    "title": "Descriptive Statistics",
-    "section": "Hands-on: groups",
-    "text": "Hands-on: groups\n\nggplot(penguins, aes(x = species, y = flipper_length_mm, fill = species)) +\n  geom_boxplot()\n\nggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +\n  geom_point()\n\nWhich species has the longest flippers? Can you tell the species apart using the bills?"
-  },
-  {
-    "objectID": "descriptive.html#the-normal-distribution",
-    "href": "descriptive.html#the-normal-distribution",
-    "title": "Descriptive Statistics",
-    "section": "The normal distribution",
-    "text": "The normal distribution\nMany measurements make a bell shape: most values near the mean, few far away.\nA bell curve is described by only two numbers: the mean and the standard deviation.\n\n\n\nRule\nShare of values\n\n\n\n\nmean ± 1 sd\nabout 68%\n\n\nmean ± 2 sd\nabout 95%\n\n\nmean ± 3 sd\nabout 99.7%"
-  },
-  {
-    "objectID": "descriptive.html#is-the-data-a-bell",
-    "href": "descriptive.html#is-the-data-a-bell",
-    "title": "Descriptive Statistics",
-    "section": "Is the data a bell?",
-    "text": "Is the data a bell?\nLook at the body mass of one species, Adelie:\n\nadelie &lt;- penguins |&gt; filter(species == \"Adelie\")\n\nggplot(adelie, aes(x = body_mass_g)) +\n  geom_histogram(aes(y = after_stat(density)), binwidth = 250,\n                 fill = \"steelblue\", colour = \"white\") +\n  stat_function(fun = dnorm,\n                args = list(mean = mean(adelie$body_mass_g, na.rm = TRUE),\n                            sd = sd(adelie$body_mass_g, na.rm = TRUE)),\n                colour = \"firebrick\", linewidth = 1)\n\nThe red bell curve fits the bars quite well."
-  },
-  {
-    "objectID": "descriptive.html#check-the-68-rule",
-    "href": "descriptive.html#check-the-68-rule",
-    "title": "Descriptive Statistics",
-    "section": "Check the 68% rule",
-    "text": "Check the 68% rule\n\nx &lt;- adelie$body_mass_g\nm &lt;- mean(x, na.rm = TRUE)\ns &lt;- sd(x, na.rm = TRUE)\n\nmean(x &gt; m - s & x &lt; m + s, na.rm = TRUE)          # close to 0.68\nmean(x &gt; m - 2 * s & x &lt; m + 2 * s, na.rm = TRUE)  # close to 0.95\n\nmean() of TRUE and FALSE gives the share of TRUE."
-  },
-  {
-    "objectID": "descriptive.html#the-z-score",
-    "href": "descriptive.html#the-z-score",
-    "title": "Descriptive Statistics",
-    "section": "The z-score",
-    "text": "The z-score\nHow many standard deviations is a value from the mean?\n\nadelie |&gt;\n  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /\n             sd(body_mass_g, na.rm = TRUE)) |&gt;\n  select(body_mass_g, z) |&gt;\n  head()\n\n\n\n\nz\nMeaning\n\n\n\n\n0\nexactly average\n\n\n+2\n2 sd above average, quite heavy\n\n\n-1\n1 sd below average"
-  },
-  {
-    "objectID": "descriptive.html#save-your-plot",
-    "href": "descriptive.html#save-your-plot",
-    "title": "Descriptive Statistics",
-    "section": "Save your plot",
-    "text": "Save your plot\n\np &lt;- ggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\") +\n  theme_minimal()\n\np\nggsave(\"penguin_body_mass.png\", plot = p, width = 6, height = 4)\n\ntheme_minimal(), theme_bw() and theme_classic() change the look."
-  },
-  {
-    "objectID": "descriptive.html#your-turn-put-it-all-together",
-    "href": "descriptive.html#your-turn-put-it-all-together",
-    "title": "Descriptive Statistics",
-    "section": "Your turn: put it all together",
-    "text": "Your turn: put it all together\n\n\nMake a boxplot of bill_length_mm by species. Which species has the longest bills?\nMake a histogram of body_mass_g for Gentoo only. Does the 68% rule work?\nMake a scatterplot of phone_hours and study_hours in students. Add a trend line.\nSave your favourite plot with ggsave().\n\n\n\n15 minutes"
-  },
-  {
-    "objectID": "descriptive.html#recap-of-day-2",
-    "href": "descriptive.html#recap-of-day-2",
-    "title": "Descriptive Statistics",
-    "section": "Recap of Day 2",
-    "text": "Recap of Day 2\n\n\n\n\n\n\n\nSession\nWhat we learned\n\n\n\n\n1\nimport data, variable types, NA, select, filter, arrange, mutate\n\n\n2\nmean, median, sd, IQR, group_by + summarise, tables\n\n\n3\nhistogram, density, boxplot, bar, scatter, facets, the bell curve\n\n\n\n\nDescribing data well: centre, spread, shape, groups, and a plot to show it."
-  },
-  {
-    "objectID": "descriptive.html#common-errors-2",
-    "href": "descriptive.html#common-errors-2",
-    "title": "Descriptive Statistics",
-    "section": "Common errors",
-    "text": "Common errors\n\n\n\n\n\n\n\nMessage\nFix\n\n\n\n\ncould not find function \"ggplot\"\nrun library(tidyverse)\n\n\nobject 'xyz' not found\ncheck the column name with names()\n\n\nnothing is drawn after +\na + is missing or at the start of a line\n\n\nRemoved 2 rows containing ...\njust NA values, not an error\n\n\nAesthetics must be either length 1 ...\nput a column inside aes(), a fixed colour outside"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Statistics using R",
-    "section": "",
-    "text": "Give Star\n\n\n\nSARA is a registered non-profit organization in India. To know more about SARA, kindly visit SARA’s website.\nThis course aims to help the participants to overcome the fear of coding.\n\nIt is an annual five days residential training program to teach data science using R programming language.\nLearners from underrepresented communities and women are prioritized for Selection.\nThere is no tuition fee for any participant. The charged nominal amount includes the food and accommodation for five days at the SARA Institute, Dr. Ambedkar Bhawan, Sonipat, Haryana - 131001.\n\nEmail us at sara.institute.info@gmail.com \\(\\cdot\\) Call us at 925 315 2024.\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n\n    View slides in full screen"
-  },
-  {
-    "objectID": "index.html#welcome",
-    "href": "index.html#welcome",
-    "title": "Statistics using R",
-    "section": "",
-    "text": "View slides in full screen"
-  },
-  {
-    "objectID": "index.html#day-1",
-    "href": "index.html#day-1",
-    "title": "Statistics using R",
-    "section": "",
-    "text": "View slides in full screen"
-  },
-  {
-    "objectID": "index.html#day-2",
-    "href": "index.html#day-2",
-    "title": "Statistics using R",
-    "section": "",
-    "text": "View slides in full screen"
-  },
-  {
     "objectID": "welcome.html#section",
     "href": "welcome.html#section",
     "title": "Welcome!",
@@ -1281,633 +623,703 @@
     "text": "Savitribai Ramabai (SARA) Institute of Data Science\n\n\n\n\n\n      925 315 2024     sara.institute.info@gmail.com     https://sara-edu.netlify.app/\n Follow SARA on Social Media.\n                  \n\n\nSlide Link: https://sara-winter-school-2026.netlify.app/"
   },
   {
-    "objectID": "day2.html#why-describe-data-first",
-    "href": "day2.html#why-describe-data-first",
+    "objectID": "descriptive.html#why-describe-data-first",
+    "href": "descriptive.html#why-describe-data-first",
     "title": "Descriptive Statistics",
     "section": "Why describe data first?",
     "text": "Why describe data first?\nBefore any test or model, a statistician asks:\n\nWhat is in this data?\nWhat do the numbers look like?\nIs anything missing or strange?\n\n\nDescribing data is the first step of every statistical story."
   },
   {
-    "objectID": "day2.html#a-data-set-is-a-table",
-    "href": "day2.html#a-data-set-is-a-table",
+    "objectID": "descriptive.html#a-data-set-is-a-table",
+    "href": "descriptive.html#a-data-set-is-a-table",
     "title": "Descriptive Statistics",
     "section": "A data set is a table",
     "text": "A data set is a table\n\n\n\nspecies\nisland\nbody_mass_g\nsex\n\n\n\n\nAdelie\nTorgersen\n3750\nmale\n\n\nAdelie\nTorgersen\n3800\nfemale\n\n\nGentoo\nBiscoe\n5000\nmale\n\n\n\n\nEach row is one observation (one person, one penguin)\nEach column is one variable (something we measure)"
   },
   {
-    "objectID": "day2.html#types-of-variables",
-    "href": "day2.html#types-of-variables",
+    "objectID": "descriptive.html#types-of-variables",
+    "href": "descriptive.html#types-of-variables",
     "title": "Descriptive Statistics",
     "section": "Types of variables",
     "text": "Types of variables\n\n\n\nType\nMeaning\nExample\n\n\n\n\nCategorical\ngroups or labels\neye colour, penguin species\n\n\nNumerical\nnumbers we can add and average\nage, body mass\n\n\n\n\n\nCategorical can be nominal (no order) or ordinal (ordered: low, medium, high)\nNumerical can be discrete (counts) or continuous (measured)\n\n\n\n\nThe type of a variable decides which summary or plot is right."
   },
   {
-    "objectID": "day2.html#quick-check-what-type-is-it",
-    "href": "day2.html#quick-check-what-type-is-it",
+    "objectID": "descriptive.html#quick-check-what-type-is-it",
+    "href": "descriptive.html#quick-check-what-type-is-it",
     "title": "Descriptive Statistics",
     "section": "Quick check: what type is it?",
     "text": "Quick check: what type is it?\n\n\n\nVariable\nYour answer\n\n\n\n\nEye colour\n?\n\n\nHours of study per day\n?\n\n\nNumber of siblings\n?\n\n\nRating: poor, fair, good\n?\n\n\n\n\n\nAnswers: nominal, continuous, discrete, ordinal."
   },
   {
-    "objectID": "day2.html#first-set-up-the-tools",
-    "href": "day2.html#first-set-up-the-tools",
+    "objectID": "descriptive.html#first-set-up-the-tools",
+    "href": "descriptive.html#first-set-up-the-tools",
     "title": "Descriptive Statistics",
     "section": "First: set up the tools",
     "text": "First: set up the tools\nInstall once, load every session:\n\n\n#install.packages(\"tidyverse\")        # once per computer\nlibrary(tidyverse)                   # every new R session\n\n\n\nInstall = buy the book. Load = open the book."
   },
   {
-    "objectID": "day2.html#where-is-my-file",
-    "href": "day2.html#where-is-my-file",
+    "objectID": "descriptive.html#where-is-my-file",
+    "href": "descriptive.html#where-is-my-file",
     "title": "Descriptive Statistics",
     "section": "Where is my file?",
     "text": "Where is my file?\nR looks for files in the working directory.\n\ngetwd()          # where is R looking?\n\n\n\n\nlist.files()     # is students.csv in the list?\n\n\n\n\n\nBest habit: make an RStudio Project in your folder. R then always looks there."
   },
   {
-    "objectID": "day2.html#import-a-csv-file",
-    "href": "day2.html#import-a-csv-file",
+    "objectID": "descriptive.html#import-a-csv-file",
+    "href": "descriptive.html#import-a-csv-file",
     "title": "Descriptive Statistics",
     "section": "Import a CSV file",
     "text": "Import a CSV file\nA CSV is a plain text table, values separated by commas.\n\n\nstudents &lt;- read_csv(\"students.csv\")\n\n\n\nread_csv() is the function\n\"students.csv\" is the file name, in quotes\n&lt;- saves the result in an object called students"
   },
   {
-    "objectID": "day2.html#hands-on-import-students.csv",
-    "href": "day2.html#hands-on-import-students.csv",
+    "objectID": "descriptive.html#hands-on-import-students.csv",
+    "href": "descriptive.html#hands-on-import-students.csv",
     "title": "Descriptive Statistics",
     "section": "Hands-on: import students.csv",
     "text": "Hands-on: import students.csv\n\n\nlibrary(tidyverse)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nstudents\n\n\n\n\nRead the message R prints\nDo you see students in the Environment pane?"
   },
   {
-    "objectID": "day2.html#what-did-r-understand",
-    "href": "day2.html#what-did-r-understand",
+    "objectID": "descriptive.html#what-did-r-understand",
+    "href": "descriptive.html#what-did-r-understand",
     "title": "Descriptive Statistics",
     "section": "What did R understand?",
     "text": "What did R understand?\n\nglimpse(students)\n\n\n\n\n\n\nColumn\nR type\nMeaning\n\n\n\n\nage\n&lt;dbl&gt;\nnumber\n\n\ndob\n&lt;date&gt;\ndate\n\n\neye_color\n&lt;chr&gt;\ntext\n\n\n\n\nAlways check that R read each column as the type you expect."
   },
   {
-    "objectID": "day2.html#our-main-data-penguins",
-    "href": "day2.html#our-main-data-penguins",
+    "objectID": "descriptive.html#our-main-data-penguins",
+    "href": "descriptive.html#our-main-data-penguins",
     "title": "Descriptive Statistics",
     "section": "Our main data: penguins",
     "text": "Our main data: penguins\nBody measurements of 344 penguins from three islands in Antarctica.\n\n\n#install.packages(\"palmerpenguins\")     # once\nlibrary(palmerpenguins)\n\npenguins\n\n\nData collected by Dr. Kristen Gorman at Palmer Station, Antarctica."
   },
   {
-    "objectID": "day2.html#data-dictionary",
-    "href": "day2.html#data-dictionary",
+    "objectID": "descriptive.html#data-dictionary",
+    "href": "descriptive.html#data-dictionary",
     "title": "Descriptive Statistics",
     "section": "Data dictionary",
     "text": "Data dictionary\n\n\n\nColumn\nMeaning\nType\n\n\n\n\nspecies\nAdelie, Chinstrap, Gentoo\ncategorical\n\n\nisland\nBiscoe, Dream, Torgersen\ncategorical\n\n\nbill_length_mm\nlength of the bill\nnumerical\n\n\nbill_depth_mm\ndepth of the bill\nnumerical\n\n\nflipper_length_mm\nlength of the flipper\nnumerical\n\n\nbody_mass_g\nweight in grams\nnumerical\n\n\nsex\nfemale, male\ncategorical\n\n\nyear\nyear of study\nnumerical"
   },
   {
-    "objectID": "day2.html#first-look-size-and-names",
-    "href": "day2.html#first-look-size-and-names",
+    "objectID": "descriptive.html#first-look-size-and-names",
+    "href": "descriptive.html#first-look-size-and-names",
     "title": "Descriptive Statistics",
     "section": "First look: size and names",
     "text": "First look: size and names\n\n\ndim(penguins)         # rows and columns\n\nnames(penguins)       # column names\n\nhead(penguins)        # first 6 rows\n\ntail(penguins, 3)     # last 3 rows\n\n\nYou should see 344 rows and 8 columns."
   },
   {
-    "objectID": "day2.html#structure-glimpse-and-str",
-    "href": "day2.html#structure-glimpse-and-str",
+    "objectID": "descriptive.html#structure-glimpse-and-str",
+    "href": "descriptive.html#structure-glimpse-and-str",
     "title": "Descriptive Statistics",
     "section": "Structure: glimpse() and str()",
     "text": "Structure: glimpse() and str()\n\n\nglimpse(penguins)\n\n\n\n\n&lt;fct&gt; is a factor (categorical)\n&lt;dbl&gt; and &lt;int&gt; are numbers\nRead this like a map of your data"
   },
   {
-    "objectID": "day2.html#quick-numbers-summary",
-    "href": "day2.html#quick-numbers-summary",
+    "objectID": "descriptive.html#quick-numbers-summary",
+    "href": "descriptive.html#quick-numbers-summary",
     "title": "Descriptive Statistics",
     "section": "Quick numbers: summary()",
     "text": "Quick numbers: summary()\n\nsummary(penguins)\n\n\n\nNumbers: minimum, quartiles, median, mean, maximum\nCategories: counts\nNA's shows missing values"
   },
   {
-    "objectID": "day2.html#hands-on-first-look-at-penguins",
-    "href": "day2.html#hands-on-first-look-at-penguins",
+    "objectID": "descriptive.html#hands-on-first-look-at-penguins",
+    "href": "descriptive.html#hands-on-first-look-at-penguins",
     "title": "Descriptive Statistics",
     "section": "Hands-on: first look at penguins",
     "text": "Hands-on: first look at penguins\n\nlibrary(palmerpenguins)\n\ndim(penguins)\n\nhead(penguins)\n\nglimpse(penguins)\n\nsummary(penguins)\n\n\nAnswer in your notebook:\n\nHow many penguins are there?\nWhich columns are numbers?\nWhich column has the most NA?"
   },
   {
-    "objectID": "day2.html#types-in-r",
-    "href": "day2.html#types-in-r",
+    "objectID": "descriptive.html#types-in-r",
+    "href": "descriptive.html#types-in-r",
     "title": "Descriptive Statistics",
     "section": "Types in R",
     "text": "Types in R\n\n\n\nR type\nLooks like\nUsed for\n\n\n\n\nnumeric / dbl\n3.5, 42\nmeasurements\n\n\ninteger / int\n3, 42\ncounts\n\n\ncharacter / chr\n“Brown”\ntext\n\n\nfactor / fct\nAdelie, Gentoo\ncategories\n\n\nDate\n2026-12-25\ndates\n\n\nlogical\nTRUE, FALSE\nyes or no"
   },
   {
-    "objectID": "day2.html#check-and-change-a-type",
-    "href": "day2.html#check-and-change-a-type",
+    "objectID": "descriptive.html#check-and-change-a-type",
+    "href": "descriptive.html#check-and-change-a-type",
     "title": "Descriptive Statistics",
     "section": "Check and change a type",
     "text": "Check and change a type\n\nclass(penguins$body_mass_g)\nclass(penguins$species)\n\nclass(students$eye_color)          # character\nstudents$eye_color &lt;- factor(students$eye_color)\nclass(students$eye_color)          # now factor\nlevels(students$eye_color)\n\n\n$ picks one column: data$column."
   },
   {
-    "objectID": "day2.html#missing-values-na",
-    "href": "day2.html#missing-values-na",
+    "objectID": "descriptive.html#missing-values-na",
+    "href": "descriptive.html#missing-values-na",
     "title": "Descriptive Statistics",
     "section": "Missing values: NA",
     "text": "Missing values: NA\nNA means “not available”. A measurement is missing.\n\nx &lt;- c(10, 20, NA, 40)\nmean(x)                    # NA, because R cannot guess\nmean(x, na.rm = TRUE)      # remove NA first\n\n\nNever ignore NA. Always ask: why is it missing?"
   },
   {
-    "objectID": "day2.html#find-the-missing-values",
-    "href": "day2.html#find-the-missing-values",
+    "objectID": "descriptive.html#find-the-missing-values",
+    "href": "descriptive.html#find-the-missing-values",
     "title": "Descriptive Statistics",
     "section": "Find the missing values",
     "text": "Find the missing values\n\nis.na(x)                       # TRUE where missing\nsum(is.na(penguins))           # total missing cells\ncolSums(is.na(penguins))       # missing per column\n\n\nSome penguins have no sex recorded\nA few have no body measurements"
   },
   {
-    "objectID": "day2.html#your-turn-missing-values",
-    "href": "day2.html#your-turn-missing-values",
+    "objectID": "descriptive.html#your-turn-missing-values",
+    "href": "descriptive.html#your-turn-missing-values",
     "title": "Descriptive Statistics",
     "section": "Your turn: missing values",
     "text": "Your turn: missing values\n\n\nCount the missing values in each column of students.\nWhich penguin columns have missing values?\nWhat is the mean of body_mass_g? Then use na.rm = TRUE.\n\n\n\n5 minutes"
   },
   {
-    "objectID": "day2.html#the-pipe",
-    "href": "day2.html#the-pipe",
+    "objectID": "descriptive.html#the-pipe",
+    "href": "descriptive.html#the-pipe",
     "title": "Descriptive Statistics",
     "section": "The pipe |>",
     "text": "The pipe |&gt;\nRead it as “and then”.\n\npenguins |&gt;\n  select(species, body_mass_g) |&gt;\n  head()\n\n“Take penguins, and then select two columns, and then show the first rows.”"
   },
   {
-    "objectID": "day2.html#select-choose-columns",
-    "href": "day2.html#select-choose-columns",
+    "objectID": "descriptive.html#select-choose-columns",
+    "href": "descriptive.html#select-choose-columns",
     "title": "Descriptive Statistics",
     "section": "select(): choose columns",
-    "text": "select(): choose columns\n\npenguins |&gt; select(species, island, body_mass_g)\npenguins |&gt; select(-year)                      # drop a column\npenguins |&gt; select(where(is.numeric))          # all number columns"
+    "text": "select(): choose columns\n\n\npenguins |&gt; select(species, island, body_mass_g)\n\npenguins |&gt; select(-year)                      # drop a column\n\npenguins |&gt; select(where(is.numeric))          # all number columns"
   },
   {
-    "objectID": "day2.html#filter-choose-rows",
-    "href": "day2.html#filter-choose-rows",
+    "objectID": "descriptive.html#filter-choose-rows",
+    "href": "descriptive.html#filter-choose-rows",
     "title": "Descriptive Statistics",
     "section": "filter(): choose rows",
-    "text": "filter(): choose rows\n\npenguins |&gt; filter(species == \"Gentoo\")\npenguins |&gt; filter(body_mass_g &gt; 5000)\npenguins |&gt; filter(species == \"Adelie\", sex == \"female\")\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n==\nequal to\n\n\n!=\nnot equal to\n\n\n&gt; &lt;\ngreater, less\n\n\n&gt;= &lt;=\nat least, at most"
+    "text": "filter(): choose rows\n\n\npenguins |&gt; filter(species == \"Gentoo\")\n\npenguins |&gt; filter(body_mass_g &gt; 5000)\n\npenguins |&gt; filter(species == \"Adelie\", sex == \"female\")\n\n\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n==\nequal to\n\n\n!=\nnot equal to\n\n\n&gt; &lt;\ngreater, less\n\n\n&gt;= &lt;=\nat least, at most"
   },
   {
-    "objectID": "day2.html#arrange-sort-rows",
-    "href": "day2.html#arrange-sort-rows",
+    "objectID": "descriptive.html#arrange-sort-rows",
+    "href": "descriptive.html#arrange-sort-rows",
     "title": "Descriptive Statistics",
     "section": "arrange(): sort rows",
-    "text": "arrange(): sort rows\n\npenguins |&gt; arrange(body_mass_g)           # smallest first\npenguins |&gt; arrange(desc(body_mass_g))     # largest first"
+    "text": "arrange(): sort rows\n\n\npenguins |&gt; arrange(body_mass_g)           # smallest first\n\npenguins |&gt; arrange(desc(body_mass_g))     # largest first"
   },
   {
-    "objectID": "day2.html#mutate-make-a-new-column",
-    "href": "day2.html#mutate-make-a-new-column",
+    "objectID": "descriptive.html#mutate-make-a-new-column",
+    "href": "descriptive.html#mutate-make-a-new-column",
     "title": "Descriptive Statistics",
     "section": "mutate(): make a new column",
-    "text": "mutate(): make a new column\n\npenguins |&gt;\n  mutate(body_mass_kg = body_mass_g / 1000) |&gt;\n  select(species, body_mass_g, body_mass_kg)\n\n\nResults print on screen only. To keep them, save with &lt;-."
+    "text": "mutate(): make a new column\n\n\npenguins |&gt;\n  mutate(body_mass_kg = body_mass_g / 1000) |&gt;\n  select(species, body_mass_g, body_mass_kg)\n\n\n\n\nResults print on screen only. To keep them, save with &lt;-."
   },
   {
-    "objectID": "day2.html#hands-on-put-it-together",
-    "href": "day2.html#hands-on-put-it-together",
+    "objectID": "descriptive.html#hands-on-put-it-together",
+    "href": "descriptive.html#hands-on-put-it-together",
     "title": "Descriptive Statistics",
     "section": "Hands-on: put it together",
-    "text": "Hands-on: put it together\n\npenguins |&gt;\n  filter(species == \"Gentoo\", !is.na(body_mass_g)) |&gt;\n  select(species, island, body_mass_g) |&gt;\n  arrange(desc(body_mass_g)) |&gt;\n  head(5)\n\nRead it aloud, one line at a time, using the words “and then”."
+    "text": "Hands-on: put it together\n\n\npenguins |&gt;\n  filter(species == \"Gentoo\", !is.na(body_mass_g)) |&gt;\n  select(species, island, body_mass_g) |&gt;\n  arrange(desc(body_mass_g)) |&gt;\n  head(5)\n\nRead it aloud, one line at a time, using the words “and then”."
   },
   {
-    "objectID": "day2.html#your-turn-pick-and-filter",
-    "href": "day2.html#your-turn-pick-and-filter",
+    "objectID": "descriptive.html#your-turn-pick-and-filter",
+    "href": "descriptive.html#your-turn-pick-and-filter",
     "title": "Descriptive Statistics",
     "section": "Your turn: pick and filter",
-    "text": "Your turn: pick and filter\n\n\nShow only species and flipper_length_mm.\nFilter the penguins that live on Dream island.\nWhich penguin is the heaviest? Use arrange().\nIn students, filter people aged 30 or more and sort by income.\n\n\n\n10 minutes"
+    "text": "Your turn: pick and filter\n\n\n\nShow only species and flipper_length_mm.\nFilter the penguins that live on Dream island.\nWhich penguin is the heaviest? Use arrange().\nIn students, filter people aged 30 or more and sort by income.\n\n\n\n10 minutes"
   },
   {
-    "objectID": "day2.html#recap",
-    "href": "day2.html#recap",
+    "objectID": "descriptive.html#recap",
+    "href": "descriptive.html#recap",
     "title": "Descriptive Statistics",
     "section": "Recap",
     "text": "Recap\n\nA data set: rows are observations, columns are variables\nVariable types: categorical and numerical\nImport with read_csv(); check with glimpse() and summary()\nNA is missing: use is.na() and na.rm = TRUE\nselect, filter, arrange, mutate joined by |&gt;\n\nNext session: summary statistics and tables."
   },
   {
-    "objectID": "day2.html#common-errors",
-    "href": "day2.html#common-errors",
+    "objectID": "descriptive.html#common-errors",
+    "href": "descriptive.html#common-errors",
     "title": "Descriptive Statistics",
     "section": "Common errors",
     "text": "Common errors\n\n\n\n\n\n\n\nMessage\nFix\n\n\n\n\ncannot open file 'students.csv'\ncheck getwd() and list.files()\n\n\ncould not find function \"read_csv\"\nrun library(tidyverse)\n\n\nthere is no package called ...\nrun install.packages(\"...\")\n\n\nobject 'penguins' not found\nrun library(palmerpenguins)\n\n\nresult is NA\nadd na.rm = TRUE\n\n\nunexpected symbol\ncheck quotes, commas and brackets"
   },
   {
-    "objectID": "day2.html#set-up-do-this-first",
-    "href": "day2.html#set-up-do-this-first",
+    "objectID": "descriptive.html#set-up-do-this-first",
+    "href": "descriptive.html#set-up-do-this-first",
     "title": "Descriptive Statistics",
     "section": "Set up (do this first)",
     "text": "Set up (do this first)\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nThis session (90 min): describe data with a few good numbers and simple tables.\n\nProblem with NA? Remember na.rm = TRUE."
   },
   {
-    "objectID": "day2.html#why-summarise",
-    "href": "day2.html#why-summarise",
+    "objectID": "descriptive.html#why-summarise",
+    "href": "descriptive.html#why-summarise",
     "title": "Descriptive Statistics",
     "section": "Why summarise?",
     "text": "Why summarise?\nA long column of numbers is hard to read. We need a few numbers that tell the story:\n\n\n\nQuestion\nIdea\nMeasures\n\n\n\n\nWhere is the middle?\nCentre\nmean, median, mode\n\n\nHow spread out is it?\nSpread\nrange, IQR, standard deviation\n\n\nHow many in each group?\nCounts\ntables, percentages"
   },
   {
-    "objectID": "day2.html#the-mean",
-    "href": "day2.html#the-mean",
+    "objectID": "descriptive.html#the-mean",
+    "href": "descriptive.html#the-mean",
     "title": "Descriptive Statistics",
     "section": "The mean",
-    "text": "The mean\nAdd all values, divide by how many.\n\nx &lt;- c(4, 8, 6, 5, 7)\nsum(x)\nlength(x)\nmean(x)          # (4 + 8 + 6 + 5 + 7) / 5 = 6\n\n\nmean(penguins$body_mass_g, na.rm = TRUE)"
+    "text": "The mean\nAdd all values, divide by how many.\n\nx &lt;- c(4, 8, 6, 5, 7)\n\nsum(x)\n\nlength(x)\n\nmean(x)          # (4 + 8 + 6 + 5 + 7) / 5 = 6\n\n\n\n\nmean(penguins$body_mass_g, na.rm = TRUE)"
   },
   {
-    "objectID": "day2.html#the-median",
-    "href": "day2.html#the-median",
+    "objectID": "descriptive.html#the-median",
+    "href": "descriptive.html#the-median",
     "title": "Descriptive Statistics",
     "section": "The median",
-    "text": "The median\nPut values in order. The median is the middle one.\n\ny &lt;- c(3, 9, 1, 7, 5)       # in order: 1 3 5 7 9\nmedian(y)                   # 5\nmedian(penguins$body_mass_g, na.rm = TRUE)\n\n\nHalf of the values are below the median, half above."
+    "text": "The median\nPut values in order. The median is the middle one.\n\ny &lt;- c(3, 9, 1, 7, 5)       # in order: 1 3 5 7 9\n\nmedian(y)                   # 5\n\nmedian(penguins$body_mass_g, na.rm = TRUE)\n\n\n\nHalf of the values are below the median, half above."
   },
   {
-    "objectID": "day2.html#mean-or-median",
-    "href": "day2.html#mean-or-median",
+    "objectID": "descriptive.html#mean-or-median",
+    "href": "descriptive.html#mean-or-median",
     "title": "Descriptive Statistics",
     "section": "Mean or median?",
-    "text": "Mean or median?\nMonthly salaries in thousands of rupees. One person earns a lot:\n\nsalary &lt;- c(20, 22, 25, 24, 23, 200)\nmean(salary)        # 52.3\nmedian(salary)      # 23.5\n\n\nThe mean is pulled up by the one big value\nThe median stays near the typical person\n\n\nSkewed data or extreme values: prefer the median."
+    "text": "Mean or median?\nMonthly salaries in thousands of rupees. One person earns a lot:\n\nsalary &lt;- c(20, 22, 25, 24, 23, 200)\n\nmean(salary)        # 52.3\n\nmedian(salary)      # 23.5\n\n\nThe mean is pulled up by the one big value\nThe median stays near the typical person\n\n\n\nSkewed data or extreme values: prefer the median."
   },
   {
-    "objectID": "day2.html#the-mode-most-common-value",
-    "href": "day2.html#the-mode-most-common-value",
+    "objectID": "descriptive.html#the-mode-most-common-value",
+    "href": "descriptive.html#the-mode-most-common-value",
     "title": "Descriptive Statistics",
     "section": "The mode: most common value",
-    "text": "The mode: most common value\nFor categories, the mode is the group with the most members.\n\ntable(penguins$species)\n\n\npenguins |&gt; count(species, sort = TRUE)"
+    "text": "The mode: most common value\nFor categories, the mode is the group with the most members.\n\ntable(penguins$species)\n\n\n\n\npenguins |&gt; count(species, sort = TRUE)"
   },
   {
-    "objectID": "day2.html#hands-on-centre",
-    "href": "day2.html#hands-on-centre",
+    "objectID": "descriptive.html#hands-on-centre",
+    "href": "descriptive.html#hands-on-centre",
     "title": "Descriptive Statistics",
     "section": "Hands-on: centre",
     "text": "Hands-on: centre\n\nmean(penguins$flipper_length_mm, na.rm = TRUE)\nmedian(penguins$flipper_length_mm, na.rm = TRUE)\n\nmean(students$study_hours)\nmedian(students$study_hours)\n\nAre the mean and median close? What does that tell you?"
   },
   {
-    "objectID": "day2.html#same-mean-different-story",
-    "href": "day2.html#same-mean-different-story",
+    "objectID": "descriptive.html#same-mean-different-story",
+    "href": "descriptive.html#same-mean-different-story",
     "title": "Descriptive Statistics",
     "section": "Same mean, different story",
     "text": "Same mean, different story\n\nclass_a &lt;- c(50, 50, 50, 50, 50)\nclass_b &lt;- c(10, 30, 50, 70, 90)\n\nmean(class_a)\nmean(class_b)\n\nBoth means are 50, but the classes are very different. We need a number for spread."
   },
   {
-    "objectID": "day2.html#range",
-    "href": "day2.html#range",
+    "objectID": "descriptive.html#range",
+    "href": "descriptive.html#range",
     "title": "Descriptive Statistics",
     "section": "Range",
-    "text": "Range\nBiggest minus smallest.\n\nrange(class_b)                 # 10 90\nmax(class_b) - min(class_b)    # 80\n\nrange(penguins$body_mass_g, na.rm = TRUE)\n\n\nEasy, but one extreme value changes it a lot."
+    "text": "Range\n\nIt’s the distance between the largest and smallest values. Biggest minus smallest.\nA larger range means the extreme values are farther apart.\nIts main weakness is that it uses only two values, so it says nothing about how the rest are spread.\nIt’s also very sensitive to outliers"
   },
   {
-    "objectID": "day2.html#standard-deviation",
-    "href": "day2.html#standard-deviation",
+    "objectID": "descriptive.html#range-1",
+    "href": "descriptive.html#range-1",
     "title": "Descriptive Statistics",
-    "section": "Standard deviation",
-    "text": "Standard deviation\nThe typical distance of values from the mean. Small = values close together. Large = spread out.\n\nsd(class_a)        # 0\nsd(class_b)        # 31.6\n\nsd(penguins$body_mass_g, na.rm = TRUE)\n\n\nIt has the same unit as the data (grams for body mass)\nvar() gives the variance, which is sd squared"
+    "section": "Range",
+    "text": "Range\n\n\nrange(class_b)                 # 10 90\nmax(class_b) - min(class_b)    # 80\ndiff(range(class_b))  # 80\n\nrange(penguins$body_mass_g, na.rm = TRUE)"
   },
   {
-    "objectID": "day2.html#quartiles-and-iqr",
-    "href": "day2.html#quartiles-and-iqr",
+    "objectID": "descriptive.html#interquartile-range-iqr",
+    "href": "descriptive.html#interquartile-range-iqr",
     "title": "Descriptive Statistics",
-    "section": "Quartiles and IQR",
-    "text": "Quartiles and IQR\nQuartiles cut the ordered data in four equal parts.\n\nquantile(penguins$body_mass_g, na.rm = TRUE)\nIQR(penguins$body_mass_g, na.rm = TRUE)    # Q3 minus Q1\n\n\n\n\nCut\nMeaning\n\n\n\n\nQ1 (25%)\na quarter of values are below\n\n\nQ2 (50%)\nthe median\n\n\nQ3 (75%)\nthree quarters are below\n\n\n\n\nIQR is the spread of the middle half of the data. It ignores extremes."
+    "section": "Interquartile range (IQR)",
+    "text": "Interquartile range (IQR)\n\nThe spread of the middle 50% of the data\nIQR = Q3 − Q1\n\nQ1 (first quartile): about 25% of values lie below it\nQ2: the median\nQ3 (third quartile): about 75% of values lie below it\n\nOutliers have little effect"
   },
   {
-    "objectID": "day2.html#percentiles",
-    "href": "day2.html#percentiles",
+    "objectID": "descriptive.html#iqr-in-r",
+    "href": "descriptive.html#iqr-in-r",
     "title": "Descriptive Statistics",
-    "section": "Percentiles",
-    "text": "Percentiles\n\nquantile(penguins$body_mass_g, probs = c(0.10, 0.50, 0.90), na.rm = TRUE)\n\n“A penguin at the 90th percentile is heavier than 90% of penguins.”"
+    "section": "IQR in R",
+    "text": "IQR in R\n\n\nx &lt;- c(45, 52, 60, 68, 85)\nquantile(x)   # 45 52 60 68 85\nIQR(x)        # 16\nboxplot(x)"
   },
   {
-    "objectID": "day2.html#spotting-unusual-values",
-    "href": "day2.html#spotting-unusual-values",
+    "objectID": "descriptive.html#spotting-unusual-values",
+    "href": "descriptive.html#spotting-unusual-values",
     "title": "Descriptive Statistics",
     "section": "Spotting unusual values",
-    "text": "Spotting unusual values\nA common rule: a value is unusual if it is more than 1.5 × IQR beyond the quartiles.\n\nx &lt;- penguins$body_mass_g\nq &lt;- quantile(x, c(0.25, 0.75), na.rm = TRUE)\nlow  &lt;- q[1] - 1.5 * IQR(x, na.rm = TRUE)\nhigh &lt;- q[2] + 1.5 * IQR(x, na.rm = TRUE)\nlow\nhigh\n\n\nAn unusual value is not always an error. Ask why it is there."
+    "text": "Spotting unusual values\nA common rule: a value is unusual if it is more than 1.5 × IQR outside these limits:\n\nLower limit: Q1 − 1.5 × IQR = 52 − 24 = 28\nUpper limit: Q3 + 1.5 × IQR = 68 + 24 = 92\n\n\n\n\nAn unusual value is not always an error. Ask why it is there."
   },
   {
-    "objectID": "day2.html#hands-on-spread",
-    "href": "day2.html#hands-on-spread",
+    "objectID": "descriptive.html#spotting-unusual-values-1",
+    "href": "descriptive.html#spotting-unusual-values-1",
+    "title": "Descriptive Statistics",
+    "section": "Spotting unusual values",
+    "text": "Spotting unusual values\n\nx &lt;- c(45, 52, 60, 68, 85)\nquantile(x)   # 45 52 60 68 85\nIQR(x)        # 16\nboxplot(x)"
+  },
+  {
+    "objectID": "descriptive.html#spotting-unusual-values-2",
+    "href": "descriptive.html#spotting-unusual-values-2",
+    "title": "Descriptive Statistics",
+    "section": "Spotting unusual values",
+    "text": "Spotting unusual values\n\nx &lt;- penguins$body_mass_g\nq &lt;- quantile(x, c(0.25, 0.75), na.rm = TRUE)\nlow  &lt;- q[1] - 1.5 * IQR(x, na.rm = TRUE)\nhigh &lt;- q[2] + 1.5 * IQR(x, na.rm = TRUE)\nlow\nhigh"
+  },
+  {
+    "objectID": "descriptive.html#standard-deviation",
+    "href": "descriptive.html#standard-deviation",
+    "title": "Descriptive Statistics",
+    "section": "Standard deviation",
+    "text": "Standard deviation\n\nThe typical distance of values from the mean. Small = values close together. Large = spread out.\nUnlike the IQR, the SD uses every value, but it is sensitive to outliers.\nFor skewed data, report the median and IQR; for roughly symmetric data, the mean and SD work well."
+  },
+  {
+    "objectID": "descriptive.html#standard-deviation-1",
+    "href": "descriptive.html#standard-deviation-1",
+    "title": "Descriptive Statistics",
+    "section": "Standard deviation",
+    "text": "Standard deviation\n\nclass_a\nsd(class_a)        # 0\n\nclass_b\nsd(class_b)        # 31.6\n\nsd(penguins$body_mass_g, na.rm = TRUE)\n\n\nIt has the same unit as the data (grams for body mass)"
+  },
+  {
+    "objectID": "descriptive.html#hands-on-spread",
+    "href": "descriptive.html#hands-on-spread",
     "title": "Descriptive Statistics",
     "section": "Hands-on: spread",
     "text": "Hands-on: spread\n\nsd(penguins$flipper_length_mm, na.rm = TRUE)\nIQR(penguins$flipper_length_mm, na.rm = TRUE)\nrange(penguins$flipper_length_mm, na.rm = TRUE)\n\nsd(students$phone_hours)\nIQR(students$phone_hours)"
   },
   {
-    "objectID": "day2.html#your-turn-centre-and-spread",
-    "href": "day2.html#your-turn-centre-and-spread",
+    "objectID": "descriptive.html#your-turn-centre-and-spread",
+    "href": "descriptive.html#your-turn-centre-and-spread",
     "title": "Descriptive Statistics",
     "section": "Your turn: centre and spread",
     "text": "Your turn: centre and spread\n\n\nFind the mean, median and standard deviation of bill_length_mm.\nFind the IQR of bill_depth_mm.\nIn students, find the mean and median of income. Which is higher? Why?\n\n\n\n8 minutes"
   },
   {
-    "objectID": "day2.html#summarise-many-numbers-in-one-table",
-    "href": "day2.html#summarise-many-numbers-in-one-table",
+    "objectID": "descriptive.html#summarise-many-numbers-in-one-table",
+    "href": "descriptive.html#summarise-many-numbers-in-one-table",
     "title": "Descriptive Statistics",
     "section": "summarise(): many numbers in one table",
     "text": "summarise(): many numbers in one table\n\npenguins |&gt;\n  summarise(n = n(),\n            mean_mass = mean(body_mass_g, na.rm = TRUE),\n            sd_mass = sd(body_mass_g, na.rm = TRUE))\n\nn() counts the rows."
   },
   {
-    "objectID": "day2.html#group_by-one-row-per-group",
-    "href": "day2.html#group_by-one-row-per-group",
+    "objectID": "descriptive.html#group_by-one-row-per-group",
+    "href": "descriptive.html#group_by-one-row-per-group",
     "title": "Descriptive Statistics",
     "section": "group_by(): one row per group",
     "text": "group_by(): one row per group\n\npenguins |&gt;\n  group_by(species) |&gt;\n  summarise(n = n(),\n            mean_mass = mean(body_mass_g, na.rm = TRUE),\n            sd_mass = sd(body_mass_g, na.rm = TRUE))\n\n“Split by species, and then summarise each group.”"
   },
   {
-    "objectID": "day2.html#round-the-numbers",
-    "href": "day2.html#round-the-numbers",
+    "objectID": "descriptive.html#round-the-numbers",
+    "href": "descriptive.html#round-the-numbers",
     "title": "Descriptive Statistics",
     "section": "Round the numbers",
-    "text": "Round the numbers\n\npenguins |&gt;\n  group_by(species) |&gt;\n  summarise(mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),\n            median_mass = median(body_mass_g, na.rm = TRUE))\n\n\nReport 1 or 2 decimals. More digits give a false feeling of accuracy."
+    "text": "Round the numbers\n\npenguins |&gt;\n  group_by(species) |&gt;\n  summarise(mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),\n            median_mass = median(body_mass_g, na.rm = TRUE))\n\n\n\nReport 1 or 2 decimals. More digits give a false feeling of accuracy."
   },
   {
-    "objectID": "day2.html#hands-on-groups",
-    "href": "day2.html#hands-on-groups",
+    "objectID": "descriptive.html#hands-on-groups",
+    "href": "descriptive.html#hands-on-groups",
     "title": "Descriptive Statistics",
     "section": "Hands-on: groups",
     "text": "Hands-on: groups\n\npenguins |&gt;\n  group_by(species, sex) |&gt;\n  summarise(n = n(),\n            mean_mass = round(mean(body_mass_g, na.rm = TRUE), 1),\n            .groups = \"drop\")\n\nWhich group is the heaviest on average?"
   },
   {
-    "objectID": "day2.html#frequency-table",
-    "href": "day2.html#frequency-table",
+    "objectID": "descriptive.html#frequency-table",
+    "href": "descriptive.html#frequency-table",
     "title": "Descriptive Statistics",
     "section": "Frequency table",
     "text": "Frequency table\nHow many in each category?\n\ntable(penguins$species)\ntable(penguins$island)"
   },
   {
-    "objectID": "day2.html#percentages",
-    "href": "day2.html#percentages",
+    "objectID": "descriptive.html#percentages",
+    "href": "descriptive.html#percentages",
     "title": "Descriptive Statistics",
     "section": "Percentages",
     "text": "Percentages\n\ntab &lt;- table(penguins$species)\nprop.table(tab)                       # proportions\nround(100 * prop.table(tab), 1)       # percentages"
   },
   {
-    "objectID": "day2.html#tidy-way-count",
-    "href": "day2.html#tidy-way-count",
+    "objectID": "descriptive.html#tidy-way-count",
+    "href": "descriptive.html#tidy-way-count",
     "title": "Descriptive Statistics",
     "section": "Tidy way: count()",
-    "text": "Tidy way: count()\n\npenguins |&gt;\n  count(species) |&gt;\n  mutate(percent = round(100 * n / sum(n), 1))\n\n\nThe result is a data frame, ready to plot in Session 3."
+    "text": "Tidy way: count()\n\npenguins |&gt;\n  count(species) |&gt;\n  mutate(percent = round(100 * n / sum(n), 1))\n\n\n\nThe result is a data frame, ready to plot in Session 3."
   },
   {
-    "objectID": "day2.html#two-way-table",
-    "href": "day2.html#two-way-table",
+    "objectID": "descriptive.html#two-way-table",
+    "href": "descriptive.html#two-way-table",
     "title": "Descriptive Statistics",
     "section": "Two-way table",
-    "text": "Two-way table\nTwo categorical variables together.\n\ntable(penguins$species, penguins$island)\n\n\npenguins |&gt; count(species, island)"
+    "text": "Two-way table\nTwo categorical variables together.\n\ntable(penguins$species, penguins$island)\n\n\n\npenguins |&gt; count(species, island)"
   },
   {
-    "objectID": "day2.html#row-percentages",
-    "href": "day2.html#row-percentages",
+    "objectID": "descriptive.html#row-percentages",
+    "href": "descriptive.html#row-percentages",
     "title": "Descriptive Statistics",
     "section": "Row percentages",
     "text": "Row percentages\n\ntab2 &lt;- table(penguins$species, penguins$island)\nround(100 * prop.table(tab2, margin = 1), 1)    # each row adds to 100\n\n\nmargin = 1: percentages within each row\nmargin = 2: percentages within each column"
   },
   {
-    "objectID": "day2.html#read-the-table",
-    "href": "day2.html#read-the-table",
+    "objectID": "descriptive.html#read-the-table",
+    "href": "descriptive.html#read-the-table",
     "title": "Descriptive Statistics",
     "section": "Read the table",
     "text": "Read the table\nLook at the species and island table.\n\nAdelie live on all three islands\nChinstrap are found only on Dream\nGentoo are found only on Biscoe\n\n\nA table is not finished until you say in one sentence what it shows."
   },
   {
-    "objectID": "day2.html#hands-on-tables",
-    "href": "day2.html#hands-on-tables",
+    "objectID": "descriptive.html#hands-on-tables",
+    "href": "descriptive.html#hands-on-tables",
     "title": "Descriptive Statistics",
     "section": "Hands-on: tables",
     "text": "Hands-on: tables\n\ntable(penguins$sex)\ntable(penguins$sex, useNA = \"ifany\")     # also count missing\n\npenguins |&gt;\n  count(species, sex) |&gt;\n  mutate(percent = round(100 * n / sum(n), 1))"
   },
   {
-    "objectID": "day2.html#your-turn-tables",
-    "href": "day2.html#your-turn-tables",
+    "objectID": "descriptive.html#your-turn-tables",
+    "href": "descriptive.html#your-turn-tables",
     "title": "Descriptive Statistics",
     "section": "Your turn: tables",
     "text": "Your turn: tables\n\n\nMake a table of eye_color in students. Which colour is most common?\nIn penguins, what percent of penguins are female?\nMake a two-way table of species and sex.\nMake a group_by(species) summary of flipper_length_mm with n, mean and sd.\n\n\n\n12 minutes"
   },
   {
-    "objectID": "day2.html#recap-1",
-    "href": "day2.html#recap-1",
+    "objectID": "descriptive.html#recap-1",
+    "href": "descriptive.html#recap-1",
     "title": "Descriptive Statistics",
     "section": "Recap",
     "text": "Recap\n\n\n\nTo describe…\nUse\n\n\n\n\nCentre\nmean(), median()\n\n\nSpread\nsd(), IQR(), range(), quantile()\n\n\nBy group\ngroup_by() + summarise()\n\n\nCategories\ntable(), count(), prop.table()\n\n\n\nNext session: distributions and ggplot2."
   },
   {
-    "objectID": "day2.html#common-errors-1",
-    "href": "day2.html#common-errors-1",
+    "objectID": "descriptive.html#common-errors-1",
+    "href": "descriptive.html#common-errors-1",
     "title": "Descriptive Statistics",
     "section": "Common errors",
     "text": "Common errors\n\n\n\nMessage\nFix\n\n\n\n\nresult is NA\nadd na.rm = TRUE\n\n\nobject 'x' not found\ncheck spelling and run earlier lines\n\n\nnon-numeric argument to ...\nthe column is text; check class()\n\n\ncould not find function \"summarise\"\nrun library(tidyverse)\n\n\nunexpected ')'\ncount your brackets"
   },
   {
-    "objectID": "day2.html#set-up-do-this-first-1",
-    "href": "day2.html#set-up-do-this-first-1",
+    "objectID": "descriptive.html#set-up-do-this-first-1",
+    "href": "descriptive.html#set-up-do-this-first-1",
     "title": "Descriptive Statistics",
     "section": "Set up (do this first)",
     "text": "Set up (do this first)\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nThis session (90 min): see the shape of data with plots, and learn ggplot2 step by step.\n\nSeeing a warning about “removed rows”? It is only R telling you about NA. It is fine."
   },
   {
-    "objectID": "day2.html#why-plot",
-    "href": "day2.html#why-plot",
+    "objectID": "descriptive.html#why-plot",
+    "href": "descriptive.html#why-plot",
     "title": "Descriptive Statistics",
     "section": "Why plot?",
     "text": "Why plot?\nNumbers like the mean can hide the story. A plot shows:\n\nthe shape of the data\ngroups that behave differently\nunusual values\nrelationships between variables\n\n\nAlways plot your data before you trust a summary."
   },
   {
-    "objectID": "day2.html#what-is-a-distribution",
-    "href": "day2.html#what-is-a-distribution",
+    "objectID": "descriptive.html#what-is-a-distribution",
+    "href": "descriptive.html#what-is-a-distribution",
     "title": "Descriptive Statistics",
     "section": "What is a distribution?",
     "text": "What is a distribution?\nA distribution tells us which values occur, and how often.\nWhen you describe one, mention:\n\n\n\nFeature\nQuestion\n\n\n\n\nCentre\nWhere is the middle?\n\n\nSpread\nHow wide is it?\n\n\nShape\nSymmetric, skewed, or two humps?\n\n\nUnusual values\nAny far from the rest?"
   },
   {
-    "objectID": "day2.html#the-idea-of-ggplot2",
-    "href": "day2.html#the-idea-of-ggplot2",
+    "objectID": "descriptive.html#the-idea-of-ggplot2",
+    "href": "descriptive.html#the-idea-of-ggplot2",
     "title": "Descriptive Statistics",
     "section": "The idea of ggplot2",
-    "text": "The idea of ggplot2\nBuild a plot in layers, like stacking transparent sheets.\n\n\n\nLayer\nQuestion it answers\n\n\n\n\ndata\nWhich table?\n\n\naes()\nWhich column goes where (x, y, colour)?\n\n\ngeom_\nWhich shape: bars, points, lines?\n\n\nlabs(), theme_\nTitles, labels, look\n\n\n\nLayers are joined with +."
+    "text": "The idea of ggplot2\nBuild a plot in layers, like stacking transparent sheets.\n\n\n\nLayer\nQuestion it answers\n\n\n\n\ndata\nWhich table?\n\n\naes()\nWhich column goes where (x, y, colour)?\n\n\ngeom_\nWhich shape: bars, points, lines?\n\n\nlabs(), theme_\nTitles, labels, look\n\n\n\nLayers are joined with +"
   },
   {
-    "objectID": "day2.html#our-first-plot",
-    "href": "day2.html#our-first-plot",
+    "objectID": "descriptive.html#our-first-plot",
+    "href": "descriptive.html#our-first-plot",
     "title": "Descriptive Statistics",
     "section": "Our first plot",
     "text": "Our first plot\n\nggplot(data = penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\n\nggplot(data, aes(...)) sets up the canvas\n+ geom_histogram() draws the bars"
   },
   {
-    "objectID": "day2.html#read-the-code",
-    "href": "day2.html#read-the-code",
+    "objectID": "descriptive.html#read-the-code",
+    "href": "descriptive.html#read-the-code",
     "title": "Descriptive Statistics",
     "section": "Read the code",
-    "text": "Read the code\n\nggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x\n  geom_histogram()                          # the shape to draw\n\n\nPut + at the end of the line, never at the start of the next one."
+    "text": "Read the code\n\nggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x\n  geom_histogram()                          # the shape to draw\n\n\n\nPut + at the end of the line, never at the start of the next one."
   },
   {
-    "objectID": "day2.html#hands-on-first-histogram",
-    "href": "day2.html#hands-on-first-histogram",
+    "objectID": "descriptive.html#hands-on-first-histogram",
+    "href": "descriptive.html#hands-on-first-histogram",
     "title": "Descriptive Statistics",
     "section": "Hands-on: first histogram",
     "text": "Hands-on: first histogram\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\nggplot(students, aes(x = age)) +\n  geom_histogram()"
   },
   {
-    "objectID": "day2.html#bars-bins-and-binwidth",
-    "href": "day2.html#bars-bins-and-binwidth",
+    "objectID": "descriptive.html#bars-bins-and-binwidth",
+    "href": "descriptive.html#bars-bins-and-binwidth",
     "title": "Descriptive Statistics",
     "section": "Bars: bins and binwidth",
     "text": "Bars: bins and binwidth\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250)\n\n\nbinwidth = 250: each bar covers 250 grams\nor bins = 20: draw 20 bars\nTry different values. The shape can change!"
   },
   {
-    "objectID": "day2.html#titles-and-labels",
-    "href": "day2.html#titles-and-labels",
+    "objectID": "descriptive.html#titles-and-labels",
+    "href": "descriptive.html#titles-and-labels",
     "title": "Descriptive Statistics",
     "section": "Titles and labels",
     "text": "Titles and labels\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250) +\n  labs(title = \"Body mass of penguins\",\n       x = \"Body mass (g)\",\n       y = \"Number of penguins\")"
   },
   {
-    "objectID": "day2.html#colours",
-    "href": "day2.html#colours",
+    "objectID": "descriptive.html#colours",
+    "href": "descriptive.html#colours",
     "title": "Descriptive Statistics",
     "section": "Colours",
     "text": "Colours\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\")\n\n\nfill is the inside of the bar\ncolour is the outline"
   },
   {
-    "objectID": "day2.html#describe-the-shape",
-    "href": "day2.html#describe-the-shape",
+    "objectID": "descriptive.html#describe-the-shape",
+    "href": "descriptive.html#describe-the-shape",
     "title": "Descriptive Statistics",
     "section": "Describe the shape",
     "text": "Describe the shape\n\n\n\nShape\nLooks like\nExample\n\n\n\n\nSymmetric\nsame on both sides\nheights\n\n\nRight-skewed\nlong tail to the right\nincome\n\n\nLeft-skewed\nlong tail to the left\nmarks in an easy exam\n\n\nTwo humps\ntwo groups mixed\nbody mass of 3 species\n\n\n\nDraw the income of students and the body mass of penguins. Which shapes do you see?"
   },
   {
-    "objectID": "day2.html#density-plot",
-    "href": "day2.html#density-plot",
+    "objectID": "descriptive.html#describe-the-shape-1",
+    "href": "descriptive.html#describe-the-shape-1",
+    "title": "Descriptive Statistics",
+    "section": "Describe the shape",
+    "text": "Describe the shape"
+  },
+  {
+    "objectID": "descriptive.html#density-plot",
+    "href": "descriptive.html#density-plot",
     "title": "Descriptive Statistics",
     "section": "Density plot",
     "text": "Density plot\nA smooth version of the histogram.\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_density(fill = \"steelblue\", alpha = 0.5)\n\nalpha is transparency, from 0 (invisible) to 1 (solid)."
   },
   {
-    "objectID": "day2.html#boxplot",
-    "href": "day2.html#boxplot",
+    "objectID": "descriptive.html#boxplot",
+    "href": "descriptive.html#boxplot",
     "title": "Descriptive Statistics",
     "section": "Boxplot",
     "text": "Boxplot\n\nggplot(penguins, aes(y = body_mass_g)) +\n  geom_boxplot()\n\n\n\n\nPart\nMeaning\n\n\n\n\nLine in box\nmedian\n\n\nBox\nmiddle half of data (Q1 to Q3, the IQR)\n\n\nWhiskers\ntypical range\n\n\nDots\nunusual values"
   },
   {
-    "objectID": "day2.html#bar-chart-for-categories",
-    "href": "day2.html#bar-chart-for-categories",
+    "objectID": "descriptive.html#bar-chart-for-categories",
+    "href": "descriptive.html#bar-chart-for-categories",
     "title": "Descriptive Statistics",
     "section": "Bar chart for categories",
     "text": "Bar chart for categories\n\nggplot(penguins, aes(x = species)) +\n  geom_bar(fill = \"seagreen\") +\n  labs(x = NULL, y = \"Number of penguins\")\n\n\nHistogram: for numbers. Bar chart: for categories."
   },
   {
-    "objectID": "day2.html#hands-on-one-variable",
-    "href": "day2.html#hands-on-one-variable",
+    "objectID": "descriptive.html#hands-on-one-variable",
+    "href": "descriptive.html#hands-on-one-variable",
     "title": "Descriptive Statistics",
     "section": "Hands-on: one variable",
     "text": "Hands-on: one variable\n\nggplot(penguins, aes(x = flipper_length_mm)) +\n  geom_histogram(binwidth = 3, fill = \"steelblue\", colour = \"white\")\n\nggplot(penguins, aes(y = flipper_length_mm)) +\n  geom_boxplot()\n\nDescribe the shape, the centre and the spread in two sentences."
   },
   {
-    "objectID": "day2.html#your-turn-one-variable",
-    "href": "day2.html#your-turn-one-variable",
+    "objectID": "descriptive.html#your-turn-one-variable",
+    "href": "descriptive.html#your-turn-one-variable",
     "title": "Descriptive Statistics",
     "section": "Your turn: one variable",
     "text": "Your turn: one variable\n\n\nDraw a histogram of bill_length_mm with your own binwidth.\nAdd a title and axis labels.\nDraw a bar chart of island.\nDraw a histogram of income in students. Is it skewed?\n\n\n\n8 minutes"
   },
   {
-    "objectID": "day2.html#colour-by-group",
-    "href": "day2.html#colour-by-group",
+    "objectID": "descriptive.html#colour-by-group",
+    "href": "descriptive.html#colour-by-group",
     "title": "Descriptive Statistics",
     "section": "Colour by group",
     "text": "Colour by group\n\nggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\")\n\nThe two humps were really different species.\n\nInside aes() a column controls the look. Outside, you set one fixed look."
   },
   {
-    "objectID": "day2.html#boxplot-by-group",
-    "href": "day2.html#boxplot-by-group",
+    "objectID": "descriptive.html#boxplot-by-group",
+    "href": "descriptive.html#boxplot-by-group",
     "title": "Descriptive Statistics",
     "section": "Boxplot by group",
     "text": "Boxplot by group\n\nggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Body mass (g)\")\n\nCompare the medians and the spread across species."
   },
   {
-    "objectID": "day2.html#facets-one-panel-per-group",
-    "href": "day2.html#facets-one-panel-per-group",
+    "objectID": "descriptive.html#facets-one-panel-per-group",
+    "href": "descriptive.html#facets-one-panel-per-group",
     "title": "Descriptive Statistics",
     "section": "Facets: one panel per group",
     "text": "Facets: one panel per group\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  facet_wrap(~ species)"
   },
   {
-    "objectID": "day2.html#bars-side-by-side",
-    "href": "day2.html#bars-side-by-side",
+    "objectID": "descriptive.html#bars-side-by-side",
+    "href": "descriptive.html#bars-side-by-side",
     "title": "Descriptive Statistics",
     "section": "Bars side by side",
     "text": "Bars side by side\n\nggplot(penguins, aes(x = species, fill = sex)) +\n  geom_bar(position = \"dodge\")\n\nposition = \"dodge\" puts the bars next to each other."
   },
   {
-    "objectID": "day2.html#scatterplot-two-numbers",
-    "href": "day2.html#scatterplot-two-numbers",
+    "objectID": "descriptive.html#scatterplot-two-numbers",
+    "href": "descriptive.html#scatterplot-two-numbers",
     "title": "Descriptive Statistics",
     "section": "Scatterplot: two numbers",
     "text": "Scatterplot: two numbers\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point()\n\nEach dot is one penguin. Do longer flippers go with heavier bodies?"
   },
   {
-    "objectID": "day2.html#colour-and-shape-by-species",
-    "href": "day2.html#colour-and-shape-by-species",
+    "objectID": "descriptive.html#colour-and-shape-by-species",
+    "href": "descriptive.html#colour-and-shape-by-species",
     "title": "Descriptive Statistics",
     "section": "Colour and shape by species",
     "text": "Colour and shape by species\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,\n                     colour = species, shape = species)) +\n  geom_point(size = 2, alpha = 0.8) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\")"
   },
   {
-    "objectID": "day2.html#add-a-trend-line",
-    "href": "day2.html#add-a-trend-line",
+    "objectID": "descriptive.html#add-a-trend-line",
+    "href": "descriptive.html#add-a-trend-line",
     "title": "Descriptive Statistics",
     "section": "Add a trend line",
     "text": "Add a trend line\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\", se = FALSE, colour = \"firebrick\")\n\nA line going up means a positive relationship.\n\ncor(penguins$flipper_length_mm, penguins$body_mass_g, use = \"complete.obs\")"
   },
   {
-    "objectID": "day2.html#hands-on-groups-1",
-    "href": "day2.html#hands-on-groups-1",
+    "objectID": "descriptive.html#hands-on-groups-1",
+    "href": "descriptive.html#hands-on-groups-1",
     "title": "Descriptive Statistics",
     "section": "Hands-on: groups",
     "text": "Hands-on: groups\n\nggplot(penguins, aes(x = species, y = flipper_length_mm, fill = species)) +\n  geom_boxplot()\n\nggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +\n  geom_point()\n\nWhich species has the longest flippers? Can you tell the species apart using the bills?"
   },
   {
-    "objectID": "day2.html#the-normal-distribution",
-    "href": "day2.html#the-normal-distribution",
+    "objectID": "descriptive.html#the-normal-distribution",
+    "href": "descriptive.html#the-normal-distribution",
     "title": "Descriptive Statistics",
     "section": "The normal distribution",
     "text": "The normal distribution\nMany measurements make a bell shape: most values near the mean, few far away.\nA bell curve is described by only two numbers: the mean and the standard deviation.\n\n\n\nRule\nShare of values\n\n\n\n\nmean ± 1 sd\nabout 68%\n\n\nmean ± 2 sd\nabout 95%\n\n\nmean ± 3 sd\nabout 99.7%"
   },
   {
-    "objectID": "day2.html#is-the-data-a-bell",
-    "href": "day2.html#is-the-data-a-bell",
+    "objectID": "descriptive.html#is-the-data-a-bell",
+    "href": "descriptive.html#is-the-data-a-bell",
     "title": "Descriptive Statistics",
     "section": "Is the data a bell?",
     "text": "Is the data a bell?\nLook at the body mass of one species, Adelie:\n\nadelie &lt;- penguins |&gt; filter(species == \"Adelie\")\n\nggplot(adelie, aes(x = body_mass_g)) +\n  geom_histogram(aes(y = after_stat(density)), binwidth = 250,\n                 fill = \"steelblue\", colour = \"white\") +\n  stat_function(fun = dnorm,\n                args = list(mean = mean(adelie$body_mass_g, na.rm = TRUE),\n                            sd = sd(adelie$body_mass_g, na.rm = TRUE)),\n                colour = \"firebrick\", linewidth = 1)\n\nThe red bell curve fits the bars quite well."
   },
   {
-    "objectID": "day2.html#check-the-68-rule",
-    "href": "day2.html#check-the-68-rule",
+    "objectID": "descriptive.html#check-the-68-rule",
+    "href": "descriptive.html#check-the-68-rule",
     "title": "Descriptive Statistics",
     "section": "Check the 68% rule",
     "text": "Check the 68% rule\n\nx &lt;- adelie$body_mass_g\nm &lt;- mean(x, na.rm = TRUE)\ns &lt;- sd(x, na.rm = TRUE)\n\nmean(x &gt; m - s & x &lt; m + s, na.rm = TRUE)          # close to 0.68\nmean(x &gt; m - 2 * s & x &lt; m + 2 * s, na.rm = TRUE)  # close to 0.95\n\nmean() of TRUE and FALSE gives the share of TRUE."
   },
   {
-    "objectID": "day2.html#the-z-score",
-    "href": "day2.html#the-z-score",
+    "objectID": "descriptive.html#the-z-score",
+    "href": "descriptive.html#the-z-score",
     "title": "Descriptive Statistics",
     "section": "The z-score",
     "text": "The z-score\nHow many standard deviations is a value from the mean?\n\nadelie |&gt;\n  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /\n             sd(body_mass_g, na.rm = TRUE)) |&gt;\n  select(body_mass_g, z) |&gt;\n  head()\n\n\n\n\nz\nMeaning\n\n\n\n\n0\nexactly average\n\n\n+2\n2 sd above average, quite heavy\n\n\n-1\n1 sd below average"
   },
   {
-    "objectID": "day2.html#save-your-plot",
-    "href": "day2.html#save-your-plot",
+    "objectID": "descriptive.html#save-your-plot",
+    "href": "descriptive.html#save-your-plot",
     "title": "Descriptive Statistics",
     "section": "Save your plot",
     "text": "Save your plot\n\np &lt;- ggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\") +\n  theme_minimal()\n\np\nggsave(\"penguin_body_mass.png\", plot = p, width = 6, height = 4)\n\ntheme_minimal(), theme_bw() and theme_classic() change the look."
   },
   {
-    "objectID": "day2.html#your-turn-put-it-all-together",
-    "href": "day2.html#your-turn-put-it-all-together",
+    "objectID": "descriptive.html#your-turn-put-it-all-together",
+    "href": "descriptive.html#your-turn-put-it-all-together",
     "title": "Descriptive Statistics",
     "section": "Your turn: put it all together",
     "text": "Your turn: put it all together\n\n\nMake a boxplot of bill_length_mm by species. Which species has the longest bills?\nMake a histogram of body_mass_g for Gentoo only. Does the 68% rule work?\nMake a scatterplot of phone_hours and study_hours in students. Add a trend line.\nSave your favourite plot with ggsave().\n\n\n\n15 minutes"
   },
   {
-    "objectID": "day2.html#recap-of-day-2",
-    "href": "day2.html#recap-of-day-2",
+    "objectID": "descriptive.html#recap-of-day-2",
+    "href": "descriptive.html#recap-of-day-2",
     "title": "Descriptive Statistics",
     "section": "Recap of Day 2",
     "text": "Recap of Day 2\n\n\n\n\n\n\n\nSession\nWhat we learned\n\n\n\n\n1\nimport data, variable types, NA, select, filter, arrange, mutate\n\n\n2\nmean, median, sd, IQR, group_by + summarise, tables\n\n\n3\nhistogram, density, boxplot, bar, scatter, facets, the bell curve\n\n\n\n\nDescribing data well: centre, spread, shape, groups, and a plot to show it."
   },
   {
-    "objectID": "day2.html#common-errors-2",
-    "href": "day2.html#common-errors-2",
+    "objectID": "descriptive.html#common-errors-2",
+    "href": "descriptive.html#common-errors-2",
     "title": "Descriptive Statistics",
     "section": "Common errors",
     "text": "Common errors\n\n\n\n\n\n\n\nMessage\nFix\n\n\n\n\ncould not find function \"ggplot\"\nrun library(tidyverse)\n\n\nobject 'xyz' not found\ncheck the column name with names()\n\n\nnothing is drawn after +\na + is missing or at the start of a line\n\n\nRemoved 2 rows containing ...\njust NA values, not an error\n\n\nAesthetics must be either length 1 ...\nput a column inside aes(), a fixed colour outside"
+  },
+  {
+    "objectID": "descriptive.html#section",
+    "href": "descriptive.html#section",
+    "title": "Descriptive Statistics",
+    "section": "",
+    "text": "Savitribai Ramabai (SARA) Institute of Data Science\n\n\n\n\n\n      925 315 2024     sara.institute.info@gmail.com     https://sara-edu.netlify.app/\n Follow SARA on Social Media.\n                  \n\n\nSlide Link: https://sara-winter-school-2026.netlify.app/"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Statistics using R",
+    "section": "",
+    "text": "Give Star\n\n\n\nSARA is a registered non-profit organization in India. To know more about SARA, kindly visit SARA’s website.\nThis course aims to help the participants to overcome the fear of coding.\n\nIt is an annual five days residential training program to teach data science using R programming language.\nLearners from underrepresented communities and women are prioritized for Selection.\nThere is no tuition fee for any participant. The charged nominal amount includes the food and accommodation for five days at the SARA Institute, Dr. Ambedkar Bhawan, Sonipat, Haryana - 131001.\n\nEmail us at sara.institute.info@gmail.com \\(\\cdot\\) Call us at 925 315 2024.\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n\n    View slides in full screen"
+  },
+  {
+    "objectID": "index.html#welcome",
+    "href": "index.html#welcome",
+    "title": "Statistics using R",
+    "section": "",
+    "text": "View slides in full screen"
+  },
+  {
+    "objectID": "index.html#day-1",
+    "href": "index.html#day-1",
+    "title": "Statistics using R",
+    "section": "",
+    "text": "View slides in full screen"
+  },
+  {
+    "objectID": "index.html#day-2",
+    "href": "index.html#day-2",
+    "title": "Statistics using R",
+    "section": "",
+    "text": "View slides in full screen"
   }
 ]
