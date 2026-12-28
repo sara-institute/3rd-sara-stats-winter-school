@@ -1299,7 +1299,7 @@
     "href": "index.html",
     "title": "Statistics using R",
     "section": "",
-    "text": "Give Star\n\n\n\nSARA is a registered non-profit organization in India. To know more about SARA, kindly visit SARA’s website.\nThis course aims to help the participants to overcome the fear of coding.\n\nIt is an annual five days residential training program to teach data science using R programming language.\nLearners from underrepresented communities and women are prioritized for Selection.\nThere is no tuition fee for any participant. The charged nominal amount includes the food and accommodation for five days at the SARA Institute, Dr. Ambedkar Bhawan, Sonipat, Haryana - 131001.\n\nEmail us at sara.institute.info@gmail.com \\(\\cdot\\) Call us at 925 315 2024.\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n\n    View slides in full screen"
+    "text": "Give Star\n\n\n\nSARA is a registered non-profit organization in India. To know more about SARA, kindly visit SARA’s website.\nThis course aims to help the participants to overcome the fear of coding.\n\nIt is an annual five days residential training program to teach data science using R programming language.\nLearners from underrepresented communities and women are prioritized for Selection.\nThere is no tuition fee for any participant. The charged nominal amount includes the food and accommodation for five days at the SARA Institute, Dr. Ambedkar Bhawan, Sonipat, Haryana - 131001.\n\nEmail us at sara.institute.info@gmail.com \\(\\cdot\\) Call us at 925 315 2024.\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n\n    View slides in full screen\n       \n      \n    \n  \n\n\n\n    View slides in full screen"
   },
   {
     "objectID": "index.html#welcome",
@@ -1349,5 +1349,446 @@
     "title": "Descriptive Statistics",
     "section": "The z-score",
     "text": "The z-score\nHow many standard deviations is a value from the mean?\n\nadelie |&gt;\n  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /\n             sd(body_mass_g, na.rm = TRUE)) |&gt;\n  select(body_mass_g, z) |&gt;\n  head()\n\n\n\n\nz\nMeaning\n\n\n\n\n0\nexactly average\n\n\n+2\n2 sd above average, quite heavy\n\n\n-1\n1 sd below average"
+  },
+  {
+    "objectID": "day5.html#plan",
+    "href": "day5.html#plan",
+    "title": "Testing, Correlation, Regression",
+    "section": "Plan",
+    "text": "Plan\n\n\n\n\nDay 1\nDay 2\n\n\n\n\n1\nData and variation\nCorrelation\n\n\n2\nHypothesis testing\nSimple regression\n\n\n3\nt-test\nMore predictors + mini project\n\n\n\nEach 90 minutes: 10 warm-up · 25 learn · 10 break · 35 your turn · 10 share\nOur rule: tired is fine. Confused is fine. Ask. 🤚🏾"
+  },
+  {
+    "objectID": "day5.html#setup",
+    "href": "day5.html#setup",
+    "title": "Testing, Correlation, Regression",
+    "section": "Setup",
+    "text": "Setup\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\ntheme_set(theme_minimal(base_size = 16))\npeng &lt;- drop_na(penguins)   # keep complete rows only"
+  },
+  {
+    "objectID": "day5.html#warm-up",
+    "href": "day5.html#warm-up",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up",
+    "text": "Warm-up\nGuess: which is heavier, a male or a female penguin? By how much?\nWrite your guess. We will check it."
+  },
+  {
+    "objectID": "day5.html#meet-the-data",
+    "href": "day5.html#meet-the-data",
+    "title": "Testing, Correlation, Regression",
+    "section": "Meet the data",
+    "text": "Meet the data\n\nglimpse(peng)\n\nRows: 333\nColumns: 8\n$ species           &lt;fct&gt; Adelie, Adelie, Adelie, Adelie, Adelie, Adelie, Adel…\n$ island            &lt;fct&gt; Torgersen, Torgersen, Torgersen, Torgersen, Torgerse…\n$ bill_length_mm    &lt;dbl&gt; 39.1, 39.5, 40.3, 36.7, 39.3, 38.9, 39.2, 41.1, 38.6…\n$ bill_depth_mm     &lt;dbl&gt; 18.7, 17.4, 18.0, 19.3, 20.6, 17.8, 19.6, 17.6, 21.2…\n$ flipper_length_mm &lt;int&gt; 181, 186, 195, 193, 190, 181, 195, 182, 191, 198, 18…\n$ body_mass_g       &lt;int&gt; 3750, 3800, 3250, 3450, 3650, 3625, 4675, 3200, 3800…\n$ sex               &lt;fct&gt; male, female, female, female, male, female, male, fe…\n$ year              &lt;int&gt; 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007…\n\ncount(peng, species, sex)\n\n# A tibble: 6 × 3\n  species   sex        n\n  &lt;fct&gt;     &lt;fct&gt;  &lt;int&gt;\n1 Adelie    female    73\n2 Adelie    male      73\n3 Chinstrap female    34\n4 Chinstrap male      34\n5 Gentoo    female    58\n6 Gentoo    male      61\n\n\nOne row = one penguin. A column is categorical (species) or numerical (body mass)."
+  },
+  {
+    "objectID": "day5.html#centre-and-spread",
+    "href": "day5.html#centre-and-spread",
+    "title": "Testing, Correlation, Regression",
+    "section": "Centre and spread",
+    "text": "Centre and spread\n\npeng |&gt;\n  group_by(sex) |&gt;\n  summarise(n = n(),\n            mean = mean(body_mass_g),\n            sd = sd(body_mass_g))\n\n# A tibble: 2 × 4\n  sex        n  mean    sd\n  &lt;fct&gt;  &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 female   165 3862.  666.\n2 male     168 4546.  788.\n\n\n\nMean: the typical value\nSD: how far values usually are from the mean"
+  },
+  {
+    "objectID": "day5.html#see-it",
+    "href": "day5.html#see-it",
+    "title": "Testing, Correlation, Regression",
+    "section": "See it",
+    "text": "See it\n\nggplot(peng, aes(sex, body_mass_g)) +\n  geom_boxplot(outlier.shape = NA) +\n  geom_jitter(width = 0.15, alpha = 0.4)"
+  },
+  {
+    "objectID": "day5.html#sample-and-population",
+    "href": "day5.html#sample-and-population",
+    "title": "Testing, Correlation, Regression",
+    "section": "Sample and population",
+    "text": "Sample and population\nTake 20 penguins again and again. Does the mean stay the same?\n\nset.seed(1)\nmeans &lt;- replicate(1000, mean(sample(peng$body_mass_g, 20)))\nggplot(tibble(means), aes(means)) + geom_histogram(bins = 30)\n\n\nDifferent samples give different answers. Statistics deals with this wobble."
+  },
+  {
+    "objectID": "day5.html#your-turn",
+    "href": "day5.html#your-turn",
+    "title": "Testing, Correlation, Regression",
+    "section": "Your turn",
+    "text": "Your turn\n\nFind the mean and SD of flipper_length_mm for each species.\nDraw a boxplot of it.\nIn the sampling code, change 20 to 100. What happens to the histogram?\n\nExit line: “A sample mean changes because …”\n\nGentoo have the longest flippers. With n = 100 the histogram becomes narrower."
+  },
+  {
+    "objectID": "day5.html#warm-up-the-courtroom",
+    "href": "day5.html#warm-up-the-courtroom",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up: the courtroom",
+    "text": "Warm-up: the courtroom\nThe accused is innocent until the evidence is strong.\n\n\n\nCourt\nStatistics\n\n\n\n\nInnocent\nH₀: no difference\n\n\nGuilty\nH₁: there is a difference\n\n\nEvidence\ndata\n\n\n“How surprising, if innocent?”\np-value"
+  },
+  {
+    "objectID": "day5.html#our-question",
+    "href": "day5.html#our-question",
+    "title": "Testing, Correlation, Regression",
+    "section": "Our question",
+    "text": "Our question\nAmong Adelie penguins, do Torgersen and Biscoe islands differ in body mass?\n\nH₀: mean mass is the same\nH₁: mean mass is different\n\n\nadelie &lt;- filter(peng, species == \"Adelie\",\n                 island %in% c(\"Biscoe\", \"Torgersen\"))\n\ndiff_means &lt;- function(mass, group) {\n  m &lt;- tapply(mass, droplevels(group), mean)\n  unname(m[1] - m[2])\n}\n\nobserved &lt;- diff_means(adelie$body_mass_g, adelie$island)\nobserved\n\n[1] 1.148453"
+  },
+  {
+    "objectID": "day5.html#if-h₀-is-true-island-labels-do-not-matter",
+    "href": "day5.html#if-h₀-is-true-island-labels-do-not-matter",
+    "title": "Testing, Correlation, Regression",
+    "section": "If H₀ is true, island labels do not matter",
+    "text": "If H₀ is true, island labels do not matter\nSo shuffle the labels, many times.\n\nset.seed(2)\nshuffled &lt;- replicate(5000,\n  diff_means(adelie$body_mass_g, sample(adelie$island)))\n\nggplot(tibble(shuffled), aes(shuffled)) +\n  geom_histogram(bins = 40) +\n  geom_vline(xintercept = c(-1, 1) * abs(observed), colour = \"red\")"
+  },
+  {
+    "objectID": "day5.html#the-p-value",
+    "href": "day5.html#the-p-value",
+    "title": "Testing, Correlation, Regression",
+    "section": "The p-value",
+    "text": "The p-value\n\nmean(abs(shuffled) &gt;= abs(observed))\n\n[1] 0.9914\n\n\np-value: if H₀ were true, how often would we see a difference at least this big?\nOur observed difference is tiny (about 1 g), so almost every shuffle is bigger.\n\nSmall p (usually &lt; 0.05): the data are surprising under H₀. Reject H₀.\nLarge p: not enough evidence. It does not prove H₀."
+  },
+  {
+    "objectID": "day5.html#three-traps",
+    "href": "day5.html#three-traps",
+    "title": "Testing, Correlation, Regression",
+    "section": "Three traps",
+    "text": "Three traps\n\np is not the chance that H₀ is true\nSmall p does not mean a big or important difference\n0.05 is a habit, not a law of nature\n\n\n\n\n\nH₀ true\nH₀ false\n\n\n\n\nReject H₀\nType I error (false alarm)\ncorrect\n\n\nDo not reject\ncorrect\nType II error (missed it)"
+  },
+  {
+    "objectID": "day5.html#your-turn-1",
+    "href": "day5.html#your-turn-1",
+    "title": "Testing, Correlation, Regression",
+    "section": "Your turn",
+    "text": "Your turn\n\nChange the question: Adelie male vs female body mass. Write H₀ and H₁.\nShuffle and find the p-value.\nWrite one sentence of conclusion, without the word “prove”.\n\nExit line: “A p-value of 0.03 means …”\n\nCode: adelie_sex &lt;- filter(peng, species == “Adelie”), then use sex in place of island. p is practically 0; report it as p &lt; 0.001."
+  },
+  {
+    "objectID": "day5.html#warm-up-1",
+    "href": "day5.html#warm-up-1",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up",
+    "text": "Warm-up\nLook at your guess from Session 1. What would H₀ be?"
+  },
+  {
+    "objectID": "day5.html#a-shortcut-for-shuffling",
+    "href": "day5.html#a-shortcut-for-shuffling",
+    "title": "Testing, Correlation, Regression",
+    "section": "A shortcut for shuffling",
+    "text": "A shortcut for shuffling\nThe t-test asks the same question using a formula.\n\\[t = \\frac{\\text{difference in means}}{\\text{standard error of the difference}}\\]\nBig |t| = the difference is large compared with the wobble."
+  },
+  {
+    "objectID": "day5.html#in-r",
+    "href": "day5.html#in-r",
+    "title": "Testing, Correlation, Regression",
+    "section": "In R",
+    "text": "In R\n\nt.test(body_mass_g ~ island, data = adelie)\n\n\n    Welch Two Sample t-test\n\ndata:  body_mass_g by island\nt = 0.011631, df = 87.222, p-value = 0.9907\nalternative hypothesis: true difference in means between group Biscoe and group Torgersen is not equal to 0\n95 percent confidence interval:\n -195.1091  197.4060\nsample estimates:\n   mean in group Biscoe mean in group Torgersen \n               3709.659                3708.511 \n\n\nRead three things: group means, 95% confidence interval, p-value.\nA confidence interval is the range of differences that fit the data reasonably well. If it includes 0, p is above 0.05."
+  },
+  {
+    "objectID": "day5.html#a-clear-difference",
+    "href": "day5.html#a-clear-difference",
+    "title": "Testing, Correlation, Regression",
+    "section": "A clear difference",
+    "text": "A clear difference\n\ngentoo &lt;- filter(peng, species == \"Gentoo\")\nt.test(body_mass_g ~ sex, data = gentoo)\n\n\n    Welch Two Sample t-test\n\ndata:  body_mass_g by sex\nt = -14.761, df = 116.64, p-value &lt; 2.2e-16\nalternative hypothesis: true difference in means between group female and group male is not equal to 0\n95 percent confidence interval:\n -913.1130 -697.0763\nsample estimates:\nmean in group female   mean in group male \n            4679.741             5484.836 \n\n\nWhy one species only? Mixing species adds extra variation."
+  },
+  {
+    "objectID": "day5.html#before-you-trust-it",
+    "href": "day5.html#before-you-trust-it",
+    "title": "Testing, Correlation, Regression",
+    "section": "Before you trust it",
+    "text": "Before you trust it\n\nPenguins are independent of each other\nEach group looks roughly symmetric, or the group is large\nR uses Welch’s test by default: spreads need not be equal\nSame individual measured twice? Use a paired t-test\nThree or more groups? Use ANOVA (aov()), not many t-tests"
+  },
+  {
+    "objectID": "day5.html#report-like-this",
+    "href": "day5.html#report-like-this",
+    "title": "Testing, Correlation, Regression",
+    "section": "Report like this",
+    "text": "Report like this\n\nMale Gentoo penguins were heavier than females on average by ___ g (95% CI ___ to ; Welch t = , p ___).\n\nSize first, then uncertainty, then p."
+  },
+  {
+    "objectID": "day5.html#your-turn-2",
+    "href": "day5.html#your-turn-2",
+    "title": "Testing, Correlation, Regression",
+    "section": "Your turn",
+    "text": "Your turn\n\nDo male and female Chinstrap penguins differ in flipper_length_mm?\nPlot first, then test.\nReport using the sentence above.\n\nExit line: “Statistically significant is not the same as …”"
+  },
+  {
+    "objectID": "day5.html#warm-up-2",
+    "href": "day5.html#warm-up-2",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up",
+    "text": "Warm-up\nName two things in your life that rise together. Does one cause the other?"
+  },
+  {
+    "objectID": "day5.html#plot-first",
+    "href": "day5.html#plot-first",
+    "title": "Testing, Correlation, Regression",
+    "section": "Plot first",
+    "text": "Plot first\n\nggplot(peng, aes(flipper_length_mm, body_mass_g)) +\n  geom_point(alpha = 0.6)\n\n\nDescribe: direction, form (straight or curved), strength, odd points."
+  },
+  {
+    "objectID": "day5.html#pearsons-r",
+    "href": "day5.html#pearsons-r",
+    "title": "Testing, Correlation, Regression",
+    "section": "Pearson’s r",
+    "text": "Pearson’s r\n\ncor(peng$flipper_length_mm, peng$body_mass_g)\n\n[1] 0.8729789\n\ncor.test(peng$flipper_length_mm, peng$body_mass_g)\n\n\n    Pearson's product-moment correlation\n\ndata:  peng$flipper_length_mm and peng$body_mass_g\nt = 32.562, df = 331, p-value &lt; 2.2e-16\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.8447622 0.8963550\nsample estimates:\n      cor \n0.8729789 \n\n\n\nr lies between −1 and +1\nSign = direction. Size = how close to a straight line\n0 means no straight-line relation, not “no relation”\ncor.test checks H₀: correlation is zero"
+  },
+  {
+    "objectID": "day5.html#surprise",
+    "href": "day5.html#surprise",
+    "title": "Testing, Correlation, Regression",
+    "section": "Surprise",
+    "text": "Surprise\n\ncor(peng$bill_length_mm, peng$bill_depth_mm)\n\n[1] -0.2286256\n\n\nLonger bills are shallower? Now colour by species."
+  },
+  {
+    "objectID": "day5.html#simpsons-paradox",
+    "href": "day5.html#simpsons-paradox",
+    "title": "Testing, Correlation, Regression",
+    "section": "Simpson’s paradox",
+    "text": "Simpson’s paradox\n\nggplot(peng, aes(bill_length_mm, bill_depth_mm, colour = species)) +\n  geom_point() +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  scale_colour_viridis_d(end = 0.8)\n\n\n\npeng |&gt;\n  group_by(species) |&gt;\n  summarise(r = cor(bill_length_mm, bill_depth_mm))\n\n# A tibble: 3 × 2\n  species       r\n  &lt;fct&gt;     &lt;dbl&gt;\n1 Adelie    0.386\n2 Chinstrap 0.654\n3 Gentoo    0.654\n\n\nThe trend reverses. Always ask: are there hidden groups?\nThink: what hidden groups could change a result about schooling and income?"
+  },
+  {
+    "objectID": "day5.html#your-turn-3",
+    "href": "day5.html#your-turn-3",
+    "title": "Testing, Correlation, Regression",
+    "section": "Your turn",
+    "text": "Your turn\n\nPick two numerical columns. Plot, then find r.\nColour by species. Does the story change?\nName one possible hidden third factor.\n\nExit line: “Correlation is not causation because …”"
+  },
+  {
+    "objectID": "day5.html#warm-up-3",
+    "href": "day5.html#warm-up-3",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up",
+    "text": "Warm-up\nA penguin has 200 mm flippers. Guess its body mass."
+  },
+  {
+    "objectID": "day5.html#the-line",
+    "href": "day5.html#the-line",
+    "title": "Testing, Correlation, Regression",
+    "section": "The line",
+    "text": "The line\n\\[\\text{mass} = a + b \\times \\text{flipper}\\]\n\nm1 &lt;- lm(body_mass_g ~ flipper_length_mm, data = peng)\ncoef(m1)\n\n      (Intercept) flipper_length_mm \n      -5872.09268          50.15327 \n\n\n\nSlope b: average change in mass for 1 mm longer flipper\nIntercept a: predicted mass at 0 mm. Here it has no real meaning"
+  },
+  {
+    "objectID": "day5.html#picture-and-residuals",
+    "href": "day5.html#picture-and-residuals",
+    "title": "Testing, Correlation, Regression",
+    "section": "Picture and residuals",
+    "text": "Picture and residuals\n\nggplot(peng, aes(flipper_length_mm, body_mass_g)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"lm\")\n\n\nResidual = actual − predicted. The line makes the sum of squared residuals as small as possible."
+  },
+  {
+    "objectID": "day5.html#read-the-output",
+    "href": "day5.html#read-the-output",
+    "title": "Testing, Correlation, Regression",
+    "section": "Read the output",
+    "text": "Read the output\n\nsummary(m1)\n\n\nCall:\nlm(formula = body_mass_g ~ flipper_length_mm, data = peng)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-1057.33  -259.79   -12.24   242.97  1293.89 \n\nCoefficients:\n                  Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)       -5872.09     310.29  -18.93   &lt;2e-16 ***\nflipper_length_mm    50.15       1.54   32.56   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 393.3 on 331 degrees of freedom\nMultiple R-squared:  0.7621,    Adjusted R-squared:  0.7614 \nF-statistic:  1060 on 1 and 331 DF,  p-value: &lt; 2.2e-16\n\n\nLook at: Estimate, Pr(&gt;|t|) (H₀: slope is 0), Multiple R-squared (share of variation in mass explained)."
+  },
+  {
+    "objectID": "day5.html#predict",
+    "href": "day5.html#predict",
+    "title": "Testing, Correlation, Regression",
+    "section": "Predict",
+    "text": "Predict\n\npredict(m1, tibble(flipper_length_mm = 200))\n\n       1 \n4158.561 \n\n\nDo not predict far outside the data (for example, 300 mm)."
+  },
+  {
+    "objectID": "day5.html#your-turn-4",
+    "href": "day5.html#your-turn-4",
+    "title": "Testing, Correlation, Regression",
+    "section": "Your turn",
+    "text": "Your turn\n\nModel body_mass_g from bill_length_mm.\nExplain the slope in one plain sentence.\nWhich predicts mass better, bill or flipper? Compare R².\n\nExit line: “The slope tells me …”\n\nFlipper is much better: higher R-squared."
+  },
+  {
+    "objectID": "day5.html#warm-up-4",
+    "href": "day5.html#warm-up-4",
+    "title": "Testing, Correlation, Regression",
+    "section": "Warm-up",
+    "text": "Warm-up\nTwo penguins have the same flipper length, but different species. Same mass?"
+  },
+  {
+    "objectID": "day5.html#add-species-and-sex",
+    "href": "day5.html#add-species-and-sex",
+    "title": "Testing, Correlation, Regression",
+    "section": "Add species and sex",
+    "text": "Add species and sex\n\nm2 &lt;- lm(body_mass_g ~ flipper_length_mm + species + sex, data = peng)\nsummary(m2)\n\n\nCall:\nlm(formula = body_mass_g ~ flipper_length_mm + species + sex, \n    data = peng)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-721.8 -195.7   -5.9  198.6  873.7 \n\nCoefficients:\n                  Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)       -365.817    532.050  -0.688   0.4922    \nflipper_length_mm   20.025      2.846   7.037 1.15e-11 ***\nspeciesChinstrap   -87.634     46.347  -1.891   0.0595 .  \nspeciesGentoo      836.260     85.185   9.817  &lt; 2e-16 ***\nsexmale            530.381     37.810  14.027  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 295.6 on 328 degrees of freedom\nMultiple R-squared:  0.8669,    Adjusted R-squared:  0.8653 \nF-statistic:   534 on 4 and 328 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "day5.html#how-to-read-it",
+    "href": "day5.html#how-to-read-it",
+    "title": "Testing, Correlation, Regression",
+    "section": "How to read it",
+    "text": "How to read it\n\nFlipper slope: change per mm, keeping species and sex the same\nspeciesGentoo: Gentoo compared with Adelie (the baseline)\nsexmale: male compared with female\n\n\nc(m1 = summary(m1)$adj.r.squared,\n  m2 = summary(m2)$adj.r.squared)\n\n       m1        m2 \n0.7613734 0.8652650"
+  },
+  {
+    "objectID": "day5.html#check-the-residuals",
+    "href": "day5.html#check-the-residuals",
+    "title": "Testing, Correlation, Regression",
+    "section": "Check the residuals",
+    "text": "Check the residuals\n\npar(mfrow = c(1, 2))\nplot(m2, which = 1:2)\n\n\n\nLeft: we want no curve and no funnel\nRight: points near the line"
+  },
+  {
+    "objectID": "day5.html#which-tool",
+    "href": "day5.html#which-tool",
+    "title": "Testing, Correlation, Regression",
+    "section": "Which tool?",
+    "text": "Which tool?\n\n\n\nQuestion\nTool\n\n\n\n\nDo two group means differ?\nt-test\n\n\nDo two numbers move together?\ncorrelation\n\n\nPredict a number\nregression"
+  },
+  {
+    "objectID": "day5.html#mini-project-groups-of-3-30-minutes",
+    "href": "day5.html#mini-project-groups-of-3-30-minutes",
+    "title": "Testing, Correlation, Regression",
+    "section": "Mini project (groups of 3, 30 minutes)",
+    "text": "Mini project (groups of 3, 30 minutes)\n\nAsk one question about penguins\nMake one plot\nUse one method from the table\nSay one finding and one limitation\n\n2 minutes per group. No slides needed."
+  },
+  {
+    "objectID": "day5.html#closing-circle",
+    "href": "day5.html#closing-circle",
+    "title": "Testing, Correlation, Regression",
+    "section": "Closing circle",
+    "text": "Closing circle\n\nOne thing I understood\nOne thing I am still unsure about\nOne question from my own community or research that data could help answer\n\nThank you. Rest well. 🙏🏾"
+  },
+  {
+    "objectID": "models.html#statistical-models",
+    "href": "models.html#statistical-models",
+    "title": "Statistical Models",
+    "section": "Statistical Models",
+    "text": "Statistical Models\n\nA mathematical framework that represents relationships between variables in a dataset.\nIt is used to understand, explain, or predict outcomes based on observed data."
+  },
+  {
+    "objectID": "models.html#statistical-model-consists",
+    "href": "models.html#statistical-model-consists",
+    "title": "Statistical Models",
+    "section": "Statistical Model Consists:",
+    "text": "Statistical Model Consists:\n\nVariables: Inputs (independent variables) and outputs (dependent variables).\nEquations: Mathematical expressions defining the relationship.\nAssumptions: Underlying rules about the data or process (e.g., normality, linearity)."
+  },
+  {
+    "objectID": "models.html#the-one-and-only-statistical-model",
+    "href": "models.html#the-one-and-only-statistical-model",
+    "title": "Statistical Models",
+    "section": "The One and Only Statistical Model",
+    "text": "The One and Only Statistical Model\n\n\\[\noutcome_i = (model) + error_i\n\\]"
+  },
+  {
+    "objectID": "models.html#simplest-possible-model",
+    "href": "models.html#simplest-possible-model",
+    "title": "Statistical Models",
+    "section": "Simplest Possible Model",
+    "text": "Simplest Possible Model\n\n\\[\noutcome_i = (b_0) + error_i\n\\]\n\n\\(b\\), Greek symbol represents beta (\\(\\beta\\)).\n\\(b_0\\) means we are predicting the outcome from zero other variables, that is, just from a single parameter.\nParameters are estimated (usually) constant values believed to represent some fundamental truth about the relations between variables in the models."
+  },
+  {
+    "objectID": "models.html#adding-variable-to-statistical-model",
+    "href": "models.html#adding-variable-to-statistical-model",
+    "title": "Statistical Models",
+    "section": "Adding Variable to Statistical Model",
+    "text": "Adding Variable to Statistical Model\n\n\\[\noutcome_i = (b_0 + b_1X_1) + error_i\n\\]\n\nA lot of time it is more interesting to see whether we can summarize an outcome variable by predicting from scores on another variable."
+  },
+  {
+    "objectID": "models.html#understand-statistical-model",
+    "href": "models.html#understand-statistical-model",
+    "title": "Statistical Models",
+    "section": "Understand Statistical Model",
+    "text": "Understand Statistical Model\n\n\\[\noutcome_i = (b_0 + b_1X_1) + error_i\n\\]\n\n\\(i\\) = particular entity.\n\\(outcome_i\\) = outcome value for that particular entity.\n\\(X_i\\) = score on the predictor variable.\n\\(b_1\\) = predictor variable has a parameter attached to it which tells us something about the relationship between the predictor (\\(X_i\\)) and outcome.\n\\(b_0\\) = is still there to tell us the overall levels of the outcome if the predictor variable was not in the model."
+  },
+  {
+    "objectID": "models.html#ras-statistical-model",
+    "href": "models.html#ras-statistical-model",
+    "title": "Statistical Models",
+    "section": "RAS Statistical Model",
+    "text": "RAS Statistical Model\n\n\\[\noutcome_i = (b_0 + b_1X_i) + error_i\n\\] \n\\[\nrelationship\\;satisfaction_i = (b_0 + b_1length_i) + error_i\n\\]"
+  },
+  {
+    "objectID": "models.html#ras-statistical-model-1",
+    "href": "models.html#ras-statistical-model-1",
+    "title": "Statistical Models",
+    "section": "RAS Statistical Model",
+    "text": "RAS Statistical Model\n\n\\(relationship\\\\satisfaction_i = (b_0 + b_1length_i + b_2effort_i) + error_i\\)\n\nWe use the sample data to estimate the value of the model parameters, \\(b\\).\nWe use the sample data to estimate (best guess) what the population parameters are likely to be."
+  },
+  {
+    "objectID": "models.html#your-turn",
+    "href": "models.html#your-turn",
+    "title": "Statistical Models",
+    "section": "🤯 Your Turn",
+    "text": "🤯 Your Turn\nCalculate the mean value of these RAS values.\n32, 30, 28, 30, 30, 29, 31, 29, 31"
+  },
+  {
+    "objectID": "models.html#your-turn-answer",
+    "href": "models.html#your-turn-answer",
+    "title": "Statistical Models",
+    "section": "Your Turn: Answer",
+    "text": "Your Turn: Answer\n\\[\n\\bar{X}=\\frac{\\displaystyle\\sum_{i=1}^nx_i}{\\displaystyle n} \\\\\n= \\frac{32 + 30 + 28 + 30 + 30 + 29 + 31 + 29 + 31}{9} \\\\\n= \\frac{270}{9} \\\\\n= 30\n\\]"
+  },
+  {
+    "objectID": "models.html#the-fit-of-the-mean",
+    "href": "models.html#the-fit-of-the-mean",
+    "title": "Statistical Models",
+    "section": "The Fit of the Mean",
+    "text": "The Fit of the Mean\n\\[\noutcome_i = model + error_i\n\\]\n\n\\[\nerror_i = outcome_i - model\n\\]\n\n\n\\[\nerror_i = RAS_i - \\bar{X}\n\\]"
+  },
+  {
+    "objectID": "models.html#the-fit-of-the-mean-week-1",
+    "href": "models.html#the-fit-of-the-mean-week-1",
+    "title": "Statistical Models",
+    "section": "The Fit of the Mean: Week 1",
+    "text": "The Fit of the Mean: Week 1\n\\[\nerror_{week 1} = outcome_{week 1} - model\n\\]\n\n\\[\nerror_{week 1} = RAS_{week 1} - \\bar{X}\n\\]\n\n\n\\[\nerror_{week 1} = 32 - 30 \\\\\n= 2\n\\]"
+  },
+  {
+    "objectID": "models.html#errordevianceresidual",
+    "href": "models.html#errordevianceresidual",
+    "title": "Statistical Models",
+    "section": "Error/Deviance/Residual",
+    "text": "Error/Deviance/Residual\n\nDeviance is the value of the outcome minus the value predicted from the model.\n\n\n\\[\nerror_{i} = outcome_{i} - model\n\\]\n\n\n\\[\ndeviance_{i} = x_{i} - \\bar{X}\n\\]"
+  },
+  {
+    "objectID": "models.html#references",
+    "href": "models.html#references",
+    "title": "Statistical Models",
+    "section": "References",
+    "text": "References"
+  },
+  {
+    "objectID": "index.html#day-3",
+    "href": "index.html#day-3",
+    "title": "Statistics using R",
+    "section": "",
+    "text": "View slides in full screen"
+  },
+  {
+    "objectID": "models.html#warm-up",
+    "href": "models.html#warm-up",
+    "title": "Statistical Models",
+    "section": "Warm-up",
+    "text": "Warm-up\nName two things in your life that rise together. Does one cause the other?\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\npeng &lt;- drop_na(penguins)   # keep complete rows only"
+  },
+  {
+    "objectID": "models.html#plot-first",
+    "href": "models.html#plot-first",
+    "title": "Statistical Models",
+    "section": "Plot first",
+    "text": "Plot first\n\nggplot(peng, aes(flipper_length_mm, body_mass_g)) +\n  geom_point(alpha = 0.6)\n\n\nDescribe: direction, form (straight or curved), strength, odd points."
+  },
+  {
+    "objectID": "models.html#pearsons-r",
+    "href": "models.html#pearsons-r",
+    "title": "Statistical Models",
+    "section": "Pearson’s r",
+    "text": "Pearson’s r\n\ncor(peng$flipper_length_mm, peng$body_mass_g)\n\n[1] 0.8729789\n\n\n\nr lies between −1 and +1\nSign = direction. Size = how close to a straight line\n0 means no straight-line relation, not “no relation”"
+  },
+  {
+    "objectID": "models.html#surprise",
+    "href": "models.html#surprise",
+    "title": "Statistical Models",
+    "section": "Surprise",
+    "text": "Surprise\n\n\ncor(peng$bill_length_mm, peng$bill_depth_mm)\n\n[1] -0.2286256\n\n\n\nLonger bills are shallower? Now colour by species."
+  },
+  {
+    "objectID": "models.html#simpsons-paradox",
+    "href": "models.html#simpsons-paradox",
+    "title": "Statistical Models",
+    "section": "Simpson’s paradox",
+    "text": "Simpson’s paradox\n\nggplot(peng, aes(bill_length_mm, bill_depth_mm, colour = species)) +\n  geom_point() +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  scale_colour_viridis_d(end = 0.8)"
+  },
+  {
+    "objectID": "models.html#pearsons-r-1",
+    "href": "models.html#pearsons-r-1",
+    "title": "Statistical Models",
+    "section": "Pearson’s r",
+    "text": "Pearson’s r\n\ncor.test checks H₀: correlation is zero\n\n\n\ncor.test(peng$flipper_length_mm, peng$body_mass_g)\n\n\n    Pearson's product-moment correlation\n\ndata:  peng$flipper_length_mm and peng$body_mass_g\nt = 32.562, df = 331, p-value &lt; 2.2e-16\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.8447622 0.8963550\nsample estimates:\n      cor \n0.8729789 \n\n\n\n\\(|t|\\) tells you how many standard errors \\(r\\) is away from \\(0\\). The larger \\(|t|\\) is, the stronger the evidence against \\(H₀\\).\n\\(t\\) does not measure the strength of the relationship."
+  },
+  {
+    "objectID": "models.html#interpretation-of-pearsons-r",
+    "href": "models.html#interpretation-of-pearsons-r",
+    "title": "Statistical Models",
+    "section": "Interpretation of Pearson’s r",
+    "text": "Interpretation of Pearson’s r\n\n\n\n\n\\(\\lvert r \\rvert\\)\nInterpretation\n\n\n\n\n0.00 – 0.19\nVery weak\n\n\n0.20 – 0.39\nWeak\n\n\n0.40 – 0.59\nModerate\n\n\n0.60 – 0.79\nStrong\n\n\n0.80 – 1.00\nVery strong"
+  },
+  {
+    "objectID": "models.html#simpsons-paradox-1",
+    "href": "models.html#simpsons-paradox-1",
+    "title": "Statistical Models",
+    "section": "Simpson’s paradox",
+    "text": "Simpson’s paradox\n\npeng |&gt;\n  group_by(species) |&gt;\n  summarise(r = cor(bill_length_mm, bill_depth_mm))\n\n# A tibble: 3 × 2\n  species       r\n  &lt;fct&gt;     &lt;dbl&gt;\n1 Adelie    0.386\n2 Chinstrap 0.654\n3 Gentoo    0.654\n\n\nThe trend reverses. Always ask: are there hidden groups?\nThink: what hidden groups could change a result about schooling and income?"
   }
 ]

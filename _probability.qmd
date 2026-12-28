@@ -7,19 +7,17 @@ format:
     theme: [default, theme-lectures-ws3.scss]
     slide-number: true
     logo: "images/logo-sara.png"
-    code-copy: true
     transition: fade
     incremental: false
     controls: true
     controls-layout: edges
     code-line-numbers: false
     center: false
-  html: 
     code-copy: true  
     embed-resources: true
 execute:
   echo: true
-  eval: false
+  eval: true
 filter:
   - roughnotation
 title-slide-attributes:

@@ -1,0 +1,415 @@
+---
+title: "Testing, Correlation, Regression"
+subtitle: "Six sessions with penguins 🐧"
+author: "SARA Institute of Data Science"
+format:
+  revealjs:
+    embed-resources: true
+    slide-number: true
+    scrollable: true
+    smaller: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Plan {.center}
+
+| | Day 1 | Day 2 |
+|---|---|---|
+| 1 | Data and variation | Correlation |
+| 2 | Hypothesis testing | Simple regression |
+| 3 | t-test | More predictors + mini project |
+
+**Each 90 minutes:** 10 warm-up · 25 learn · 10 break · 35 your turn · 10 share
+
+**Our rule:** tired is fine. Confused is fine. Ask. 🤚🏾
+
+## Setup
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+theme_set(theme_minimal(base_size = 16))
+peng <- drop_na(penguins)   # keep complete rows only
+```
+
+# 1. Data and variation
+
+## Warm-up
+
+Guess: which is heavier, a male or a female penguin? By how much?
+
+Write your guess. We will check it.
+
+## Meet the data
+
+```{r}
+glimpse(peng)
+count(peng, species, sex)
+```
+
+One row = one penguin. A column is **categorical** (species) or **numerical** (body mass).
+
+## Centre and spread
+
+```{r}
+peng |>
+  group_by(sex) |>
+  summarise(n = n(),
+            mean = mean(body_mass_g),
+            sd = sd(body_mass_g))
+```
+
+- **Mean**: the typical value
+- **SD**: how far values usually are from the mean
+
+## See it
+
+```{r}
+ggplot(peng, aes(sex, body_mass_g)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.4)
+```
+
+## Sample and population
+
+Take 20 penguins again and again. Does the mean stay the same?
+
+```{r}
+set.seed(1)
+means <- replicate(1000, mean(sample(peng$body_mass_g, 20)))
+ggplot(tibble(means), aes(means)) + geom_histogram(bins = 30)
+```
+
+Different samples give different answers. **Statistics deals with this wobble.**
+
+## Your turn
+
+1. Find the mean and SD of `flipper_length_mm` for each species.
+2. Draw a boxplot of it.
+3. In the sampling code, change 20 to 100. What happens to the histogram?
+
+**Exit line:** "A sample mean changes because ..."
+
+::: notes
+Gentoo have the longest flippers. With n = 100 the histogram becomes narrower.
+:::
+
+# 2. Hypothesis testing
+
+## Warm-up: the courtroom
+
+The accused is **innocent** until the evidence is strong.
+
+| Court | Statistics |
+|---|---|
+| Innocent | **H₀**: no difference |
+| Guilty | **H₁**: there is a difference |
+| Evidence | data |
+| "How surprising, if innocent?" | **p-value** |
+
+## Our question
+
+Among **Adelie** penguins, do Torgersen and Biscoe islands differ in body mass?
+
+- H₀: mean mass is the same
+- H₁: mean mass is different
+
+```{r}
+adelie <- filter(peng, species == "Adelie",
+                 island %in% c("Biscoe", "Torgersen"))
+
+diff_means <- function(mass, group) {
+  m <- tapply(mass, droplevels(group), mean)
+  unname(m[1] - m[2])
+}
+
+observed <- diff_means(adelie$body_mass_g, adelie$island)
+observed
+```
+
+## If H₀ is true, island labels do not matter
+
+So shuffle the labels, many times.
+
+```{r}
+set.seed(2)
+shuffled <- replicate(5000,
+  diff_means(adelie$body_mass_g, sample(adelie$island)))
+
+ggplot(tibble(shuffled), aes(shuffled)) +
+  geom_histogram(bins = 40) +
+  geom_vline(xintercept = c(-1, 1) * abs(observed), colour = "red")
+```
+
+## The p-value
+
+```{r}
+mean(abs(shuffled) >= abs(observed))
+```
+
+**p-value:** if H₀ were true, how often would we see a difference at least this big?
+
+Our observed difference is tiny (about 1 g), so almost every shuffle is bigger.
+
+- Small p (usually < 0.05): the data are surprising under H₀. **Reject H₀.**
+- Large p: **not enough evidence.** It does *not* prove H₀.
+
+## Three traps
+
+- p is **not** the chance that H₀ is true
+- Small p does **not** mean a big or important difference
+- 0.05 is a habit, not a law of nature
+
+| | H₀ true | H₀ false |
+|---|---|---|
+| Reject H₀ | Type I error (false alarm) | correct |
+| Do not reject | correct | Type II error (missed it) |
+
+## Your turn
+
+1. Change the question: Adelie **male vs female** body mass. Write H₀ and H₁.
+2. Shuffle and find the p-value.
+3. Write one sentence of conclusion, without the word "prove".
+
+**Exit line:** "A p-value of 0.03 means ..."
+
+::: notes
+Code: adelie_sex <- filter(peng, species == "Adelie"), then use sex in place of island. p is practically 0; report it as p < 0.001.
+:::
+
+# 3. t-test
+
+## Warm-up
+
+Look at your guess from Session 1. What would H₀ be?
+
+## A shortcut for shuffling
+
+The t-test asks the same question using a formula.
+
+$$t = \frac{\text{difference in means}}{\text{standard error of the difference}}$$
+
+Big |t| = the difference is large compared with the wobble.
+
+## In R
+
+```{r}
+t.test(body_mass_g ~ island, data = adelie)
+```
+
+Read three things: **group means**, **95% confidence interval**, **p-value**.
+
+A confidence interval is the range of differences that fit the data reasonably well. If it includes 0, p is above 0.05.
+
+## A clear difference
+
+```{r}
+gentoo <- filter(peng, species == "Gentoo")
+t.test(body_mass_g ~ sex, data = gentoo)
+```
+
+Why one species only? Mixing species adds extra variation.
+
+## Before you trust it
+
+- Penguins are independent of each other
+- Each group looks roughly symmetric, or the group is large
+- R uses **Welch's** test by default: spreads need not be equal
+- Same individual measured twice? Use a **paired** t-test
+- Three or more groups? Use **ANOVA** (`aov()`), not many t-tests
+
+## Report like this
+
+> Male Gentoo penguins were heavier than females on average by ___ g
+> (95% CI ___ to ___; Welch t = ___, p ___).
+
+Size first, then uncertainty, then p.
+
+## Your turn
+
+1. Do male and female **Chinstrap** penguins differ in `flipper_length_mm`?
+2. Plot first, then test.
+3. Report using the sentence above.
+
+**Exit line:** "Statistically significant is not the same as ..."
+
+# 4. Correlation
+
+## Warm-up
+
+Name two things in your life that rise together. Does one **cause** the other?
+
+## Plot first
+
+```{r}
+ggplot(peng, aes(flipper_length_mm, body_mass_g)) +
+  geom_point(alpha = 0.6)
+```
+
+Describe: **direction**, **form** (straight or curved), **strength**, odd points.
+
+## Pearson's r
+
+```{r}
+cor(peng$flipper_length_mm, peng$body_mass_g)
+cor.test(peng$flipper_length_mm, peng$body_mass_g)
+```
+
+- r lies between −1 and +1
+- Sign = direction. Size = how close to a **straight line**
+- 0 means no straight-line relation, not "no relation"
+- `cor.test` checks H₀: correlation is zero
+
+## Surprise
+
+```{r}
+cor(peng$bill_length_mm, peng$bill_depth_mm)
+```
+
+Longer bills are shallower? Now colour by species.
+
+## Simpson's paradox
+
+```{r}
+ggplot(peng, aes(bill_length_mm, bill_depth_mm, colour = species)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_colour_viridis_d(end = 0.8)
+```
+
+```{r}
+peng |>
+  group_by(species) |>
+  summarise(r = cor(bill_length_mm, bill_depth_mm))
+```
+
+**The trend reverses.** Always ask: are there hidden groups?
+
+Think: what hidden groups could change a result about schooling and income?
+
+## Your turn
+
+1. Pick two numerical columns. Plot, then find r.
+2. Colour by species. Does the story change?
+3. Name one possible hidden third factor.
+
+**Exit line:** "Correlation is not causation because ..."
+
+# 5. Simple regression
+
+## Warm-up
+
+A penguin has 200 mm flippers. Guess its body mass.
+
+## The line
+
+$$\text{mass} = a + b \times \text{flipper}$$
+
+```{r}
+m1 <- lm(body_mass_g ~ flipper_length_mm, data = peng)
+coef(m1)
+```
+
+- **Slope b**: average change in mass for 1 mm longer flipper
+- **Intercept a**: predicted mass at 0 mm. Here it has no real meaning
+
+## Picture and residuals
+
+```{r}
+ggplot(peng, aes(flipper_length_mm, body_mass_g)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm")
+```
+
+**Residual** = actual − predicted. The line makes the sum of squared residuals as small as possible.
+
+## Read the output
+
+```{r}
+summary(m1)
+```
+
+Look at: **Estimate**, **Pr(>|t|)** (H₀: slope is 0), **Multiple R-squared** (share of variation in mass explained).
+
+## Predict
+
+```{r}
+predict(m1, tibble(flipper_length_mm = 200))
+```
+
+Do not predict far outside the data (for example, 300 mm).
+
+## Your turn
+
+1. Model `body_mass_g` from `bill_length_mm`.
+2. Explain the slope in one plain sentence.
+3. Which predicts mass better, bill or flipper? Compare R².
+
+**Exit line:** "The slope tells me ..."
+
+::: notes
+Flipper is much better: higher R-squared.
+:::
+
+# 6. More predictors
+
+## Warm-up
+
+Two penguins have the same flipper length, but different species. Same mass?
+
+## Add species and sex
+
+```{r}
+m2 <- lm(body_mass_g ~ flipper_length_mm + species + sex, data = peng)
+summary(m2)
+```
+
+## How to read it
+
+- Flipper slope: change per mm, **keeping species and sex the same**
+- `speciesGentoo`: Gentoo compared with **Adelie** (the baseline)
+- `sexmale`: male compared with female
+
+```{r}
+c(m1 = summary(m1)$adj.r.squared,
+  m2 = summary(m2)$adj.r.squared)
+```
+
+## Check the residuals
+
+```{r}
+par(mfrow = c(1, 2))
+plot(m2, which = 1:2)
+```
+
+- Left: we want no curve and no funnel
+- Right: points near the line
+
+## Which tool?
+
+| Question | Tool |
+|---|---|
+| Do two group means differ? | t-test |
+| Do two numbers move together? | correlation |
+| Predict a number | regression |
+
+## Mini project (groups of 3, 30 minutes)
+
+1. Ask **one** question about penguins
+2. Make **one** plot
+3. Use **one** method from the table
+4. Say **one** finding and **one** limitation
+
+2 minutes per group. No slides needed.
+
+## Closing circle
+
+- One thing I understood
+- One thing I am still unsure about
+- One question from my own community or research that data could help answer
+
+**Thank you. Rest well.** 🙏🏾
