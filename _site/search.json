@@ -1061,14 +1061,14 @@
     "href": "descriptive.html#set-up-do-this-first-1",
     "title": "Descriptive Statistics",
     "section": "Set up (do this first)",
-    "text": "Set up (do this first)\n\nlibrary(tidyverse)\nlibrary(palmerpenguins)\n\nstudents &lt;- read_csv(\"students.csv\")\n\nThis session (90 min): see the shape of data with plots, and learn ggplot2 step by step.\n\nSeeing a warning about “removed rows”? It is only R telling you about NA. It is fine."
+    "text": "Set up (do this first)\n\n# set-up\nlibrary(tidyverse)\n\nlibrary(palmerpenguins)\n\n\nThis session (90 min): see the shape of data with plots, and learn ggplot2 step by step.\n\n\nSeeing a warning about “removed rows”? It is only R telling you about NA. It is fine."
   },
   {
     "objectID": "descriptive.html#why-plot",
     "href": "descriptive.html#why-plot",
     "title": "Descriptive Statistics",
     "section": "Why plot?",
-    "text": "Why plot?\nNumbers like the mean can hide the story. A plot shows:\n\nthe shape of the data\ngroups that behave differently\nunusual values\nrelationships between variables\n\n\nAlways plot your data before you trust a summary."
+    "text": "Why plot?\nNumbers like the mean can hide the story. A plot shows:\n\nthe shape of the data\ngroups that behave differently\nunusual values\nrelationships between variables\n\n\n\n\nAlways plot your data before you trust a summary."
   },
   {
     "objectID": "descriptive.html#what-is-a-distribution",
@@ -1089,7 +1089,7 @@
     "href": "descriptive.html#our-first-plot",
     "title": "Descriptive Statistics",
     "section": "Our first plot",
-    "text": "Our first plot\n\nggplot(data = penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\n\nggplot(data, aes(...)) sets up the canvas\n+ geom_histogram() draws the bars"
+    "text": "Our first plot\n\nggplot(data = penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\n\nggplot(data, aes(...)) sets up the canvas, data and what goes on x axis.\n+ geom_histogram() draws the bars, the shape to draw.\n\n\n\nPut + at the end of the line, never at the start of the next one."
   },
   {
     "objectID": "descriptive.html#read-the-code",
@@ -1103,14 +1103,14 @@
     "href": "descriptive.html#hands-on-first-histogram",
     "title": "Descriptive Statistics",
     "section": "Hands-on: first histogram",
-    "text": "Hands-on: first histogram\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\nggplot(students, aes(x = age)) +\n  geom_histogram()"
+    "text": "Hands-on: first histogram\n\nHistogram: A histogram cuts a numeric variable into intervals (bins) and counts the observations in each.\n\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram()\n\n\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(color = \"white\")"
   },
   {
     "objectID": "descriptive.html#bars-bins-and-binwidth",
     "href": "descriptive.html#bars-bins-and-binwidth",
     "title": "Descriptive Statistics",
     "section": "Bars: bins and binwidth",
-    "text": "Bars: bins and binwidth\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250)\n\n\nbinwidth = 250: each bar covers 250 grams\nor bins = 20: draw 20 bars\nTry different values. The shape can change!"
+    "text": "Bars: bins and binwidth\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, color = \"white\")\n\n\nbinwidth = 250: each bar covers 250 grams (How wide each bar is, in the data’s units)\nor bins = 20: draw 20 bars (How many bars)\nTry different values. The shape can change!"
   },
   {
     "objectID": "descriptive.html#titles-and-labels",
@@ -1124,14 +1124,14 @@
     "href": "descriptive.html#colours",
     "title": "Descriptive Statistics",
     "section": "Colours",
-    "text": "Colours\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\")\n\n\nfill is the inside of the bar\ncolour is the outline"
+    "text": "Colours\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250,\n                 fill = \"steelblue\", \n                 colour = \"white\") +\n  labs(x = \"Body mass (g)\",\n       y = \"Number of penguins\")\n\n\nfill is the inside of the bar\ncolour is the outline"
   },
   {
     "objectID": "descriptive.html#describe-the-shape",
     "href": "descriptive.html#describe-the-shape",
     "title": "Descriptive Statistics",
     "section": "Describe the shape",
-    "text": "Describe the shape\n\n\n\nShape\nLooks like\nExample\n\n\n\n\nSymmetric\nsame on both sides\nheights\n\n\nRight-skewed\nlong tail to the right\nincome\n\n\nLeft-skewed\nlong tail to the left\nmarks in an easy exam\n\n\nTwo humps\ntwo groups mixed\nbody mass of 3 species\n\n\n\nDraw the income of students and the body mass of penguins. Which shapes do you see?"
+    "text": "Describe the shape\n\n\n\nShape\nLooks like\nExample\n\n\n\n\nSymmetric\nsame on both sides\nheights\n\n\nRight-skewed\nlong tail to the right\nincome\n\n\nLeft-skewed\nlong tail to the left\nmarks in an easy exam\n\n\nTwo humps\ntwo groups mixed\nbody mass of 3 species\n\n\n\nDraw the body mass of penguins. Which shapes do you see?"
   },
   {
     "objectID": "descriptive.html#describe-the-shape-1",
@@ -1159,14 +1159,14 @@
     "href": "descriptive.html#bar-chart-for-categories",
     "title": "Descriptive Statistics",
     "section": "Bar chart for categories",
-    "text": "Bar chart for categories\n\nggplot(penguins, aes(x = species)) +\n  geom_bar(fill = \"seagreen\") +\n  labs(x = NULL, y = \"Number of penguins\")\n\n\nHistogram: for numbers. Bar chart: for categories."
+    "text": "Bar chart for categories\n\nggplot(penguins, aes(x = species)) +\n  geom_bar(fill = \"seagreen\") +\n  labs(x = NULL, y = \"Number of penguins\")\n\n\n\nHistogram: for numbers. Bar chart: for categories."
   },
   {
     "objectID": "descriptive.html#hands-on-one-variable",
     "href": "descriptive.html#hands-on-one-variable",
     "title": "Descriptive Statistics",
     "section": "Hands-on: one variable",
-    "text": "Hands-on: one variable\n\nggplot(penguins, aes(x = flipper_length_mm)) +\n  geom_histogram(binwidth = 3, fill = \"steelblue\", colour = \"white\")\n\nggplot(penguins, aes(y = flipper_length_mm)) +\n  geom_boxplot()\n\nDescribe the shape, the centre and the spread in two sentences."
+    "text": "Hands-on: one variable\n\nggplot(penguins, aes(x = flipper_length_mm)) +\n  geom_histogram(binwidth = 3,\n                 fill = \"steelblue\",\n                 colour = \"white\")\n\nggplot(penguins, aes(y = flipper_length_mm)) +\n  geom_boxplot()\n\nDescribe the shape, the centre and the spread in two sentences."
   },
   {
     "objectID": "descriptive.html#your-turn-one-variable",
@@ -1180,21 +1180,21 @@
     "href": "descriptive.html#colour-by-group",
     "title": "Descriptive Statistics",
     "section": "Colour by group",
-    "text": "Colour by group\n\nggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\")\n\nThe two humps were really different species.\n\nInside aes() a column controls the look. Outside, you set one fixed look."
+    "text": "Colour by group\n\nggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250,\n                 alpha = 0.6,\n                 position = \"identity\")\n\nThe two humps were really different species.\n\nInside aes() a column controls the look. Outside, you set one fixed look."
   },
   {
     "objectID": "descriptive.html#boxplot-by-group",
     "href": "descriptive.html#boxplot-by-group",
     "title": "Descriptive Statistics",
     "section": "Boxplot by group",
-    "text": "Boxplot by group\n\nggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Body mass (g)\")\n\nCompare the medians and the spread across species."
+    "text": "Boxplot by group\n\nggplot(penguins, aes(x = species,\n                     y = body_mass_g,\n                     fill = species)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Body mass (g)\")\n\nCompare the medians and the spread across species."
   },
   {
     "objectID": "descriptive.html#facets-one-panel-per-group",
     "href": "descriptive.html#facets-one-panel-per-group",
     "title": "Descriptive Statistics",
     "section": "Facets: one panel per group",
-    "text": "Facets: one panel per group\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250, fill = \"steelblue\", colour = \"white\") +\n  facet_wrap(~ species)"
+    "text": "Facets: one panel per group\n\nggplot(penguins, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250,\n                 fill = \"steelblue\",\n                colour = \"white\") +\n  facet_wrap(~ species)"
   },
   {
     "objectID": "descriptive.html#bars-side-by-side",
@@ -1208,21 +1208,21 @@
     "href": "descriptive.html#scatterplot-two-numbers",
     "title": "Descriptive Statistics",
     "section": "Scatterplot: two numbers",
-    "text": "Scatterplot: two numbers\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point()\n\nEach dot is one penguin. Do longer flippers go with heavier bodies?"
+    "text": "Scatterplot: two numbers\n\nA scatterplot shows the relationship between two numeric variables, with one point per observation.\n\n\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point()\n\nEach dot is one penguin. Do longer flippers go with heavier bodies?"
   },
   {
     "objectID": "descriptive.html#colour-and-shape-by-species",
     "href": "descriptive.html#colour-and-shape-by-species",
     "title": "Descriptive Statistics",
     "section": "Colour and shape by species",
-    "text": "Colour and shape by species\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,\n                     colour = species, shape = species)) +\n  geom_point(size = 2, alpha = 0.8) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\")"
+    "text": "Colour and shape by species\n\nggplot(penguins, aes(x = flipper_length_mm,\n                     y = body_mass_g,\n                     colour = species, \n                     shape = species)) +\n  geom_point(size = 2, alpha = 0.8) +\n  labs(x = \"Flipper length (mm)\",\n       y = \"Body mass (g)\")"
   },
   {
     "objectID": "descriptive.html#add-a-trend-line",
     "href": "descriptive.html#add-a-trend-line",
     "title": "Descriptive Statistics",
     "section": "Add a trend line",
-    "text": "Add a trend line\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\", se = FALSE, colour = \"firebrick\")\n\nA line going up means a positive relationship.\n\ncor(penguins$flipper_length_mm, penguins$body_mass_g, use = \"complete.obs\")"
+    "text": "Add a trend line\n\nggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point(alpha = 0.6) +\n  geom_smooth(method = \"lm\", se = FALSE, colour = \"firebrick\")\n\nA line going up means a positive relationship.\n\ncor(penguins$flipper_length_mm,\n    penguins$body_mass_g, \n    use = \"complete.obs\")"
   },
   {
     "objectID": "descriptive.html#hands-on-groups-1",
@@ -1243,7 +1243,7 @@
     "href": "descriptive.html#is-the-data-a-bell",
     "title": "Descriptive Statistics",
     "section": "Is the data a bell?",
-    "text": "Is the data a bell?\nLook at the body mass of one species, Adelie:\n\nadelie &lt;- penguins |&gt; filter(species == \"Adelie\")\n\nggplot(adelie, aes(x = body_mass_g)) +\n  geom_histogram(aes(y = after_stat(density)), binwidth = 250,\n                 fill = \"steelblue\", colour = \"white\") +\n  stat_function(fun = dnorm,\n                args = list(mean = mean(adelie$body_mass_g, na.rm = TRUE),\n                            sd = sd(adelie$body_mass_g, na.rm = TRUE)),\n                colour = \"firebrick\", linewidth = 1)\n\nThe red bell curve fits the bars quite well."
+    "text": "Is the data a bell?\nLook at the body mass of one species, Adelie:\n\nadelie &lt;- penguins |&gt;\n            filter(species == \"Adelie\")\n\nggplot(adelie, aes(x = body_mass_g)) +\n  geom_histogram(aes(y = after_stat(density)), binwidth = 250,\n                 fill = \"steelblue\", colour = \"white\") +\n  stat_function(fun = dnorm,\n                args = list(mean = mean(adelie$body_mass_g, na.rm = TRUE),\n                            sd = sd(adelie$body_mass_g, na.rm = TRUE)),\n                colour = \"firebrick\", linewidth = 1)\n\nThe red bell curve fits the bars quite well."
   },
   {
     "objectID": "descriptive.html#check-the-68-rule",
@@ -1257,21 +1257,21 @@
     "href": "descriptive.html#the-z-score",
     "title": "Descriptive Statistics",
     "section": "The z-score",
-    "text": "The z-score\nHow many standard deviations is a value from the mean?\n\nadelie |&gt;\n  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /\n             sd(body_mass_g, na.rm = TRUE)) |&gt;\n  select(body_mass_g, z) |&gt;\n  head()\n\n\n\n\nz\nMeaning\n\n\n\n\n0\nexactly average\n\n\n+2\n2 sd above average, quite heavy\n\n\n-1\n1 sd below average"
+    "text": "The z-score\n\nA z score tells you how many standard deviations a value is above or below the mean.\n\n\\[z = \\frac{value - mean}{standard \\space deviation}\\]"
   },
   {
     "objectID": "descriptive.html#save-your-plot",
     "href": "descriptive.html#save-your-plot",
     "title": "Descriptive Statistics",
     "section": "Save your plot",
-    "text": "Save your plot\n\np &lt;- ggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\") +\n  theme_minimal()\n\np\nggsave(\"penguin_body_mass.png\", plot = p, width = 6, height = 4)\n\ntheme_minimal(), theme_bw() and theme_classic() change the look."
+    "text": "Save your plot\n\npeng_mass_vz &lt;- ggplot(penguins, aes(x = body_mass_g, fill = species)) +\n  geom_histogram(binwidth = 250, alpha = 0.6, position = \"identity\") +\n  labs(x = \"Body mass (g)\", y = \"Number of penguins\") +\n  theme_minimal()\n\npeng_mass_vz\n\nggsave(\"penguin_body_mass.png\", plot = peng_mass_vz, width = 6, height = 4)\n\ntheme_minimal(), theme_bw() and theme_classic() change the look."
   },
   {
     "objectID": "descriptive.html#your-turn-put-it-all-together",
     "href": "descriptive.html#your-turn-put-it-all-together",
     "title": "Descriptive Statistics",
     "section": "Your turn: put it all together",
-    "text": "Your turn: put it all together\n\n\nMake a boxplot of bill_length_mm by species. Which species has the longest bills?\nMake a histogram of body_mass_g for Gentoo only. Does the 68% rule work?\nMake a scatterplot of phone_hours and study_hours in students. Add a trend line.\nSave your favourite plot with ggsave().\n\n\n\n15 minutes"
+    "text": "Your turn: put it all together\n\n\nMake a boxplot of bill_length_mm by species. Which species has the longest bills?\nMake a histogram of body_mass_g for Gentoo only. Does the 68% rule work?\nSave your favourite plot with ggsave().\n\n\n\n15 minutes"
   },
   {
     "objectID": "descriptive.html#recap-of-day-2",
@@ -1321,5 +1321,33 @@
     "title": "Statistics using R",
     "section": "",
     "text": "View slides in full screen"
+  },
+  {
+    "objectID": "descriptive.html#section-2",
+    "href": "descriptive.html#section-2",
+    "title": "Descriptive Statistics",
+    "section": "",
+    "text": "Savitribai Ramabai (SARA) Institute of Data Science\n\n\n\n\n\n      925 315 2024     sara.institute.info@gmail.com     https://sara-edu.netlify.app/\n Follow SARA on Social Media.\n                  \n\n\nSlide Link: https://sara-winter-school-2026.netlify.app/"
+  },
+  {
+    "objectID": "descriptive.html#the-normal-distribution-1",
+    "href": "descriptive.html#the-normal-distribution-1",
+    "title": "Descriptive Statistics",
+    "section": "The normal distribution",
+    "text": "The normal distribution\nSuppose exam marks have a mean of 60 and a standard deviation of 10:\n\n\n\nRange\nMarks\nShare of students\n\n\n\n\nmean ± 1 sd\n50 to 70\nabout 68%\n\n\nmean ± 2 sd\n40 to 80\nabout 95%\n\n\nmean ± 3 sd\n30 to 90\nabout 99.7%"
+  },
+  {
+    "objectID": "descriptive.html#the-z-score-1",
+    "href": "descriptive.html#the-z-score-1",
+    "title": "Descriptive Statistics",
+    "section": "The z-score",
+    "text": "The z-score\nWith exam marks again (mean 60, sd 10):\n\n\n\nMarks\nz\nscore Meaning\n\n\n\n\n80\n+2\n2 sd above the mean\n\n\n60\n0\nexactly average\n\n\n45\n−1.5\n1.5 sd below the mean\n\n\n\n\n\nWhy it is useful: it lets you compare scores from different scales.\nSuppose a student gets:\n\nMaths: 70, where the class mean is 60 and sd is 10, so z = +1\nEnglish: 65, where the class mean is 55 and sd is 5, so z = +2\n\nThe Maths mark is higher, but the English performance is better compared with the class."
+  },
+  {
+    "objectID": "descriptive.html#the-z-score-2",
+    "href": "descriptive.html#the-z-score-2",
+    "title": "Descriptive Statistics",
+    "section": "The z-score",
+    "text": "The z-score\nHow many standard deviations is a value from the mean?\n\nadelie |&gt;\n  mutate(z = (body_mass_g - mean(body_mass_g, na.rm = TRUE)) /\n             sd(body_mass_g, na.rm = TRUE)) |&gt;\n  select(body_mass_g, z) |&gt;\n  head()\n\n\n\n\nz\nMeaning\n\n\n\n\n0\nexactly average\n\n\n+2\n2 sd above average, quite heavy\n\n\n-1\n1 sd below average"
   }
 ]

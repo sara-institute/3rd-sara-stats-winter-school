@@ -912,18 +912,22 @@ penguins |>
 | `could not find function "summarise"` | run `library(tidyverse)` |
 | `unexpected ')'` | count your brackets |
 
-# Distributions and `ggplot2`
+# Distributions<br>and `ggplot2` {background-image="images/logo-ggplot.png" background-size="25%" background-position="85% 50%" background-color="#1f4e9c"}
 
 ## Set up (do this first)
 
 ```{r}
+# set-up
 library(tidyverse)
-library(palmerpenguins)
 
-students <- read_csv("students.csv")
+library(palmerpenguins)
 ```
 
+<br>
+
 **This session (90 min):** see the shape of data with plots, and learn `ggplot2` step by step.
+
+<br>
 
 ::: {.callout-box}
 Seeing a warning about "removed rows"? It is only R telling you about `NA`. It is fine.
@@ -937,6 +941,10 @@ Numbers like the mean can hide the story. A plot shows:
 - **groups** that behave differently
 - **unusual** values
 - **relationships** between variables
+
+. . .
+
+<br>
 
 ::: {.callout-box}
 Always plot your data before you trust a summary.
@@ -970,6 +978,10 @@ Build a plot in **layers**, like stacking transparent sheets.
 
 Layers are joined with `+`
 
+## {background-image="images/ggplot-layer3d.png" background-size="contain" background-position="middle" background-color="black"}
+
+## {background-image="images/ggplot-layer00.png" background-size="contain" background-position="middle" background-color="black"}
+
 ## Our first plot
 
 ```{r}
@@ -977,41 +989,40 @@ ggplot(data = penguins, aes(x = body_mass_g)) +
   geom_histogram()
 ```
 
-- `ggplot(data, aes(...))` sets up the canvas
-- `+ geom_histogram()` draws the bars
-
-## Read the code
-
-```{r}
-ggplot(penguins, aes(x = body_mass_g)) +    # data and what goes on x
-  geom_histogram()                          # the shape to draw
-```
+- `ggplot(data, aes(...))` sets up the canvas, data and what goes on x axis.
+- `+ geom_histogram()` draws the bars, the shape to draw.
 
 <br>
 
-::: {.callout-box}
+::: {.fragment .callout-box}
 Put `+` at the **end** of the line, never at the start of the next one.
 :::
 
 ## Hands-on: first histogram {.handson}
 
+> Histogram: A histogram cuts a numeric variable into intervals (bins) and counts the observations in each.
+
 ```{r}
 ggplot(penguins, aes(x = body_mass_g)) +
   geom_histogram()
+```
 
-ggplot(students, aes(x = age)) +
-  geom_histogram()
+<br>
+
+```{r}
+ggplot(penguins, aes(x = body_mass_g)) +
+  geom_histogram(color = "white")
 ```
 
 ## Bars: `bins` and `binwidth`
 
 ```{r}
 ggplot(penguins, aes(x = body_mass_g)) +
-  geom_histogram(binwidth = 250)
+  geom_histogram(binwidth = 250, color = "white")
 ```
 
-- `binwidth = 250`: each bar covers 250 grams
-- or `bins = 20`: draw 20 bars
+- `binwidth = 250`: each bar covers 250 grams (How wide each bar is, in the data's units)
+- or `bins = 20`: draw 20 bars (How many bars)
 - Try different values. The shape can change!
 
 ## Titles and labels
@@ -1028,8 +1039,11 @@ ggplot(penguins, aes(x = body_mass_g)) +
 
 ```{r}
 ggplot(penguins, aes(x = body_mass_g)) +
-  geom_histogram(binwidth = 250, fill = "steelblue", colour = "white") +
-  labs(x = "Body mass (g)", y = "Number of penguins")
+  geom_histogram(binwidth = 250,
+                 fill = "steelblue", 
+                 colour = "white") +
+  labs(x = "Body mass (g)",
+       y = "Number of penguins")
 ```
 
 - `fill` is the inside of the bar
@@ -1046,11 +1060,11 @@ ggplot(penguins, aes(x = body_mass_g)) +
 | Left-skewed | long tail to the left | marks in an easy exam |
 | Two humps | two groups mixed | body mass of 3 species |
 
-Draw the income of `students` and the body mass of `penguins`. Which shapes do you see?
+Draw the body mass of `penguins`. Which shapes do you see?
 
-## Describe the shape
+## Describe the shape {background-color="black"}
 
-![](https://media.geeksforgeeks.org/wp-content/uploads/20250610182733685996/Skewness.webp)
+![](https://static.vecteezy.com/system/resources/previews/054/766/061/non_2x/skewed-distribution-from-symmetric-left-skewed-and-right-skewed-vector.jpg){fig-align="center"}
 
 ## Density plot
 
@@ -1085,6 +1099,8 @@ ggplot(penguins, aes(x = species)) +
   labs(x = NULL, y = "Number of penguins")
 ```
 
+<br>
+
 ::: {.callout-box}
 Histogram: for **numbers**. Bar chart: for **categories**.
 :::
@@ -1093,7 +1109,9 @@ Histogram: for **numbers**. Bar chart: for **categories**.
 
 ```{r}
 ggplot(penguins, aes(x = flipper_length_mm)) +
-  geom_histogram(binwidth = 3, fill = "steelblue", colour = "white")
+  geom_histogram(binwidth = 3,
+                 fill = "steelblue",
+                 colour = "white")
 
 ggplot(penguins, aes(y = flipper_length_mm)) +
   geom_boxplot()
@@ -1120,7 +1138,9 @@ Describe the shape, the centre and the spread in two sentences.
 
 ```{r}
 ggplot(penguins, aes(x = body_mass_g, fill = species)) +
-  geom_histogram(binwidth = 250, alpha = 0.6, position = "identity")
+  geom_histogram(binwidth = 250,
+                 alpha = 0.6,
+                 position = "identity")
 ```
 
 The two humps were really **different species**.
@@ -1132,7 +1152,9 @@ Inside `aes()` a column controls the look. Outside, you set one fixed look.
 ## Boxplot by group
 
 ```{r}
-ggplot(penguins, aes(x = species, y = body_mass_g, fill = species)) +
+ggplot(penguins, aes(x = species,
+                     y = body_mass_g,
+                     fill = species)) +
   geom_boxplot() +
   labs(x = NULL, y = "Body mass (g)")
 ```
@@ -1143,7 +1165,9 @@ Compare the **medians** and the **spread** across species.
 
 ```{r}
 ggplot(penguins, aes(x = body_mass_g)) +
-  geom_histogram(binwidth = 250, fill = "steelblue", colour = "white") +
+  geom_histogram(binwidth = 250,
+                 fill = "steelblue",
+                colour = "white") +
   facet_wrap(~ species)
 ```
 
@@ -1158,6 +1182,10 @@ ggplot(penguins, aes(x = species, fill = sex)) +
 
 ## Scatterplot: two numbers
 
+> A scatterplot shows the relationship between two numeric variables, with one point per observation.
+
+<br>
+
 ```{r}
 ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   geom_point()
@@ -1168,10 +1196,13 @@ Each dot is one penguin. Do longer flippers go with heavier bodies?
 ## Colour and shape by species
 
 ```{r}
-ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g,
-                     colour = species, shape = species)) +
+ggplot(penguins, aes(x = flipper_length_mm,
+                     y = body_mass_g,
+                     colour = species, 
+                     shape = species)) +
   geom_point(size = 2, alpha = 0.8) +
-  labs(x = "Flipper length (mm)", y = "Body mass (g)")
+  labs(x = "Flipper length (mm)",
+       y = "Body mass (g)")
 ```
 
 ## Add a trend line
@@ -1185,7 +1216,9 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
 A line going **up** means a positive relationship.
 
 ```{r}
-cor(penguins$flipper_length_mm, penguins$body_mass_g, use = "complete.obs")
+cor(penguins$flipper_length_mm,
+    penguins$body_mass_g, 
+    use = "complete.obs")
 ```
 
 ## Hands-on: groups {.handson}
@@ -1200,7 +1233,7 @@ ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, colour = species)) +
 
 Which species has the longest flippers? Can you tell the species apart using the bills?
 
-# Part 4: The bell curve {.dark background-color="#1f4e9c"}
+# Pt 4: The bell<br>curve {background-image="https://pbs.twimg.com/media/FgwSKQYVEAALoen.jpg" background-size="contain" background-position="115%"}
 
 ## The normal distribution
 
@@ -1214,12 +1247,23 @@ A bell curve is described by only two numbers: the **mean** and the **standard d
 | mean ± 2 sd | about 95% |
 | mean ± 3 sd | about 99.7% |
 
+## The normal distribution
+
+Suppose exam marks have a mean of 60 and a standard deviation of 10:
+
+| Range	| Marks |	Share of students |
+|---|---|---|
+| mean ± 1 sd	| 50 to 70 |	about 68% |
+| mean ± 2 sd	| 40 to 80 |	about 95% |
+| mean ± 3 sd	| 30 to 90 |	about 99.7% |
+
 ## Is the data a bell?
 
 Look at the body mass of one species, Adelie:
 
 ```{r}
-adelie <- penguins |> filter(species == "Adelie")
+adelie <- penguins |>
+            filter(species == "Adelie")
 
 ggplot(adelie, aes(x = body_mass_g)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 250,
@@ -1247,6 +1291,34 @@ mean(x > m - 2 * s & x < m + 2 * s, na.rm = TRUE)  # close to 0.95
 
 ## The z-score
 
+> A z score tells you how many standard deviations a value is above or below the mean.
+
+$$z = \frac{value - mean}{standard \space deviation}$$
+
+## The z-score
+
+With exam marks again (mean 60, sd 10):
+
+| Marks	| z | score	Meaning |
+|---|---|---|
+| 80 |	+2   |	2 sd above the mean |
+| 60 |	 0	 | exactly average |
+| 45 |−1.5   |	1.5 sd below the mean |
+
+. . .
+
+- Why it is useful: it lets you compare scores from different scales. 
+
+- Suppose a student gets:
+
+  - Maths: 70, where the class mean is 60 and sd is 10, so z = +1
+  - English: 65, where the class mean is 55 and sd is 5, so z = +2
+
+- The Maths mark is higher, but the English performance is better compared with the class.
+
+
+## The z-score
+
 How many standard deviations is a value from the mean?
 
 ```{r}
@@ -1266,13 +1338,14 @@ adelie |>
 ## Save your plot
 
 ```{r}
-p <- ggplot(penguins, aes(x = body_mass_g, fill = species)) +
+peng_mass_vz <- ggplot(penguins, aes(x = body_mass_g, fill = species)) +
   geom_histogram(binwidth = 250, alpha = 0.6, position = "identity") +
   labs(x = "Body mass (g)", y = "Number of penguins") +
   theme_minimal()
 
-p
-ggsave("penguin_body_mass.png", plot = p, width = 6, height = 4)
+peng_mass_vz
+
+ggsave("penguin_body_mass.png", plot = peng_mass_vz, width = 6, height = 4)
 ```
 
 `theme_minimal()`, `theme_bw()` and `theme_classic()` change the look.
@@ -1282,35 +1355,12 @@ ggsave("penguin_body_mass.png", plot = p, width = 6, height = 4)
 ::: {.task}
 1. Make a boxplot of `bill_length_mm` by `species`. Which species has the longest bills?
 2. Make a histogram of `body_mass_g` for **Gentoo** only. Does the 68% rule work?
-3. Make a scatterplot of `phone_hours` and `study_hours` in `students`. Add a trend line.
-4. Save your favourite plot with `ggsave()`.
+3. Save your favourite plot with `ggsave()`.
 :::
 
 ::: {.timer}
 15 minutes
 :::
-
-## Recap of Day 2
-
-| Session | What we learned |
-|---|---|
-| 1 | import data, variable types, `NA`, `select`, `filter`, `arrange`, `mutate` |
-| 2 | `mean`, `median`, `sd`, `IQR`, `group_by` + `summarise`, tables |
-| 3 | histogram, density, boxplot, bar, scatter, facets, the bell curve |
-
-::: {.callout-box}
-Describing data well: **centre, spread, shape, groups**, and a plot to show it.
-:::
-
-## Common errors
-
-| Message | Fix |
-|---|---|
-| `could not find function "ggplot"` | run `library(tidyverse)` |
-| `object 'xyz' not found` | check the column name with `names()` |
-| nothing is drawn after `+` | a `+` is missing or at the start of a line |
-| `Removed 2 rows containing ...` | just `NA` values, not an error |
-| `Aesthetics must be either length 1 ...` | put a column inside `aes()`, a fixed colour outside |
 
 ## 
 
