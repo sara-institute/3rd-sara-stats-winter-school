@@ -144,23 +144,7 @@ Participants of the SARA Coding Bootcamps "Publish using Quarto"
 ::: 
 
 
-#  {background-image="images/thanks/3sws-thanks-invitation.png" background-size="contain" background-position="right"}
-
-
-::: {.columns}
-
-::: {.column}
-
-[[🎉 Success]{.theme-cursive}<br>of 3rd SARA<br>Winter School]{.r-fit-text}
-
-:::
-
-::: {.column}
-
-
-:::
-
-:::
+##  {background-image="images/thanks/students-3sws.jpeg" background-size="contain" }
 
 # {background-image="images/thanks/logo-gold-sara.png" background-position="90% 50%" background-size="35%"}
 
@@ -181,6 +165,10 @@ Participants of the SARA Coding Bootcamps "Publish using Quarto"
 
 
 ## {background-image="images/thanks/3sws-emi.png" background-size="cover"}
+
+## 🎉 Viral Content {background-image="images/thanks/emi.png" background-size="contain" background-position="right" background-color="black"}
+
+<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7542137660576792577?collapsed=1" height="626" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>
 
 ## {background-image="images/thanks/3sws-sandra.png" background-size="cover"}
 
@@ -242,9 +230,13 @@ Participants of the SARA Coding Bootcamps "Publish using Quarto"
 
 ## {background-image="images/thanks/16-tejaswani.png" background-size="cover"}
 
+## {background-image="images/thanks/17-shravan.png" background-size="cover"}
+
+## {background-image="images/thanks/18-angad.png" background-size="cover"}
+
 # {background-image="images/thanks/banner-ambedkar-bhavan.png" background-size="cover"}
 
-# {background-image="images/thanks/qr-sara-donate.png" background-position="right" background-size="contain" background-color="#1f4e9c"}
+# {background-image="images/thanks/qr-sara-donate.png" background-position="right" background-size="contain" background-color="#173462"}
 
 
 ::: {.columns}
@@ -261,7 +253,7 @@ Participants of the SARA Coding Bootcamps "Publish using Quarto"
 
 :::
 
-# {background-image="images/thanks/logo-circle.png" background-position="90% 50%" background-size="35%" background-color="#1f4e9c"}
+# {background-image="images/thanks/logo-circle.png" background-position="90% 50%" background-size="35%" background-color="#173462"}
 
 
 ::: {.columns}
@@ -284,7 +276,7 @@ Next community meet-up on Jan 3, 2027
 :::
 
 
-# {background-image="images/thanks/qr-sara-whatsapp.jpeg" background-position="right" background-size="contain" background-color="#1f4e9c"}
+# {background-image="images/thanks/qr-sara-whatsapp.jpeg" background-position="right" background-size="contain" background-color="#173462"}
 
 
 ::: {.columns}
@@ -306,7 +298,7 @@ Next community meet-up on Jan 3, 2027
 +900 followers
 :::
 
-## {background-image="images/thanks/banner-sara.png" background-size="contain" background-position="center" background-color="#1f4e9c"}
+## {background-image="images/thanks/banner-sara.png" background-size="contain" background-position="center" background-color="#173462"}
 
 <br>
 
