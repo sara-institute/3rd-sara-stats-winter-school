@@ -42,6 +42,14 @@ Email us at `sara.institute.info@gmail.com` $\cdot$ Call us at `925 315 2024`.
 
 {{< revealjs file="models.html" height="500px" class="ratio ratio-16x9" >}}
 
+## Day 4 {.unnumbered}
+
+{{< revealjs file="nhst.html" height="500px" class="ratio ratio-16x9" >}}
+
+## Day 5 {.unnumbered}
+
+{{< revealjs file="regression.html" height="500px" class="ratio ratio-16x9" >}}
+
 <!-- ## Thank you! {.unnumbered}
 
 {{< revealjs file="thanks.html" height="500px" class="ratio ratio-16x9" >}} -->

@@ -1,0 +1,254 @@
+---
+title: "Hypothesis Testing"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+    scrollable: true
+    embed-resources: true
+    footer: "Slide Link: <https://sara-winter-school-2026.netlify.app/>"
+execute:
+  echo: true
+  eval: true
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+## Our question
+
+**Do male and female penguins differ in average body mass?**
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+
+peng <- na.omit(penguins)   # keep only complete rows
+
+peng |>
+  group_by(sex) |>
+  summarise(n = n(),
+            mean = mean(body_mass_g),
+            sd = sd(body_mass_g))
+```
+
+## Look first
+
+```{r}
+#| fig-height: 4
+ggplot(peng, aes(sex, body_mass_g)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, alpha = 0.4)
+```
+
+Males *look* heavier. 🤔 Could this be just luck of which penguins were caught?
+
+## The idea
+
+We have a **sample**. We want to say something about **all** such penguins (the **population**).
+
+1. Assume there is **no difference**
+2. Ask: if that were true, how surprising is our data?
+3. Very surprising? Doubt the assumption
+
+Like a court: *innocent until the evidence says otherwise.*
+
+## Two hypotheses
+
+**Null** $H_0$: "nothing is going on"
+
+> Average body mass of male and female penguins is **the same**.
+> $\mu_{male} = \mu_{female}$
+
+**Alternative** $H_1$: "something is going on"
+
+> Average body mass of male and female penguins is **different**.
+> $\mu_{male} \neq \mu_{female}$
+
+## Rules for writing them
+
+- Write them **before** testing
+- Talk about the **population** ($\mu$), not the sample
+- $H_0$ has $=$
+- $H_1$ here has $\neq$ (different in either direction)
+
+**Also decide now:** significance level $\alpha = 0.05$
+
+## Test it in R
+
+Two groups + one number to compare = **t-test**
+
+```{r}
+result <- t.test(body_mass_g ~ sex, data = peng)
+result
+```
+
+Read `body_mass_g ~ sex` as "body mass **by** sex".
+
+## Read the output
+
+| Output | Meaning |
+|---|---|
+| `mean in group` | Average of each group |
+| `t` | Difference compared with the noise |
+| `df` | Roughly, how much information we have |
+| `p-value` | The p-value asks how often luck alone would give a gap that large, if $H_0$ is true |
+| `95 percent confidence interval` | Plausible values for the difference (female − male) |
+
+Here $p$ values is `4.794e-16` means 0.0000000000000004794, far below 0.05
+
+## Read the output
+
+- Difference in means: 3862 − 4546 = −683 g. Females are 683 g lighter on average.
+
+- t = −8.55: the first group (female) is below the second. The size, 8.55, shows the gap is large compared with the noise.
+
+- 95% CI, −841 to −526: females are plausibly 526 to 841 g lighter than males. Zero is not in the interval, which agrees with p < 0.05.
+
+- p-value: in this two-sided test, the direction doesn't change it. t = −8.55 and t = +8.55 give the same p.
+
+## The decision
+
+| If | Then | Say |
+|---|---|---|
+| $p < 0.05$ | Reject $H_0$ | "statistically significant" |
+| $p \geq 0.05$ | Fail to reject $H_0$ | "not statistically significant" |
+
+Here $p < 0.05$, so we **reject** $H_0$.
+
+## Careful!
+
+- $p$ is **not** the probability that $H_0$ is true
+- "Fail to reject" does **not** prove the groups are equal
+- "Significant" does **not** mean large or important
+- Always report **how big** the difference is
+
+## Before you trust a t-test
+
+- Each penguin is counted **once**, independently of the others
+- Data in each group have no extreme outliers or very strong skew
+- Unequal spread is fine: R uses **Welch's** t-test by default
+
+## Why not type the numbers?
+
+Typed numbers go wrong when data change. **Inline code** fills them in for you.
+
+Step 1: save the values
+
+```{r}
+means <- tapply(peng$body_mass_g, peng$sex, mean)
+diff_g <- means["male"] - means["female"]
+ci <- abs(result$conf.int)
+
+p_text <- if (result$p.value < 0.001) {
+  "p < .001"
+} else {
+  paste("p =", sub("^0", "", sprintf("%.3f", result$p.value)))
+}
+```
+
+## Step 2: write the sentence
+
+Type this as normal text, **outside** any code chunk:
+
+```{verbatim}
+Male penguins (*M* = `r round(means["male"])` g) were heavier than
+female penguins (*M* = `r round(means["female"])` g), a difference of
+`r round(diff_g)` g, 95% CI [`r round(min(ci))`, `r round(max(ci))`],
+Welch's *t*(`r round(result$parameter, 1)`) =
+`r round(abs(result$statistic), 2)`, `r p_text`.
+```
+
+## Step 3: what the reader sees
+
+Male penguins (*M* = `r round(means["male"])` g) were heavier than female penguins (*M* = `r round(means["female"])` g), a difference of `r round(diff_g)` g, 95% CI [`r round(min(ci))`, `r round(max(ci))`], Welch's *t*(`r round(result$parameter, 1)`) = `r round(abs(result$statistic), 2)`, `r p_text`.
+
+## Your turn
+
+**Do Adelie and Chinstrap penguins differ in average body mass?**
+
+1. Write $H_0$ and $H_1$
+2. Run the code below
+3. Reject or fail to reject?
+4. Write one sentence with inline code
+
+```{r}
+#| eval: false
+two <- subset(peng, species %in% c("Adelie", "Chinstrap"))
+t.test(body_mass_g ~ species, data = two)
+```
+
+## Answer
+
+```{r}
+two <- subset(peng, species %in% c("Adelie", "Chinstrap"))
+answer <- t.test(body_mass_g ~ species, data = two)
+answer
+```
+
+## Answer in words
+
+$H_0: \mu_{Adelie} = \mu_{Chinstrap}$  $H_1: \mu_{Adelie} \neq \mu_{Chinstrap}$
+
+We found no statistically significant difference in average body mass, Welch's *t*(`r round(answer$parameter, 1)`) = `r round(abs(answer$statistic), 2)`, *p* = `r sub("^0", "", sprintf("%.3f", answer$p.value))`.
+
+This does **not** prove the two species weigh the same.
+
+## Remember
+
+<br>
+<br>
+<br>
+<br>
+
+**Question → Hypotheses → Plot → Test → Decide → Report**
+
+## 
+
+:::::: columns
+::: {.column .centering width="30%"}
+<br> <br>
+
+![Savitribai Ramabai (SARA) Institute of Data
+Science](images/logo-sara.png){width=70%}
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column  width="60%"}
+<br>
+<br>
+<br>
+{{< fa mobile-screen >}}   925 315 2024 <br> {{< fa envelope >}}  
+[sara.institute.info\@gmail.com](mailto:%20sara.institute.info@gmail.com)
+<br> {{< fa globe >}}   <https://sara-edu.netlify.app/>
+
+<br> Follow SARA on Social Media.<br>
+
+[{{< fa brands github >}}](https://github.com/sara-edu)  
+[{{< fa brands twitter >}}](https://twitter.com/sara_institute)  
+[{{< fa brands facebook >}}](https://www.facebook.com/profile.php?id=61564043738390)
+  [{{< fa brands youtube >}}](https://www.youtube.com/@SARADataScience)
+ 
+[{{< fa brands linkedin >}}](https://www.linkedin.com/company/sara-institute/)
+ 
+[{{< fa brands whatsapp >}}](https://whatsapp.com/channel/0029Va4r7rGLCoWycMwThl2J)
+ 
+[{{< fa brands instagram >}}](https://www.instagram.com/sara_data_sci/)
+:::
+::::::

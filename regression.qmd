@@ -1,0 +1,364 @@
+---
+title: "Regression Analysis"
+author: "[3rd SARA Winter School, 25-29 Dec. 2026]{.r-fit-text .muted}"
+subtitle: "**Dr. Ajay Kumar Koli** | [{{< fa brands linkedin >}}](https://www.linkedin.com/in/ajay-kumar-koli/)"
+format:
+  revealjs:
+    theme: [default, theme-lectures-ws3.scss]
+    slide-number: true
+    logo: "images/logo-sara.png"
+    code-copy: true
+    transition: fade
+    incremental: false
+    controls: true
+    controls-layout: edges
+    code-line-numbers: false
+    center: false
+    scrollable: true
+    embed-resources: true
+    footer: "Slide Link: <https://sara-winter-school-2026.netlify.app/>"
+execute:
+  echo: true
+  eval: true
+filter:
+  - roughnotation
+title-slide-attributes:
+  data-background-image: "https://images.unsplash.com/vector-1788611171824-d67069456cef?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  data-background-size: cover
+#  data-background-opacity: "0.2"
+#   data-background-color: "black"
+---
+
+```{r}
+#| include: false
+library(palmerpenguins)
+library(kableExtra)
+peng <- na.omit(penguins)
+fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
+```
+
+## Plan for regression
+
+- Research question and data 
+- Outcome = model + error 
+- Fit and read a model 
+- Add predictors
+- Regression table
+- Report regression results
+
+## Frame a research question
+
+Name three things:
+
+- **Outcome**: what you want to explain (body mass)
+- **Predictor**: what might explain it (flipper length)
+- **Who**: the population (penguins of these three species)
+
+. . .
+
+> Do penguins with longer flippers tend to weigh more?
+
+<br>
+
+::: {.flow}
+::: {.stack}
+::: {.box}
+Flipper Length
+:::
+:::
+::: {.arrow}
+→
+:::
+::: {.stack}
+::: {.box}
+Body Mass
+:::
+:::
+:::
+
+
+## Meet the data
+
+```{r}
+library(palmerpenguins)
+library(tidyverse)
+peng <- na.omit(penguins)
+
+peng |> 
+  select("body_mass_g", "flipper_length_mm", "bill_length_mm", "sex") |> 
+  head()
+```
+
+## Always plot first
+
+```{r}
+#| eval: true
+#| output-location: slide
+ggplot(peng, aes(flipper_length_mm, body_mass_g)) +
+  geom_point(alpha = 0.5) +
+  #geom_smooth(method = "lm") +
+  labs(x = "Flipper length (mm)",
+       y = "Body mass (g)") +
+    theme_classic()
+```
+
+Do the points go up, go down, or neither? Roughly a straight line?
+
+## The big idea
+
+$$\text{outcome}_i = (\text{model}) + \text{error}_i$$
+
+. . .
+
+- **outcome**: what we observed for penguin $i$
+- **model**: what we predict for that penguin
+- **error**: what the model missed
+- $i$: which penguin (1st, 2nd, 3rd ...)
+
+No model is perfect. The error is the honest part.
+
+## See the model and the error
+
+```{r}
+#| echo: false
+m1 <- lm(body_mass_g ~ flipper_length_mm, data = peng)
+
+peng$predicted <- fitted(m1)   # the model's guess for each penguin
+
+ggplot(peng, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_segment(aes(xend = flipper_length_mm, yend = predicted),
+               colour = "grey") +              # errors
+  geom_point(alpha = 0.7) +                               # observed penguins
+  geom_line(aes(y = predicted), linewidth = 1.2, color = "blue") +   # model
+  labs(x = "Flipper length (mm)", y = "Body mass (g)") +
+  theme_classic()
+```
+
+## Our model is a straight line
+
+$$\text{mass}_i = (b_0 + b_1 \, \text{flipper}_i) + \text{error}_i$$
+
+- $b_0$: **intercept**, where the line starts (flipper = 0)
+- $b_1$: **slope**, change in mass for 1 mm longer flipper
+
+R finds the line that makes the **squared errors**, added up, as small as possible.
+
+## Fit it in R
+
+<br>
+
+```{r}
+m1 <- lm(body_mass_g ~ flipper_length_mm, data = peng)
+
+coef(m1)
+```
+
+<br>
+
+`lm` = linear model. Read `~` as "explained by".
+
+## One penguin
+
+```{r}
+observed  <- peng$body_mass_g[1]
+predicted <- fitted(m1)[1]
+error     <- observed - predicted
+```
+
+<br>
+
+The first penguin weighs `{r} observed` g. The model says `{r} round(predicted)` g.
+
+$$`{r} observed` = `{r} round(predicted)` + `{r} observed - round(predicted)`$$
+
+outcome = model + error
+
+## Read the output
+
+```{r}
+summary(m1)
+```
+
+## Only look at these
+
+| Output | Plain meaning |
+|---|---|
+| `Estimate` | $b_0$ and $b_1$ |
+| `Std. Error` | How uncertain the estimate is |
+| `Pr(>|t|)` | p-value for "true value is zero" |
+| `Multiple R-squared` | Share of variation in mass the model explains |
+
+- Each extra mm of flipper goes with about **`{r} round(coef(m1)[2])` g** more mass
+- $R^2$ = `{r} fmt(summary(m1)$r.squared)`
+- The intercept is negative: no penguin has a 0 mm flipper, so do not interpret it
+
+## Add a predictor
+
+**New question:** does flipper length still matter when we compare penguins of the same sex?
+
+$$\text{mass}_i = (b_0 + b_1 \, \text{flipper}_i + b_2 \, \text{bill}_i) + \text{error}_i$$
+
+. . .
+
+<br>
+
+```{r}
+m2 <- lm(body_mass_g ~ flipper_length_mm + bill_length_mm,
+         data = peng)
+
+round(coef(m2), 1)
+```
+
+## Fit the model
+
+```{r}
+library(palmerpenguins)
+library(kableExtra)
+peng <- na.omit(penguins)
+
+m2 <- lm(body_mass_g ~ flipper_length_mm + bill_length_mm,
+         data = peng)
+```
+
+$$\text{mass}_i = (b_0 + b_1 \, \text{flipper}_i + b_2 \, \text{bill}_i) + \text{error}_i$$
+
+## Get the numbers
+
+```{r}
+s  <- summary(m2)
+co <- s$coefficients   # estimate, SE, t, p
+ci <- confint(m2)      # 95% confidence intervals
+co
+```
+
+## A helper for p-values
+
+Journals write *p* < .001, not `2e-16`.
+
+```{r}
+p_nice <- function(p) {
+  ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p)))
+}
+```
+
+## Build the table
+
+```{r}
+tab <- data.frame(
+  Predictor = c("Intercept", "Flipper length (mm)", "Bill length (mm)"),
+  b  = sprintf("%.2f", co[, 1]),
+  SE = sprintf("%.2f", co[, 2]),
+  CI = sprintf("[%.2f, %.2f]", ci[, 1], ci[, 2]),
+  t  = sprintf("%.2f", co[, 3]),
+  p  = p_nice(co[, 4]),
+  row.names = NULL
+)
+```
+
+## Print the table
+
+```{r}
+#| html-table-processing: none
+#| output-location: slide
+note <- sprintf("N = %d. R-squared = %.2f, adjusted R-squared = %.2f.",
+                nobs(m2), s$r.squared, s$adj.r.squared)
+
+kbl(tab, booktabs = TRUE, align = "lrrrrr",
+    col.names = c("Predictor", "b", "SE", "95% CI", "t", "p"),
+    caption = "Linear regression predicting body mass (g)") |>
+  kable_classic(full_width = FALSE) |>
+  footnote(general = note)
+```
+
+## Save values for the text
+
+```{r}
+f <- s$fstatistic
+model_p <- pf(f[1], f[2], f[3], lower.tail = FALSE)
+
+# "p < .001" or "p = .123"
+p_text <- function(p) {
+  paste("p", ifelse(p < .001, p_nice(p), paste("=", p_nice(p))))
+}
+```
+
+## What you type
+
+```{verbatim}
+The model explained `r sprintf("%.1f", 100 * s$r.squared)`% of the variation
+in body mass, *F*(`r f[2]`, `r f[3]`) = `r sprintf("%.2f", f[1])`,
+`r p_text(model_p)`.
+
+Holding bill length constant, each extra millimetre of flipper length was
+associated with `r sprintf("%.2f", co[2, 1])` g more body mass,
+95% CI [`r sprintf("%.2f", ci[2, 1])`, `r sprintf("%.2f", ci[2, 2])`],
+`r p_text(co[2, 4])`.
+
+Holding flipper length constant, the slope for bill length was
+`r sprintf("%.2f", co[3, 1])` g per mm,
+95% CI [`r sprintf("%.2f", ci[3, 1])`, `r sprintf("%.2f", ci[3, 2])`],
+`r p_text(co[3, 4])`.
+```
+
+## What the reader sees
+
+The model explained `{r} sprintf("%.1f", 100 * s$r.squared)`% of the variation in body mass, *F*(`{r} f[2]`, `{r} f[3]`) = `{r} sprintf("%.2f", f[1])`, `{r} p_text(model_p)`.
+
+Holding bill length constant, each extra millimetre of flipper length was associated with `{r} sprintf("%.2f", co[2, 1])` g more body mass, 95% CI [`{r} sprintf("%.2f", ci[2, 1])`, `{r} sprintf("%.2f", ci[2, 2])`], `{r} p_text(co[2, 4])`.
+
+Holding flipper length constant, the slope for bill length was `{r} sprintf("%.2f", co[3, 1])` g per mm, 95% CI [`{r} sprintf("%.2f", ci[3, 1])`, `{r} sprintf("%.2f", ci[3, 2])`], `{r} p_text(co[3, 4])`.
+
+
+## Careful!
+
+- Say **"associated with"**, not "causes"
+- Do not predict far outside your data
+- A small p-value does not mean a big or useful effect
+
+## Remember
+
+<br>
+<br>
+
+**Question → Plot → Model → Errors → Table → Report**
+
+<br>
+<br>
+
+$$\text{outcome}_i = (\text{model}) + \text{error}_i$$
+
+## 
+
+:::::: columns
+::: {.column .centering width="30%"}
+<br> <br>
+
+![Savitribai Ramabai (SARA) Institute of Data
+Science](images/logo-sara.png){width=70%}
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column  width="60%"}
+<br>
+<br>
+<br>
+{{< fa mobile-screen >}}   925 315 2024 <br> {{< fa envelope >}}  
+[sara.institute.info\@gmail.com](mailto:%20sara.institute.info@gmail.com)
+<br> {{< fa globe >}}   <https://sara-edu.netlify.app/>
+
+<br> Follow SARA on Social Media.<br>
+
+[{{< fa brands github >}}](https://github.com/sara-edu)  
+[{{< fa brands twitter >}}](https://twitter.com/sara_institute)  
+[{{< fa brands facebook >}}](https://www.facebook.com/profile.php?id=61564043738390)
+  [{{< fa brands youtube >}}](https://www.youtube.com/@SARADataScience)
+ 
+[{{< fa brands linkedin >}}](https://www.linkedin.com/company/sara-institute/)
+ 
+[{{< fa brands whatsapp >}}](https://whatsapp.com/channel/0029Va4r7rGLCoWycMwThl2J)
+ 
+[{{< fa brands instagram >}}](https://www.instagram.com/sara_data_sci/)
+:::
+::::::

@@ -237,69 +237,8 @@ Size first, then uncertainty, then p.
 
 **Exit line:** "Statistically significant is not the same as ..."
 
-# 4. Correlation
 
-## Warm-up
-
-Name two things in your life that rise together. Does one **cause** the other?
-
-## Plot first
-
-```{r}
-ggplot(peng, aes(flipper_length_mm, body_mass_g)) +
-  geom_point(alpha = 0.6)
-```
-
-Describe: **direction**, **form** (straight or curved), **strength**, odd points.
-
-## Pearson's r
-
-```{r}
-cor(peng$flipper_length_mm, peng$body_mass_g)
-cor.test(peng$flipper_length_mm, peng$body_mass_g)
-```
-
-- r lies between −1 and +1
-- Sign = direction. Size = how close to a **straight line**
-- 0 means no straight-line relation, not "no relation"
-- `cor.test` checks H₀: correlation is zero
-
-## Surprise
-
-```{r}
-cor(peng$bill_length_mm, peng$bill_depth_mm)
-```
-
-Longer bills are shallower? Now colour by species.
-
-## Simpson's paradox
-
-```{r}
-ggplot(peng, aes(bill_length_mm, bill_depth_mm, colour = species)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE) +
-  scale_colour_viridis_d(end = 0.8)
-```
-
-```{r}
-peng |>
-  group_by(species) |>
-  summarise(r = cor(bill_length_mm, bill_depth_mm))
-```
-
-**The trend reverses.** Always ask: are there hidden groups?
-
-Think: what hidden groups could change a result about schooling and income?
-
-## Your turn
-
-1. Pick two numerical columns. Plot, then find r.
-2. Colour by species. Does the story change?
-3. Name one possible hidden third factor.
-
-**Exit line:** "Correlation is not causation because ..."
-
-# 5. Simple regression
+# 4. Simple regression
 
 ## Warm-up
 
